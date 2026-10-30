@@ -3,20 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PubliCopilot — Copiloto Algorítmico para Compras Públicas | Fucape</title>
-    <meta name="description" content="Copiloto algorítmico com Machine Learning real para análise de editais de compras públicas complexas. Pesquisa de Doutorado Fucape Business School.">
-    <meta name="theme-color" content="#0F172A">
+    <title>PubliCopilot — Copiloto algorítmico para compras públicas | Fucape</title>
+    <meta name="description" content="Copiloto algorítmico para minutas de editais e contratos públicos: risco de evento adverso treinado com contratos do PNCP, lacunas da Lei 14.133/2021, explicação SHAP e geração de cláusulas. Pesquisa de Doutorado, Fucape Business School.">
+    <meta name="theme-color" content="#15212e">
+    <meta property="og:title" content="PubliCopilot — um segundo leitor para a minuta do edital">
+    <meta property="og:description" content="Risco, lacunas e cláusulas para compras públicas, com explicação de cada resultado. Pesquisa de Doutorado, Fucape.">
+    <meta property="og:image" content="https://publicopiloto.web.app/publicopilot.png">
+    <meta property="og:type" content="website">
 
-    <!-- Favicon -->
     <link rel="icon" type="image/png" href="publicopilot.png">
 
-    <!-- Preconnect & Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 
-    <!-- Estilos -->
-    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="css/landing.css">
     <link rel="stylesheet" href="css/auth.css">
 
     <!-- Firebase SDK -->
@@ -30,52 +31,40 @@
     <script src="js/admin-seed.js"></script>
 </head>
 <body>
-    <!-- ============================================================
-         NAVBAR (Sticky + Glassmorphism)
-         ============================================================ -->
-    <header>
-        <nav class="nav" id="navbar" aria-label="Navegação principal">
-            <div class="container nav__inner">
-                <!-- Brand -->
-                <a href="index.html" class="nav__brand">
-                    <img src="publicopilot.png" alt="PubliCopilot" width="36" height="36">
-                    <span class="nav__brand-text">
-                        <span class="nav__brand-name">PubliCopilot</span>
-                        <span class="nav__brand-tagline">Fucape · Doutorado</span>
-                    </span>
-                </a>
+    <!-- Cabeça corrida, como num processo -->
+    <div class="cabeca">
+        <div class="container">
+            <span>PubliCopilot · Copiloto algorítmico para compras públicas</span>
+            <span>Pesquisa de Doutorado · Fucape Business School · v3.2</span>
+        </div>
+    </div>
 
-                <!-- Links -->
-                <ul class="nav__links" role="menubar">
-                    <li role="none"><a href="#recursos" class="nav__link" role="menuitem">Recursos</a></li>
-                    <li role="none"><a href="#modulos" class="nav__link" role="menuitem">Módulos</a></li>
-                    <li role="none"><a href="#metodologia" class="nav__link" role="menuitem">Metodologia</a></li>
-                    <li role="none"><a href="#sobre" class="nav__link" role="menuitem">Pesquisa</a></li>
-                </ul>
+    <header class="nav" id="navbar">
+        <nav class="container nav__inner" aria-label="Navegação principal">
+            <a href="index.html" class="nav__marca">
+                <img src="publicopilot.png" alt="" width="34" height="34">
+                <b>PubliCopilot</b>
+            </a>
 
-                <!-- Ações -->
-                <div class="nav__actions">
-                    <button class="nav__cta-login" id="btn-login" type="button" aria-label="Entrar">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-                            <polyline points="10 17 15 12 10 7"/>
-                            <line x1="15" y1="12" x2="3" y2="12"/>
-                        </svg>
-                        <span>Entrar</span>
-                    </button>
-                    <button class="nav__cta-signup" id="btn-signup" type="button" aria-label="Criar conta">
-                        <span>Solicitar Acesso</span>
-                    </button>
+            <ul class="nav__links">
+                <li><a href="#modelo">O modelo</a></li>
+                <li><a href="#modulos">Módulos</a></li>
+                <li><a href="#explicacao">Explicação</a></li>
+                <li><a href="#metodo">Método</a></li>
+            </ul>
 
-                    <!-- User menu (hidden when not logged in) -->
-                    <div id="user-menu" class="user-menu" style="display:none;">
-                        <div class="user-avatar" id="user-avatar" title="Menu do usuário">
-                            <span id="user-initial">U</span>
-                        </div>
-                        <div class="user-info" id="user-info-trigger">
-                            <span class="name" id="user-name">Usuário</span>
-                            <span class="email" id="user-email">user@email.com</span>
-                        </div>
+            <div class="nav__acoes">
+                <button class="nav__entrar" id="btn-login" type="button">Entrar</button>
+                <button class="btn btn--primario" id="btn-signup" type="button">Solicitar acesso</button>
+
+                <!-- Menu do usuário (auth.js mostra quando há login) -->
+                <div id="user-menu" class="user-menu" style="display:none;">
+                    <div class="user-avatar" id="user-avatar" title="Menu do usuário">
+                        <span id="user-initial">U</span>
+                    </div>
+                    <div class="user-info" id="user-info-trigger">
+                        <span class="name" id="user-name">Usuário</span>
+                        <span class="email" id="user-email">user@email.com</span>
                     </div>
                 </div>
             </div>
@@ -83,533 +72,335 @@
     </header>
 
     <main>
-        <!-- ============================================================
-             HERO SECTION
-             ============================================================ -->
-        <section class="hero" aria-labelledby="hero-title">
-            <div class="container hero__inner">
-                <div class="hero__content reveal">
-                    <span class="hero__badge">
-                        <span class="hero__badge-dot"></span>
-                        Pesquisa de Doutorado · Fucape
-                    </span>
-
-                    <h1 class="hero__title" id="hero-title">
-                        Inteligência artificial para <span class="hero__title-accent">compras públicas complexas</span>
-                    </h1>
-
-                    <p class="hero__subtitle">
-                        Ferramenta de apoio à decisão para avaliação de editais,
-                        detecção de assimetrias e geração de cláusulas — treinada com
-                        100.000 contratos do PNCP via Machine Learning real
-                        (Random Forest + SHAP).
+        <!-- ============ CAPA ============ -->
+        <section class="capa" aria-labelledby="titulo">
+            <div class="container capa__grade">
+                <div class="reveal">
+                    <span class="rubrica">0 · Apresentação</span>
+                    <h1 id="titulo">Um segundo leitor para a <em class="destaque">minuta</em> do edital.</h1>
+                    <p class="capa__lead">
+                        O PubliCopilot lê a minuta de edital ou de contrato, estima o risco de
+                        <span class="grifo">aditivo acima de 25%, rescisão ou suspensão</span> com um modelo
+                        treinado em contratos do PNCP, aponta as cláusulas que faltam pela Lei 14.133/2021
+                        e mostra por que chegou a cada resultado.
                     </p>
-
-                    <div class="hero__actions">
-                        <a href="modulo_avaliacao/index.html" class="btn btn--primary">
-                            <span>Solicitar Acesso à Plataforma</span>
-                            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="5" y1="12" x2="19" y2="12"/>
-                                <polyline points="12 5 19 12 12 19"/>
-                            </svg>
+                    <div class="capa__acoes">
+                        <a href="modulo_avaliacao/index.html" class="btn btn--primario">
+                            Avaliar uma minuta
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </a>
-                        <a href="#metodologia" class="btn btn--secondary">
-                            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-                            </svg>
-                            <span>Conhecer a Metodologia</span>
-                        </a>
+                        <a href="#modelo" class="btn btn--linha">Ver as métricas do modelo</a>
                     </div>
-
-                    <div class="hero__trust">
-                        <span class="hero__trust-label">Em conformidade com</span>
-                        <span class="hero__trust-item">Lei 14.133/2021</span>
-                        <span class="hero__trust-item">LGPD</span>
-                        <span class="hero__trust-item">LC 182/2021</span>
+                    <div class="capa__normas">
+                        <span>Referências normativas</span>
+                        <span>Lei 14.133/2021</span>
+                        <span>LC 182/2021</span>
+                        <span>LGPD · Lei 13.709/2018</span>
                     </div>
                 </div>
 
-                <!-- Visual: Dashboard Mockup -->
-                <div class="hero__visual reveal">
-                    <div class="dashboard-mockup">
-                        <div class="dashboard-mockup__header">
-                            <span class="dashboard-mockup__dot dashboard-mockup__dot--red"></span>
-                            <span class="dashboard-mockup__dot dashboard-mockup__dot--yellow"></span>
-                            <span class="dashboard-mockup__dot dashboard-mockup__dot--green"></span>
-                            <span class="dashboard-mockup__title">publicopilot.dashboard</span>
-                        </div>
-                        <div class="dashboard-mockup__body">
-                            <div class="metric-card">
-                                <div class="metric-card__label">Score de Risco</div>
-                                <div class="metric-card__value metric-card__value--accent">87.4%</div>
-                                <div class="metric-card__trend">↑ +12% vs. média</div>
-                                <div class="metric-card__bar">
-                                    <div class="metric-card__bar-fill" style="width:87%"></div>
-                                </div>
-                            </div>
-                            <div class="metric-card">
-                                <div class="metric-card__label">Anomalias</div>
-                                <div class="metric-card__value metric-card__value--teal">3</div>
-                                <div class="metric-card__trend">detectadas em 1.2s</div>
-                                <div class="metric-card__bar">
-                                    <div class="metric-card__bar-fill" style="width:23%"></div>
-                                </div>
-                            </div>
-                            <div class="dashboard-mockup__chart">
-                                <div class="chart-label">
-                                    <span>Lacunas Contratuais</span>
-                                    <span class="chart-label__live">
-                                        <span class="hero__badge-dot"></span>
-                                        Análise ao vivo
-                                    </span>
-                                </div>
-                                <div class="chart-bars">
-                                    <div class="chart-bar" style="height:30%"></div>
-                                    <div class="chart-bar" style="height:55%"></div>
-                                    <div class="chart-bar" style="height:42%"></div>
-                                    <div class="chart-bar" style="height:78%"></div>
-                                    <div class="chart-bar" style="height:65%"></div>
-                                    <div class="chart-bar" style="height:90%"></div>
-                                    <div class="chart-bar" style="height:50%"></div>
-                                    <div class="chart-bar" style="height:72%"></div>
-                                    <div class="chart-bar" style="height:88%"></div>
-                                    <div class="chart-bar" style="height:60%"></div>
-                                    <div class="chart-bar" style="height:45%"></div>
-                                    <div class="chart-bar" style="height:70%"></div>
-                                </div>
-                            </div>
+                <!-- A minuta anotada: exemplo do que o Módulo 1 devolve -->
+                <figure class="minuta reveal" aria-label="Exemplo ilustrativo de minuta anotada pelo PubliCopilot">
+                    <div class="minuta__topo">
+                        <span class="minuta__doc">Minuta de contrato · Fase 3 · Formalização</span>
+                        <span class="selo">Exemplo ilustrativo</span>
+                    </div>
+                    <h3>Cláusula 7ª — Das obrigações da contratada</h3>
+                    <p>7.1 A contratada implantará a solução de software no prazo de 120 dias, com
+                        suporte técnico durante toda a vigência<span class="lacuna">, sem prejuízo das
+                        garantias</span><sup>1</sup>.</p>
+                    <p>7.2 Os dados tratados na execução do objeto serão mantidos em ambiente
+                        <span class="lacuna">da contratada</span><sup>2</sup>.</p>
+                    <ol class="notas">
+                        <li><span class="n">1</span><span><b>Lacuna · Garantia contratual.</b> A minuta cita garantias, mas não as define. Prioridade alta.</span></li>
+                        <li><span class="n">2</span><span><b>Lacuna · Confidencialidade/LGPD.</b> Não há cláusula de sigilo nem de tratamento de dados pessoais. Prioridade alta.</span></li>
+                        <li><span class="n ok">✓</span><span><b>Presente · Vigência e recebimento.</b> Prazo e critério de aceite identificados.</span></li>
+                    </ol>
+                    <div class="minuta__risco">
+                        <div class="minuta__risco-cab"><span>Contribuição ao risco (SHAP)</span><b>Risco elevado</b></div>
+                        <div class="shap">
+                            <div class="shap__linha"><span>complexidade textual</span><span class="shap__eixo"><span class="shap__barra mais" style="width:38%"></span></span></div>
+                            <div class="shap__linha"><span>valor estimado</span><span class="shap__eixo"><span class="shap__barra mais" style="width:26%"></span></span></div>
+                            <div class="shap__linha"><span>prazo de vigência</span><span class="shap__eixo"><span class="shap__barra mais" style="width:14%"></span></span></div>
+                            <div class="shap__linha"><span>modalidade</span><span class="shap__eixo"><span class="shap__barra menos" style="width:12%"></span></span></div>
+                            <div class="shap__linha"><span>nº de fornecedores</span><span class="shap__eixo"><span class="shap__barra menos" style="width:8%"></span></span></div>
                         </div>
                     </div>
-                </div>
+                </figure>
             </div>
         </section>
 
-        <!-- ============================================================
-             SEÇÃO DE MÉTRICAS
-             ============================================================ -->
-        <section class="metrics" aria-labelledby="metrics-title">
-            <div class="container metrics__inner">
-                <span class="metrics__label">Resultados do Modelo · 100.000 contratos PNCP</span>
-                <h2 class="metrics__title" id="metrics-title">Métricas reportadas com rigor acadêmico</h2>
-                <p class="metrics__subtitle">Estatísticas de desempenho do classificador Random Forest treinado sobre dados censitários do PNCP (2021-2024).</p>
-
-                <div class="metrics__grid reveal">
-                    <div class="metric">
-                        <div class="metric__value">572k+</div>
-                        <div class="metric__label-text">Contratos PNCP na base censitária</div>
-                    </div>
-
-                    <div class="metric">
-                        <div class="metric__value">100k</div>
-                        <div class="metric__label-text">Amostra aleatória para treino</div>
-                    </div>
-
-                    <div class="metric">
-                        <div class="metric__value metric__value--teal">8.547</div>
-                        <div class="metric__label-text">Acórdãos TCU analisados</div>
-                    </div>
-
-                    <div class="metric metric--academic">
-                        <div class="metric__value-group">
-                            <span class="metric__value">93,36%</span>
-                            <span class="metric__divider">·</span>
-                            <span class="metric__value">90,83%</span>
-                            <span class="metric__divider">·</span>
-                            <span class="metric__value">26,39%</span>
-                        </div>
-                        <div class="metric__label-text">
-                            Acurácia · AUC-ROC · F1-Score
-                            <span class="metric__tooltip" data-tooltip="F1-Score de 26,39% reflete o desbalanceamento de classes: apenas 1,99% dos contratos apresentam evento adverso (aditivo > 25%, rescisão ou suspensão). AUC-ROC de 90,83% confirma o poder discriminante do modelo, independentemente da classe majoritária.">?</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============================================================
-             SEÇÃO DE RECURSOS
-             ============================================================ -->
-        <section class="features" id="recursos" aria-labelledby="features-title">
+        <!-- ============ 1 · O MODELO ============ -->
+        <section class="secao" id="modelo" aria-labelledby="modelo-titulo">
             <div class="container">
-                <header class="features__header reveal">
-                    <h2 class="features__title" id="features-title">
-                        Capacidades <span class="features__title-highlight">institucionais</span> para
-                        análise de risco contratual
-                    </h2>
-                    <p class="features__subtitle">
-                        Tecnologia auditável, explicável e treinada com dados públicos
-                        para fortalecer a tomada de decisão no setor público.
+                <div class="secao__cab reveal">
+                    <div>
+                        <span class="rubrica">1 · O modelo</span>
+                        <h2 id="modelo-titulo">Treinado no histórico <em class="destaque">real</em> das contratações.</h2>
+                    </div>
+                    <p class="secao__intro">
+                        Um Random Forest com detecção de anomalia (Isolation Forest), treinado com contratos
+                        do Portal Nacional de Contratações Públicas. O alvo é o evento adverso <em>ex-post</em>:
+                        aditivo acima de 25%, rescisão ou suspensão.
                     </p>
-                </header>
+                </div>
 
-                <div class="features__grid">
-                    <article class="feature-card reveal">
-                        <div class="feature-card__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M9 12l2 2 4-4"/>
-                                <path d="M21 12c-1 5-5 8-9 8-4 0-8-3-9-8 1-5 5-8 9-8 4 0 8 3 9 8z"/>
-                            </svg>
-                        </div>
-                        <h3 class="feature-card__title">Detecção de Assimetrias</h3>
-                        <p class="feature-card__description">
-                            Identificação automática de lacunas contratuais, inconsistências
-                            jurídicas e riscos potenciais em minutas de editais via NLP com 16 padrões
-                            da Lei 14.133/2021.
-                        </p>
-                    </article>
+                <div class="numeros reveal">
+                    <div><b>611.896</b><span>contratos do PNCP na base, deduplicados</span></div>
+                    <div><b>100.000</b><span>contratos na amostra de treino</span></div>
+                    <div><b>2,48%</b><span>com evento adverso: a classe é rara</span></div>
+                    <div><b>93,1%</b><span>AUC-ROC no conjunto de teste</span></div>
+                </div>
 
-                    <article class="feature-card reveal">
-                        <div class="feature-card__icon feature-card__icon--gold" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z"/>
-                                <path d="M20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
-                            </svg>
-                        </div>
-                        <h3 class="feature-card__title">Geração de Cláusulas</h3>
-                        <p class="feature-card__description">
-                            Recomendações de cláusulas específicas para editais de inovação
-                            e sustentabilidade, com justificativas baseadas em XAI (Explainable AI)
-                            e referências contratuais fundamentadas.
-                        </p>
-                    </article>
+                <div class="metricas">
+                    <figure class="quadro reveal">
+                        <figcaption class="quadro__titulo"><b>Quadro 1</b> · Desempenho no mesmo conjunto de teste (n = 20.000)</figcaption>
+                        <table>
+                            <thead>
+                                <tr><th scope="col">Modelo</th><th scope="col">Precisão</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">AUC-ROC</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr class="nosso"><td>Random Forest + Isolation Forest (11 var.)</td><td>20,33%</td><td>67,74%</td><td>31,27%</td><td>93,09%</td></tr>
+                                <tr><td>Random Forest sem IF (9 var.)</td><td>18,11%</td><td>66,94%</td><td>28,51%</td><td>91,26%</td></tr>
+                                <tr><td>Árvore de decisão</td><td>16,21%</td><td>65,12%</td><td>25,95%</td><td>79,51%</td></tr>
+                                <tr><td>Regressão logística</td><td>6,57%</td><td>78,02%</td><td>12,11%</td><td>80,35%</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="quadro__fonte">Fonte: PNCP, contratos de 2021 a 2024. Validação cruzada em 5 partes: 92,58% de acurácia (± 0,32).</p>
+                    </figure>
 
-                    <article class="feature-card reveal">
-                        <div class="feature-card__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
-                                <polyline points="9 11 12 14 22 4"/>
-                                <path d="M9 17H5"/>
-                            </svg>
-                        </div>
-                        <h3 class="feature-card__title">Análise de Jurisprudência</h3>
-                        <p class="feature-card__description">
-                            Referenciação automática com acórdãos do TCU e tribunais de contas
-                            para conformidade legal, mitigação de riscos e fundamentação de decisões.
+                    <aside class="ressalva reveal">
+                        <span class="rotulo">Ressalva de leitura</span>
+                        <p>
+                            A acurácia (92,62%) engana quando o evento é raro: um classificador que sempre
+                            responde "sem risco" acertaria 97,52%. Por isso o modelo é avaliado pela AUC-ROC
+                            e pelo recall. Ele encontra dois em cada três contratos que terminaram em evento
+                            adverso, ao custo de alarmes falsos, que o servidor confere.
                         </p>
-                    </article>
-
-                    <article class="feature-card reveal">
-                        <div class="feature-card__icon feature-card__icon--gold" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <ellipse cx="12" cy="5" rx="9" ry="3"/>
-                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
-                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
-                            </svg>
-                        </div>
-                        <h3 class="feature-card__title">Base Censitária PNCP</h3>
-                        <p class="feature-card__description">
-                            Modelo treinado com a base pública do Portal Nacional de
-                            Contratações Públicas — auditável, replicável e fundamentado em dados
-                            oficiais.
+                        <p>
+                            O F1 de 31% é o esperado para esse desbalanceamento, e é reportado como está.
                         </p>
-                    </article>
-
-                    <article class="feature-card reveal">
-                        <div class="feature-card__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                                <path d="M9 12l2 2 4-4"/>
-                            </svg>
-                        </div>
-                        <h3 class="feature-card__title">Conformidade Legal</h3>
-                        <p class="feature-card__description">
-                            Validação contínua com a Lei de Licitações (14.133/2021),
-                            Marco Legal das Startups (LC 182/2021) e Lei Geral de Proteção de
-                            Dados (LGPD).
-                        </p>
-                    </article>
-
-                    <article class="feature-card reveal">
-                        <div class="feature-card__icon feature-card__icon--gold" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="3"/>
-                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-                            </svg>
-                        </div>
-                        <h3 class="feature-card__title">Explicabilidade (XAI)</h3>
-                        <p class="feature-card__description">
-                            Cada recomendação inclui justificativa transparente via SHAP
-                            (SHapley Additive exPlanations) — atendendo aos princípios de
-                            IA Explicável e auditoria algorítmica.
-                        </p>
-                    </article>
+                    </aside>
                 </div>
             </div>
         </section>
 
-        <!-- ============================================================
-             SEÇÃO DE MÓDULOS
-             ============================================================ -->
-        <section class="modules" id="modulos" aria-labelledby="modules-title">
+        <!-- ============ 2 · MÓDULOS ============ -->
+        <section class="secao" id="modulos" aria-labelledby="modulos-titulo">
             <div class="container">
-                <header class="features__header reveal">
-                    <h2 class="features__title" id="modules-title">Módulos da plataforma</h2>
-                    <p class="features__subtitle">
-                        Dois módulos integrados para análise e geração de conteúdo contratual,
-                        com autenticação obrigatória e auditoria completa.
+                <div class="secao__cab reveal">
+                    <div>
+                        <span class="rubrica">2 · Módulos</span>
+                        <h2 id="modulos-titulo">Duas peças: <em class="destaque">avaliar</em> e <em class="destaque">redigir</em>.</h2>
+                    </div>
+                    <p class="secao__intro">
+                        Cole a minuta (até 300 mil caracteres). O resultado sai em segundos, com a base
+                        legal de cada apontamento e um resumo em linguagem simples.
                     </p>
-                </header>
+                </div>
 
-                <div class="modules__grid">
-                    <article class="module-card reveal">
-                        <span class="module-card__badge">Módulo 1</span>
-                        <h3 class="module-card__title">Avaliação de Minutas</h3>
-                        <p class="module-card__description">
-                            Recebimento de minutas de editais e contratos para análise de
-                            conformidade, identificação de assimetrias e detecção de lacunas
-                            contratuais com Machine Learning real.
-                        </p>
-                        <ul class="module-card__features">
-                            <li class="module-card__feature">
-                                <svg class="module-card__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="20 6 9 17 4 12"/>
-                                </svg>
-                                NLP para classificação de cláusulas (16 padrões da Lei 14.133)
-                            </li>
-                            <li class="module-card__feature">
-                                <svg class="module-card__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="20 6 9 17 4 12"/>
-                                </svg>
-                                Detecção automática de lacunas contratuais
-                            </li>
-                            <li class="module-card__feature">
-                                <svg class="module-card__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="20 6 9 17 4 12"/>
-                                </svg>
-                                Isolation Forest + Random Forest treinados no PNCP
-                            </li>
-                            <li class="module-card__feature">
-                                <svg class="module-card__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="20 6 9 17 4 12"/>
-                                </svg>
-                                Explicabilidade SHAP + contrafactuais normativos
-                            </li>
-                            <li class="module-card__feature">
-                                <svg class="module-card__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="20 6 9 17 4 12"/>
-                                </svg>
-                                Recomendações com fundamentos jurídicos (XAI)
-                            </li>
+                <div class="pecas">
+                    <article class="peca reveal" style="--sec:'1'">
+                        <div class="peca__num"><span>Módulo 1</span><span>Entrada: minuta</span></div>
+                        <h3>Avaliação de minutas</h3>
+                        <p>Lê o edital ou o contrato e devolve o risco, as lacunas e a explicação.</p>
+                        <ul class="itens">
+                            <li>Score de risco de evento adverso, com a contribuição de cada variável (SHAP)</li>
+                            <li>16 padrões de cláusula da Lei 14.133/2021 e as lacunas, com prioridade</li>
+                            <li>Detecção de texto atípico frente aos objetos do PNCP (Isolation Forest)</li>
+                            <li>Contrafactuais: o que mudaria na minuta para reduzir o risco</li>
+                            <li>"Entenda o resultado", em linguagem simples</li>
                         </ul>
-                        <a href="modulo_avaliacao/index.html" class="btn btn--primary module-card__cta">
-                            <span>Acessar Avaliação</span>
-                            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="5" y1="12" x2="19" y2="12"/>
-                                <polyline points="12 5 19 12 12 19"/>
-                            </svg>
+                        <a href="modulo_avaliacao/index.html" class="btn btn--primario">
+                            Abrir a avaliação
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </a>
                     </article>
 
-                    <article class="module-card module-card--green reveal">
-                        <span class="module-card__badge">Módulo 2</span>
-                        <h3 class="module-card__title">Geração de Cláusulas</h3>
-                        <p class="module-card__description">
-                            Recomendação de cláusulas para editais de inovação e sustentabilidade,
-                            com geração de minutas completas e justificativas XAI normativamente
-                            ancoradas.
-                        </p>
-                        <ul class="module-card__features">
-                            <li class="module-card__feature">
-                                <svg class="module-card__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="20 6 9 17 4 12"/>
-                                </svg>
-                                Templates alinhados à Lei 14.133/2021
-                            </li>
-                            <li class="module-card__feature">
-                                <svg class="module-card__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="20 6 9 17 4 12"/>
-                                </svg>
-                                Conformidade com Marco Legal das Startups (LC 182/2021)
-                            </li>
-                            <li class="module-card__feature">
-                                <svg class="module-card__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="20 6 9 17 4 12"/>
-                                </svg>
-                                Geração de minutas completas com placeholders
-                            </li>
-                            <li class="module-card__feature">
-                                <svg class="module-card__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="20 6 9 17 4 12"/>
-                                </svg>
-                                Justificativas XAI detalhadas e auditáveis
-                            </li>
-                            <li class="module-card__feature">
-                                <svg class="module-card__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="20 6 9 17 4 12"/>
-                                </svg>
-                                Conformidade com LGPD e Lei 14.133/2021
-                            </li>
+                    <article class="peca reveal" style="--sec:'2'">
+                        <div class="peca__num"><span>Módulo 2</span><span>Entrada: objeto</span></div>
+                        <h3>Geração de cláusulas</h3>
+                        <p>Redige cláusulas ou a minuta completa, com a justificativa de cada uma.</p>
+                        <ul class="itens">
+                            <li>Escopo à escolha: cláusulas avulsas ou edital completo</li>
+                            <li>Base legal e justificativa (XAI) em cada cláusula</li>
+                            <li>Pontos de atenção para o redator conferir</li>
+                            <li>Inovação e Marco Legal das Startups (LC 182/2021)</li>
+                            <li>Texto pronto para copiar para o processo</li>
                         </ul>
-                        <a href="modulo_geracao/index.html" class="btn btn--secondary module-card__cta">
-                            <span>Acessar Geração</span>
-                            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="5" y1="12" x2="19" y2="12"/>
-                                <polyline points="12 5 19 12 12 19"/>
-                            </svg>
+                        <a href="modulo_geracao/index.html" class="btn btn--linha">
+                            Abrir a geração
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </a>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- ============================================================
-             SEÇÃO DE METODOLOGIA / SOBRE
-             ============================================================ -->
-        <section class="features" id="metodologia" aria-labelledby="metodologia-title">
+        <!-- ============ 3 · FASE DO CICLO ============ -->
+        <section class="secao" id="ciclo" aria-labelledby="ciclo-titulo">
             <div class="container">
-                <header class="features__header reveal">
-                    <h2 class="features__title" id="metodologia-title">
-                        Rigor <span class="features__title-highlight">acadêmico</span> e
-                        científico
-                    </h2>
-                    <p class="features__subtitle">
-                        Metodologia Design Science Research (DSR) com revisão de
-                        literatura em Design Science, XAI, e Custos de Transação.
+                <div class="secao__cab reveal">
+                    <div>
+                        <span class="rubrica">3 · Ciclo da contratação</span>
+                        <h2 id="ciclo-titulo">Cada documento é lido na sua <em class="destaque">fase</em>.</h2>
+                    </div>
+                    <p class="secao__intro">
+                        O PubliCopilot identifica o tipo de documento, a fase e a modalidade, e aplica o
+                        checklist legal daquela etapa. Um termo de referência não é cobrado como um contrato.
                     </p>
-                </header>
+                </div>
+                <ol class="fases reveal">
+                    <li><span class="ord">1</span><b>Planejamento</b><span>Fase preparatória: estudo técnico preliminar, termo de referência, matriz de riscos.</span></li>
+                    <li><span class="ord">2</span><b>Seleção do fornecedor</b><span>Edital, critério de julgamento e habilitação.</span></li>
+                    <li><span class="ord">3</span><b>Formalização</b><span>Minuta de contrato: obrigações, garantias, sanções, rescisão.</span></li>
+                    <li><span class="ord">4</span><b>Gestão e execução</b><span>Recebimento, níveis de serviço, aditivos e fiscalização.</span></li>
+                </ol>
+            </div>
+        </section>
 
-                <div class="features__grid">
-                    <article class="feature-card reveal">
-                        <div class="feature-card__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M3 3v18h18"/>
-                                <path d="M7 16l4-4 4 4 5-5"/>
-                            </svg>
-                        </div>
-                        <h3 class="feature-card__title">Análise Censitária PNCP</h3>
-                        <p class="feature-card__description">
-                            Base censitária de 572.045 contratos do Portal Nacional de
-                            Contratações Públicas (2021-2024) com filtros de complexidade
-                            textual e análise de eventos adversos <em>ex-post</em>.
+        <!-- ============ 4 · EXPLICAÇÃO E DADOS ============ -->
+        <section class="secao" id="explicacao" aria-labelledby="explicacao-titulo">
+            <div class="container">
+                <div class="secao__cab reveal">
+                    <div>
+                        <span class="rubrica">4 · Explicação e dados</span>
+                        <h2 id="explicacao-titulo">Nenhum resultado <em class="destaque">sem motivo</em>.</h2>
+                    </div>
+                    <p class="secao__intro">
+                        Um apoio à decisão no setor público precisa poder ser auditado. Por isso cada número
+                        vem com a sua explicação, e os dados pessoais saem do texto antes de qualquer envio.
+                    </p>
+                </div>
+                <div class="dupla">
+                    <div class="reveal">
+                        <span class="rubrica">4.1 · Explicabilidade</span>
+                        <h3>SHAP e contrafactuais normativos</h3>
+                        <p>
+                            O valor SHAP mostra quanto cada variável empurrou o risco para cima ou para baixo
+                            naquela minuta. O contrafactual diz o que mudar, com o artigo da lei que fundamenta
+                            a mudança.
                         </p>
-                    </article>
-
-                    <article class="feature-card reveal">
-                        <div class="feature-card__icon feature-card__icon--gold" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-                            </svg>
-                        </div>
-                        <h3 class="feature-card__title">Design Science Research</h3>
-                        <p class="feature-card__description">
-                            Metodologia DSR (Hevner et al., 2004; Peffers et al., 2007)
-                            com ciclos iterativos de construção, demonstração e avaliação
-                            do artefato computacional.
+                        <p>Cada cláusula gerada no Módulo 2 traz a base legal e a justificativa.</p>
+                    </div>
+                    <div class="reveal">
+                        <span class="rubrica">4.2 · Privacidade</span>
+                        <h3>Anonimização antes do modelo de linguagem</h3>
+                        <p>
+                            O resumo em linguagem simples e a geração usam um modelo de linguagem externo.
+                            Antes do envio, CPF, e-mail, telefone e matrícula são substituídos no texto.
                         </p>
-                    </article>
-
-                    <article class="feature-card reveal">
-                        <div class="feature-card__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-                                <circle cx="9" cy="7" r="4"/>
-                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                            </svg>
+                        <div class="exemplo-anon" aria-label="Exemplo de anonimização">
+                            Fiscal: João S., matrícula <span class="tarja">0000000</span><br>
+                            CPF <span class="tarja">000.000.000-00</span> · <span class="tarja">fiscal@orgao.gov.br</span>
                         </div>
-                        <h3 class="feature-card__title">Avaliação com Especialistas</h3>
-                        <p class="feature-card__description">
-                            Validação do artefato com painel de especialistas em compras
-                            públicas via heurística TAM (Technology Acceptance Model),
-                            conforme protocolo DSR.
-                        </p>
-                    </article>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- ============================================================
-             CTA FINAL
-             ============================================================ -->
-        <section class="cta" id="sobre" aria-labelledby="cta-title">
-            <div class="container cta__inner reveal">
-                <h2 class="cta__title" id="cta-title">
-                    Solicite acesso à plataforma de pesquisa
-                </h2>
-                <p class="cta__description">
-                    O PubliCopilot é um artefato de pesquisa em desenvolvimento.
-                    O acesso é gratuito para servidores públicos, pesquisadores e
-                    órgãos de controle durante a fase de validação.
+        <!-- ============ 5 · MÉTODO ============ -->
+        <section class="secao" id="metodo" aria-labelledby="metodo-titulo">
+            <div class="container">
+                <div class="secao__cab reveal">
+                    <div>
+                        <span class="rubrica">5 · Método</span>
+                        <h2 id="metodo-titulo">Um artefato de <em class="destaque">Design Science</em>.</h2>
+                    </div>
+                    <p class="secao__intro">
+                        O PubliCopilot é o artefato de uma pesquisa de doutorado em Contabilidade, construído
+                        e avaliado em ciclos, com fundamentação em XAI e em custos de transação.
+                    </p>
+                </div>
+                <ol class="metodo reveal">
+                    <li><span class="rubrica">5.1</span><b>Problema</b><span>Assimetria de informação e lacunas contratuais em compras públicas complexas.</span></li>
+                    <li><span class="rubrica">5.2</span><b>Objetivos</b><span>Risco estimado, lacunas apontadas e cláusulas sugeridas, todos explicáveis.</span></li>
+                    <li><span class="rubrica">5.3</span><b>Construção</b><span>Modelos treinados no PNCP, regras da Lei 14.133 e geração com base legal.</span></li>
+                    <li><span class="rubrica">5.4</span><b>Demonstração</b><span>A plataforma em produção, aberta a minutas de editais e contratos.</span></li>
+                    <li><span class="rubrica">5.5</span><b>Avaliação</b><span>Painel de especialistas em compras públicas, com o modelo TAM.</span></li>
+                    <li><span class="rubrica">5.6</span><b>Comunicação</b><span>Artigos científicos e este site, com as métricas reportadas por inteiro.</span></li>
+                </ol>
+                <p class="referencias">
+                    Hevner et al. (2004), <em>MIS Quarterly</em>; Peffers et al. (2007), <em>Journal of Management Information Systems</em>.
+                    · <a href="artigos_congressos/BTCongress/Artigo-Tecnologico-Copiloto/artigo_02_tecnologico.html">Ler o artigo tecnológico do copiloto</a>
                 </p>
-                <div class="cta__actions">
-                    <button class="btn btn--primary" type="button" id="cta-signup-btn">
-                        <span>Solicitar Acesso</span>
-                        <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12"/>
-                            <polyline points="12 5 19 12 12 19"/>
-                        </svg>
-                    </button>
-                    <a href="#metodologia" class="btn btn--ghost">
-                        <span>Ler Paper Acadêmico</span>
-                    </a>
+            </div>
+        </section>
+
+        <!-- ============ FECHO ============ -->
+        <section class="fecho" id="acesso" aria-labelledby="acesso-titulo">
+            <div class="container fecho__grade">
+                <div class="reveal">
+                    <span class="rubrica">6 · Acesso</span>
+                    <h2 id="acesso-titulo">Gratuito durante a <em>fase de validação</em>.</h2>
+                    <p>
+                        Para servidores públicos, agentes de contratação, pesquisadores e órgãos de controle.
+                        Sua avaliação faz parte da pesquisa.
+                    </p>
+                    <div class="capa__acoes">
+                        <button class="btn btn--primario" type="button" id="cta-signup-btn">
+                            Solicitar acesso
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </button>
+                        <a href="modulo_avaliacao/index.html" class="btn btn--linha">Já tenho código de acesso</a>
+                    </div>
+                </div>
+                <div class="aviso reveal">
+                    <span class="rotulo">Nota</span>
+                    O PubliCopilot é um artefato de pesquisa e uma ferramenta de apoio à decisão. Não
+                    substitui o parecer jurídico nem a decisão do agente de contratação, que continua
+                    responsável pelo processo.
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- ============================================================
-         FOOTER
-         ============================================================ -->
-    <footer class="footer" role="contentinfo">
+    <footer class="rodape">
         <div class="container">
-            <div class="footer__grid">
+            <div class="rodape__grade">
                 <div>
-                    <div class="footer__brand">
-                        <img src="publicopilot.png" alt="PubliCopilot" width="40" height="40">
-                        <span class="footer__brand-name">PubliCopilot</span>
+                    <div class="rodape__marca">
+                        <img src="publicopilot.png" alt="" width="32" height="32">
+                        <b>PubliCopilot</b>
                     </div>
-                    <p class="footer__description">
-                        Copiloto algorítmico para análise de editais de compras
-                        públicas complexas. Pesquisa de Doutorado em Contabilidade
-                        pela Fucape Business School.
-                    </p>
+                    <p>Copiloto algorítmico para minutas de compras públicas. Pesquisa de Doutorado em
+                        Contabilidade, Fucape Business School.</p>
                 </div>
-
                 <div>
-                    <h4 class="footer__title">Pesquisa</h4>
-                    <ul class="footer__list">
-                        <li><a href="#metodologia" class="footer__link">Metodologia DSR</a></li>
-                        <li><a href="#metodologia" class="footer__link">Modelo PNCP</a></li>
-                        <li><a href="#metodologia" class="footer__link">Avaliação com especialistas</a></li>
+                    <h4>Plataforma</h4>
+                    <ul>
+                        <li><a href="modulo_avaliacao/index.html">Avaliação de minutas</a></li>
+                        <li><a href="modulo_geracao/index.html">Geração de cláusulas</a></li>
+                        <li><a href="docs/jornada-diagrama.html">Jornada e arquitetura</a></li>
                     </ul>
                 </div>
-
                 <div>
-                    <h4 class="footer__title">Plataforma</h4>
-                    <ul class="footer__list">
-                        <li><a href="modulo_avaliacao/index.html" class="footer__link">Módulo Avaliação</a></li>
-                        <li><a href="modulo_geracao/index.html" class="footer__link">Módulo Geração</a></li>
-                        <li><a href="#" class="footer__link">Documentação</a></li>
+                    <h4>Pesquisa</h4>
+                    <ul>
+                        <li><a href="#modelo">O modelo e as métricas</a></li>
+                        <li><a href="#metodo">Método DSR</a></li>
+                        <li><a href="artigos_congressos/BTCongress/Artigo-Tecnologico-Copiloto/artigo_02_tecnologico.html">Artigo tecnológico</a></li>
                     </ul>
                 </div>
-
                 <div>
-                    <h4 class="footer__title">Legal</h4>
-                    <ul class="footer__list">
-                        <li><a href="#" class="footer__link">Lei 14.133/2021</a></li>
-                        <li><a href="#" class="footer__link">LGPD</a></li>
-                        <li><a href="#" class="footer__link">LC 182/2021</a></li>
+                    <h4>Legislação</h4>
+                    <ul>
+                        <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm" target="_blank" rel="noopener">Lei 14.133/2021</a></li>
+                        <li><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp182.htm" target="_blank" rel="noopener">LC 182/2021</a></li>
+                        <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener">LGPD · Lei 13.709/2018</a></li>
                     </ul>
                 </div>
             </div>
-
-            <div class="footer__bottom">
-                <div class="footer__bottom-meta">
-                    <strong>Pesquisa de Doutorado</strong> · Fucape Business School
-                </div>
-                <div class="footer__bottom-meta">
-                    <span>© 2026 PubliCopilot. Todos os direitos reservados.</span>
-                </div>
+            <div class="rodape__base">
+                <span>Pesquisa de Doutorado · Fucape Business School</span>
+                <span>© 2026 PubliCopilot</span>
             </div>
         </div>
     </footer>
 
-    <!-- Script de animações de scroll (IntersectionObserver) -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Animação fade-in-up ao rolar
+            // Entrada ao rolar
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -618,51 +409,28 @@
                     }
                 });
             }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
             document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-            // Navbar scroll effect
+            // Filete da navegação ao rolar
             const nav = document.getElementById('navbar');
             if (nav) {
-                let lastScroll = 0;
                 window.addEventListener('scroll', () => {
-                    const currentScroll = window.pageYOffset;
-                    if (currentScroll > 10) {
-                        nav.classList.add('is-scrolled');
-                    } else {
-                        nav.classList.remove('is-scrolled');
-                    }
-                    lastScroll = currentScroll;
+                    nav.classList.toggle('is-scrolled', window.pageYOffset > 10);
                 }, { passive: true });
             }
 
-            // CTA button
-            const ctaSignup = document.getElementById('cta-signup-btn');
-            if (ctaSignup) {
-                ctaSignup.onclick = () => {
-                    if (typeof PubliAuth !== 'undefined') {
-                        PubliAuth.abrirCadastro();
-                    }
-                };
-            }
-
-            // Login/Signup buttons
+            // Login e cadastro
+            const abrir = (modo) => () => {
+                if (typeof PubliAuth !== 'undefined') PubliAuth.abrirLogin(modo);
+            };
             const btnLogin = document.getElementById('btn-login');
             const btnSignup = document.getElementById('btn-signup');
-            if (btnLogin) {
-                btnLogin.onclick = () => {
-                    if (typeof PubliAuth !== 'undefined') {
-                        PubliAuth.abrirLogin('login');
-                    }
-                };
-            }
-            if (btnSignup) {
-                btnSignup.onclick = () => {
-                    if (typeof PubliAuth !== 'undefined') {
-                        PubliAuth.abrirLogin('signup');
-                    }
-                };
-            }
+            const ctaSignup = document.getElementById('cta-signup-btn');
+            if (btnLogin) btnLogin.onclick = abrir('login');
+            if (btnSignup) btnSignup.onclick = abrir('signup');
+            if (ctaSignup) ctaSignup.onclick = () => {
+                if (typeof PubliAuth !== 'undefined') PubliAuth.abrirCadastro();
+            };
         });
 
         // Telemetria: registrar page_view da landing
