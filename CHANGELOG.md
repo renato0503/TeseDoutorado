@@ -16,6 +16,7 @@ cada trabalho está no documento indicado na coluna "Detalhes".
 - **Dados canônicos**: `Tese/dados_canonicos.json`, `resultados_reais.json` e `stats_compras_complexas.json` regenerados; scripts `reanalise_artigo01_v34.py` e `gerar_figuras_artigo1.py`.
 - **SESP/MT**: TCLE e proposta atualizados para as métricas v3.4 e PDFs regenerados; documentação técnica do produto gerada como `Produto_tecnologico_Publicopilot_v3-4.pdf`.
 - **Pendências**: CEP + Delphi enxuto (5–6 especialistas), rotação de chaves/senhas e commit do trabalho.
+- **CTDG-SI 2027**: pacote de submissão criado em `CTDG_SI_2027/` (ficha de 2 páginas, carta do orientador e checklist); submissão **abandonada por decisão do autor em 30/11/2026**, mantida como rascunho.
 
 ---
 

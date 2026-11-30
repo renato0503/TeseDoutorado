@@ -2,6 +2,7 @@
 
 **Levantado em:** 30/11/2026
 **Atualizado em:** 30/11/2026 (execução do discurso único e integração dos 3 artigos)
+**Registro completo da sessão:** `Tese/HANDOFF.md` (decisões, números canônicos, o que mudou e o que falta).
 
 ## Status da execução (30/11/2026)
 

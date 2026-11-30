@@ -124,7 +124,7 @@ python scripts\gerar_figuras_artigo1.py
 1. CEP da Fucape + envio do Protocolo de Avaliação à SESP/MT; execução do Delphi enxuto.
 2. Rotação das chaves NVIDIA/DeepSeek e das senhas de teste.
 3. Commit do trabalho (feito em 30/11/2026).
-4. Submissão ao CTDG-SI 2027 (ficha de submissão, carta do orientador e comprovante de defesa).
+4. CTDG-SI 2027: pacote de submissão criado em `CTDG_SI_2027/` e **abandonado por decisão do autor em 30/11/2026** (mantido como rascunho).
 
 ---
 
