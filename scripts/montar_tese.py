@@ -2,10 +2,15 @@
 Monta a tese unificada com conteudo completo dos artigos.
 """
 import re
+import sys
+from pathlib import Path
 
-thesis_path = r"C:\Users\Renato\Documents\Doutorado\Tese\tese_draft.html"
-art01_path = r"C:\Users\Renato\Documents\Doutorado\Tese\artigos_tese\01-Artigo-Cientifico-Diagnostico\artigo_01_diagnostico.html"
-art02_path = r"C:\Users\Renato\Documents\Doutorado\Tese\artigos_tese\02-Artigo-Tecnologico-Copiloto\artigo_02_tecnologico.html"
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import ROOT
+
+thesis_path = ROOT / "Tese" / "tese_draft.html"
+art01_path = ROOT / "Tese" / "artigos_tese" / "01-Artigo-Cientifico-Diagnostico" / "artigo_01_diagnostico.html"
+art02_path = ROOT / "Tese" / "artigos_tese" / "02-Artigo-Tecnologico-Copiloto" / "artigo_02_tecnologico.html"
 
 with open(thesis_path, "r", encoding="utf-8") as f:
     thesis = f.read()

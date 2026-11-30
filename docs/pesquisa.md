@@ -240,6 +240,52 @@ site:linkedin.com/pulse "compras públicas" tecnologia
 
 ---
 
+## Ferramentas e Ambiente Técnico (atualizado em 26/10/2026)
+
+### Base de dados e pipeline
+
+| Ferramenta | Uso | Local |
+|---|---|---|
+| **DuckDB 1.5.5** | Banco canônico dos contratos PNCP — fonte única dos datasets do Copiloto | `D:\Dev\PNCP\data\pncp.duckdb` (1,4 GB) |
+| **uv 0.10.7** | Criação de ambientes Python isolados e reprodutíveis | `PubliCopilot\functions\train_venv` (Python 3.11.14) |
+| **repo_paths.py** | Âncora de caminhos do repositório (relativo, portátil entre unidades) | raiz do repositório |
+
+### Stack do modelo de ML (fixada em `PubliCopilot/functions/requirements.txt`)
+
+| Pacote | Versão | Papel |
+|---|---|---|
+| Python | 3.11.14 | Runtime da Cloud Function (Gen2) |
+| numpy | 2.4.6 | Álgebra numérica |
+| pandas | 2.3.3 | Manipulação tabular |
+| scikit-learn | 1.9.1 | Random Forest, Isolation Forest, TF-IDF, encoders |
+| shap | 0.49.1 | TreeExplainer (explicabilidade) |
+| joblib | 1.6.0 | Serialização |
+| scipy | 1.17.1 | Estatística |
+
+> As versões são **fixadas** porque os pickles de scikit-learn/shap não carregam
+> sob versões diferentes (`InconsistentVersionWarning`).
+
+### Geração de IA no produto
+
+| Item | Valor |
+|---|---|
+| Provedor | NVIDIA AI Foundation API (`integrate.api.nvidia.com`) |
+| Modelo | `nvidia/nemotron-3.5-bolt-e4b` — configurável via env `NVIDIA_MODEL` |
+| Credencial | env `NVIDIA_API_KEY` (nunca versionada) |
+| Timeout | 180 s (cliente) / 240 s (função) |
+| Fallback | templates estáticos (Lei 14.133/2021) quando a API falha |
+
+> ⚠️ Modelos da NVIDIA são **descontinuados periodicamente**:
+> `meta/llama-3.3-70b-instruct` saiu de mercado em 26/08/2026 (HTTP 410) e o
+> Módulo de Geração passou a cair silenciosamente no fallback até 26/10/2026.
+> Antes de confiar na Geração por IA, verifique a disponibilidade do modelo:
+> ```bash
+> curl -s https://integrate.api.nvidia.com/v1/models -H "Authorization: Bearer $NVIDIA_API_KEY"
+> ```
+> A lista completa de modelos acessíveis à sua chave varia por conta.
+
+---
+
 ## Base de Referências (APA)
 
 ### Transparência Algorítmica
@@ -299,7 +345,7 @@ site:linkedin.com/pulse "compras públicas" tecnologia
 
 1. **Autenticação:** PNCP requer API Key (processo de registro em andamento)
 2. **Volume:** Base histórica a partir de 2020 - limite temporal
-3. **Formato:** HTML em editais，需要 parsing de PDF para texto
+3. **Formato:** HTML em editais; requer parsing de PDF para texto
 4. **Rate Limits:** Necessidade de controle de requisições
 5. **Estrutura:** Dados de planejamento vs execução em APIs distintas
 

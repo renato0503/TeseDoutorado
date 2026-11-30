@@ -2,7 +2,7 @@
 
 **plataforma:** `https://publicopiloto.web.app`  
 **Cloud Function:** `https://us-central1-publicopiloto.cloudfunctions.net/analisar_minuta`  
-**Status:** Produção (Blaze) — 15/10/2026
+**Status:** Produção (Blaze) — 15/10/2026 · atualizado 26/10/2026 (v3.2: acesso por código, DeepSeek, fase do ciclo)
 
 ---
 
@@ -78,6 +78,33 @@ Landing
 8.(Telemetria) Cada ação gera evento em logs/:
    → page_view, avaliar_click, avaliar_inicio, avaliar_sucesso/erro
    → Todos os eventos são gravados com uid/orgaoId/timestamp
+```
+
+---
+
+## Jornada 1b — Demonstração com código de acesso (v3.2)
+
+```
+1. Recebe o código de acesso do administrador (não é e-mail/senha)
+
+2. Abre /modulo_avaliacao/ ou /modulo_geracao/
+   → Overlay "Digite o código de acesso" (public/js/acesso.js)
+   → Código validado por hash SHA-256 e salvo no navegador
+
+3. Módulo de Avaliação
+   → Cola o documento (até 300 mil caracteres) + valor, vigência, UF, instrumento
+   → Relatório técnico: nota, cláusulas, lacunas, recomendações, SHAP
+   → Card "Fase do ciclo da contratação": documento, fase (1-4), modalidade,
+     checklist legal da fase (Encontrado / Não encontrado)
+   → Card "Entenda o resultado (linguagem simples)" (DeepSeek), começando
+     pela fase do ciclo e cobrando só o que a lei exige nela
+
+4. Módulo de Geração
+   → "Gerar Edital Completo" (minuta integral) ou "Gerar Apenas Cláusulas"
+   → Cláusulas com base legal + justificativa XAI, pontos de atenção,
+     botão "Copiar minuta", selo da fonte (DeepSeek / NVIDIA / modelo padrão)
+
+5. Telemetria: uid = "acesso:<ip>" (sem vínculo a órgão)
 ```
 
 ---
@@ -195,8 +222,37 @@ Browser                        Cloud Function              Firestore
    │◀──────────────────────────────│                          │
    │  {score, risco, lacunas,       │                          │
    │   clausulas, explicacoes,       │                          │
-   │   metricas}                    │                          │
+   │   metricas, fase_ciclo}        │                          │
 ```
+
+### Atualizações da v3.2
+
+- **Autenticação:** a API aceita `Authorization: Bearer <token Firebase>` **ou**
+  `X-Codigo-Acesso: <código>` (acesso provisório).
+- **Chamada direta:** o front chama
+  `https://us-central1-publicopiloto.cloudfunctions.net/analisar_minuta` (não mais
+  `/api/**` do Hosting, que corta em 60 s). Timeout da função: 420 s.
+- **Passo extra na avaliação:** `identificar_fase(texto)` → `fase_ciclo`
+  (documento, fase, modalidade, confiança, checklist legal, % de obrigatórios).
+- **Segunda chamada (resumo):**
+
+```
+Browser                        Cloud Function                 DeepSeek
+   │ {modo:"resumo",                │                              │
+   │  resultado, texto}             │                              │
+   │───────────────────────────────▶│ extrair_trecho(texto)        │
+   │                                │ anonimizar() → CPF/e-mail/   │
+   │                                │   telefone/matrícula [MASK]  │
+   │                                │ prompt: fase + checklist +   │
+   │                                │   resultado + trecho         │
+   │                                │─────────────────────────────▶│
+   │                                │◀─────────────────────────────│
+   │◀───────────────────────────────│ {resumo, fonte:"deepseek"}   │
+```
+
+- **Geração:** `{modo:"geracao", escopo:"completo"|"clausulas", ...}` →
+  DeepSeek → NVIDIA → templates; resposta com `fonte`, `clausulas[]`
+  (`titulo`, `texto`, `fundamento_legal`, `explicacao`, `obrigatoria`) e `pontos_atencao[]`.
 
 ---
 
@@ -232,13 +288,15 @@ Browser                        Cloud Function              Firestore
 
 ## Usuários de Teste (ambiente de validação)
 
-| Email | Órgão | Papel | Senha |
-|---|---|---|---|
-| `gestor.renatorosa@gmail.com` | gestor | admin | `G3st0r@2026!` |
-| `sesp-teste@sesp.mt.gov.br` | SESP-MT | pregoeiro | `7L%9JSh0pxl1cX` |
-| `politec-teste@politec.mt.gov.br` | POLITEC-MT | pregoeiro | `Lw8&XT3pU*j0vE` |
-| `tjpr-teste@tjpr.jus.br` | TJPR | pregoeiro | `&PhfU6S8Fv78$!` |
-| `tjrn-teste@tjrn.jus.br` | TJRN | pregoeiro | `nUXfwLZVzH7Enh` |
+> Senhas não são registradas neste documento (entregues por canal seguro).
+
+| Email | Órgão | Papel |
+|---|---|---|
+| `gestor.renatorosa@gmail.com` | gestor | admin |
+| `sesp-teste@sesp.mt.gov.br` | SESP-MT | pregoeiro |
+| `politec-teste@politec.mt.gov.br` | POLITEC-MT | pregoeiro |
+| `tjpr-teste@tjpr.jus.br` | TJPR | pregoeiro |
+| `tjrn-teste@tjrn.jus.br` | TJRN | pregoeiro |
 
 ---
 
@@ -274,3 +332,12 @@ curl -s -X POST https://us-central1-publicopiloto.cloudfunctions.net/analisar_mi
   -d '{"texto":"teste","valor":1000}'
 # Esperado: {"erro":"Token invalido...","code":"unauthorized"}
 ```
+
+> **v3.2:** a bateria completa (35 verificações: páginas, segurança, validação,
+> fase do ciclo para edital/TR/contrato/aditivo, resumo DeepSeek e geração) está em
+> `scripts/smoke_test.py`:
+>
+> ```powershell
+> $env:PUBLI_CODIGO_ACESSO = "<codigo>"
+> python scripts\smoke_test.py
+> ```

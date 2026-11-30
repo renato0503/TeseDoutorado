@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modulo de Avaliacao - PubliCopilot</title>
+    <title>Avaliação de minutas · PubliCopilot</title>
     <link rel="icon" type="image/png" href="../publicopilot.png">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
     <link rel="stylesheet" href="../theme.css">
     <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/modulos.css?v=3.4">
 
     <!-- Firebase SDK (síncrono, mesmo padrão do index.html) -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -16,242 +19,448 @@
     <script src="../js/firebase-init.js"></script>
     <script src="../js/auth.js"></script>
     <script src="../js/admin-seed.js"></script>
-    <script>
-        (async function() {
-            try {
-                if (typeof window.whenFirebaseReady === 'function') await window.whenFirebaseReady();
-                if (typeof PubliAuth === 'undefined') await new Promise(r => setTimeout(r, 300));
-                if (typeof PubliAuth === 'undefined') { console.error('PubliAuth nao carregou'); return; }
-                await PubliAuth.whenReady();
-                if (!PubliAuth.isLogado()) {
-                    const user = await PubliAuth.loginAnonimo();
-                    if (user) {
-                        setTimeout(() => PubliAuth.ProfileModal.abrir(), 800);
-                    } else {
-                        PubliAuth.Modal.abrir('login');
-                    }
-                } else {
-                    const user = PubliAuth.getUser();
-                    if (user && user.isAnonymous) {
-                        const profile = await PubliAuth.getUserProfile(user.uid);
-                        if (profile && profile.primeiroAcesso) {
-                            setTimeout(() => PubliAuth.ProfileModal.abrir(), 800);
-                        }
-                    }
-                }
-            } catch (e) { console.error('Gate error:', e); }
-        })();
-    </script>
+    <script src="../js/acesso.js"></script>
     <style>
-        .page { padding: 32px 0 60px; }
+        .page { padding: 32px 0 80px; }
         .page-head { margin-bottom: 28px; display: flex; align-items: center; gap: 14px; }
         .page-head .badge { margin-bottom: 0; }
         .page-head h1 { font-size: 28px; font-weight: 800; color: var(--preto); letter-spacing: -0.5px; }
         .page-head p { color: var(--texto-sec); font-size: 15px; }
 
+        .passos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1px;
+            background: var(--borda);
+            border: 1px solid var(--borda);
+            margin: 0 0 30px;
+        }
+        .passos li {
+            background: var(--folha);
+            padding: 16px 18px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            font-size: 13.5px;
+            color: var(--texto-sec);
+            line-height: 1.45;
+        }
+        .passos .n {
+            flex: 0 0 26px;
+            height: 26px;
+            border: 1px solid var(--tinta);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font: 600 13px var(--mono);
+            color: var(--tinta);
+        }
+        .passos b { display: block; color: var(--texto); font-size: 14px; margin-bottom: 2px; }
+
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 24px; }
 
         textarea {
-            min-height: 220px; resize: vertical; line-height: 1.7;
-            background: var(--surface-alt);
+            min-height: 240px; resize: vertical; line-height: 1.7;
+            background: var(--folha);
+        }
+        .contador {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font: 500 11px var(--mono);
+            color: var(--texto-ter);
+            margin-top: 6px;
         }
 
-        .sample-box { background: var(--surface-alt); border: 1px solid var(--borda); border-radius: var(--raio-sm); padding: 14px; margin-top: 14px; }
+        .sample-box { background: var(--surface-alt); border: 1px solid var(--borda); border-radius: 0; padding: 14px; margin-top: 14px; }
         .sample-box-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--texto-ter); margin-bottom: 10px; font-weight: 700; }
+
+        .meta-box { background: var(--surface-alt); border: 1px solid var(--borda); border-radius: 0; padding: 14px; margin-top: 14px; }
+        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+        .meta-field label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--texto-ter); font-weight: 700; margin-bottom: 5px; }
+        .meta-field input, .meta-field select { width: 100%; background: var(--surface); border: 1px solid var(--borda); border-radius: 0; padding: 9px 10px; color: var(--texto); }
+        .meta-field--largo { grid-column: 1 / -1; }
+        .meta-note { font-size: 12px; color: var(--texto-ter); margin-top: 10px; line-height: 1.5; }
         .sample-btn {
-            display: inline-block; padding: 7px 13px; background: var(--surface); border: 1px solid var(--borda);
-            border-radius: 8px; font-size: 12px; color: var(--texto-sec); cursor: pointer; margin: 0 6px 6px 0; transition: all 0.2s;
+            display: inline-block; padding: 7px 12px; background: var(--surface); border: 1px solid var(--borda);
+            border-radius: 0; font-size: 12px; color: var(--texto-sec); cursor: pointer; margin: 0 6px 6px 0; transition: all 0.2s;
         }
-        .sample-btn:hover { border-color: var(--verde-piscina); color: var(--verde-piscina-escuro); }
+        .sample-btn:hover { border-color: var(--petroleo); color: var(--petroleo); }
+
+        .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+        .btn-row .btn-primary { flex: 1 1 220px; }
 
         .feature-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-        .feature-item { display: flex; align-items: center; gap: 9px; padding: 12px; background: var(--surface-alt); border: 1px solid var(--borda); border-radius: 10px; font-size: 13px; color: var(--texto-sec); }
-        .feature-item svg { width: 18px; height: 18px; fill: var(--verde-piscina-escuro); flex-shrink: 0; }
+        .feature-item { display: flex; align-items: center; gap: 9px; padding: 12px; background: var(--surface-alt); border: 1px solid var(--borda); border-radius: 0; font-size: 13px; color: var(--texto-sec); }
+        .feature-item svg { width: 18px; height: 18px; fill: var(--petroleo); flex-shrink: 0; }
 
         /* Resultado */
         .result-card {
-            background: linear-gradient(135deg, rgba(46,196,182,0.08) 0%, rgba(212,160,23,0.10) 100%);
-            border: 1px solid var(--borda); border-radius: var(--raio); padding: 28px; margin-top: 28px; box-shadow: var(--sombra);
+            background: var(--folha);
+            border: 1px solid var(--borda); border-radius: 0; padding: 28px; margin-top: 28px;
         }
-        .result-title { font-size: 18px; font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; color: var(--preto); }
-        .result-title svg { width: 22px; height: 22px; fill: var(--verde-piscina-escuro); }
-        .score-badge { display: inline-block; padding: 8px 18px; border-radius: 12px; font-size: 26px; font-weight: 800; margin-left: auto; }
-        .score-high { background: rgba(46,196,182,0.16); color: var(--verde-piscina-escuro); }
-        .score-medium { background: rgba(212,160,23,0.16); color: var(--amarelo-queimado-escuro); }
-        .score-low { background: rgba(192,57,43,0.12); color: var(--alerta); }
+        .result-title { font-size: 18px; font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; color: var(--preto); flex-wrap: wrap; }
+        .result-title svg { width: 22px; height: 22px; fill: var(--petroleo); }
+        .score-badge { display: inline-block; padding: 8px 14px; border: 1px solid currentColor; font-size: 22px; font-weight: 700; margin-left: auto; }
+        .score-high { color: var(--petroleo); background: var(--petroleo-claro); }
+        .score-medium { color: #7a5a00; background: #f7efd2; }
+        .score-low { color: var(--ressalva); background: var(--ressalva-claro); }
 
         .result-section { margin-bottom: 18px; }
         .result-section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--texto-ter); margin-bottom: 10px; font-weight: 700; }
-        .result-content { background: var(--surface); border: 1px solid var(--borda); padding: 14px; border-radius: var(--raio-sm); font-size: 13px; }
+        .result-content { background: var(--surface); border: 1px solid var(--borda); padding: 14px; border-radius: 0; font-size: 13px; }
 
         .warning-list { list-style: none; }
         .warning-list li { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--borda); }
         .warning-list li:last-child { border-bottom: none; }
-        .warning-icon { color: var(--amarelo-queimado-escuro); flex-shrink: 0; }
+        .warning-icon { color: #7a5a00; flex-shrink: 0; }
         .warning-icon svg { width: 18px; height: 18px; fill: currentColor; }
 
-        .progress-bar { background: var(--cinza-borda); border-radius: 8px; height: 8px; overflow: hidden; margin-top: 6px; }
-        .progress-bar-fill { height: 100%; border-radius: 8px; transition: width 0.6s ease; }
-        .progress-bar-fill.green { background: var(--verde-piscina); }
-        .progress-bar-fill.blue { background: var(--amarelo-queimado); }
+        .progress-bar { background: var(--cinza-borda); border-radius: 0; height: 8px; overflow: hidden; margin-top: 6px; }
+        .progress-bar-fill { height: 100%; border-radius: 0; transition: width 0.6s ease; }
+        .progress-bar-fill.green { background: var(--petroleo); }
+        .progress-bar-fill.blue { background: var(--tinta); }
 
         .loading { display: none; text-align: center; padding: 56px; }
         .loading.show { display: block; }
         .loading p { color: var(--texto-sec); font-size: 14px; }
 
+        .fonte-dados { font: 500 11.5px var(--mono); color: var(--texto-ter); margin-top: 12px; }
         @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
     </style>
+    <link rel="stylesheet" href="../css/modulos-minuta.css?v=3.4">
+    <link rel="stylesheet" href="../css/app.css?v=3.4">
 </head>
 <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="cabeca">
+        <div class="container">
+            <span>PubliCopilot · Módulo 1 · Avaliação de minutas</span>
+            <span>Pesquisa de Doutorado · Fucape Business School · v3.4</span>
+        </div>
+    </div>
     <header class="pc-header">
         <div class="container">
             <a href="../index.html" class="pc-logo">
-                <img src="../publicopilot.png" alt="PubliCopilot">
-                <span class="pc-logo-text">Publi<span>Copilot</span></span>
+                <img src="../publicopilot.png" alt="" width="32" height="32">
+                <span class="pc-logo-text">PubliCopilot</span>
             </a>
-            <nav class="pc-nav">
-                <a href="../index.html#modulos">Modulos</a>
-                <a href="../index.html#recursos">Recursos</a>
-                <a href="../index.html#sobre">Sobre</a>
+            <nav class="pc-nav" aria-label="Navegação dos módulos">
+                <a href="../index.html">Início</a>
+                <a href="../modulo_avaliacao/index.html" class="atual">Avaliação</a>
+                <a href="../modulo_geracao/index.html">Geração</a>
+                <a href="../dashboard/index.html">Painel</a>
+                <a href="../index.html#modelo">O modelo</a>
             </nav>
         </div>
     </header>
 
-    <div class="container page">
+    <div class="subnav no-print">
+        <div class="container">
+            <a href="#entrada">1 · Entrada</a>
+            <a href="#resultado">2 · Parecer</a>
+            <a href="#qualidade">3 · Qualidade do modelo</a>
+        </div>
+    </div>
+
+    <main class="container page" id="conteudo">
         <div class="page-head">
-            <span class="badge">Modulo 1</span>
+            <span class="badge">Módulo 1</span>
             <div>
-                <h1>Modulo de Avaliacao de Minutas</h1>
-                <p>Recebimento de minutas e identificacao de assimetrias e inconsistencias com ML real</p>
+                <h1>Avaliação de <em>minutas</em></h1>
+                <p>Cole o edital ou o contrato. O PubliCopilot identifica a fase do ciclo, estima o risco de evento adverso, aponta as lacunas pela Lei 14.133/2021 e explica cada resultado.</p>
             </div>
         </div>
 
-        <div class="grid-2">
-            <div>
+        <ol class="passos no-print" aria-label="Como usar a avaliação">
+            <li><span class="n">1</span><div><b>Cole a minuta</b>Edital, contrato, termo de referência ou proposta.</div></li>
+            <li><span class="n">2</span><div><b>Informe o contexto</b>Órgão, valor, vigência e instrumento melhoram a estimativa.</div></li>
+            <li><span class="n">3</span><div><b>Leia o parecer</b>Risco calibrado, lacunas, cláusulas e explicação de cada fator.</div></li>
+        </ol>
+
+        <div class="grid-2 no-print">
+            <div id="entrada">
                 <div class="card">
                     <div class="card-title">
-                        <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--verde-piscina-escuro)"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
-                        Entrada da Minuta
+                        <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--petroleo)"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                        Texto da minuta
                     </div>
-                    <textarea id="minuta-input" placeholder="Cole aqui o texto da minuta do edital ou contrato publico para analise..."></textarea>
+                    <textarea id="minuta-input" placeholder="Cole aqui o texto da minuta do edital ou do contrato (até 300 mil caracteres)…"></textarea>
+                    <div class="contador">
+                        <span>Até 300.000 caracteres</span>
+                        <span id="contador-chars">0 caracteres</span>
+                    </div>
+
+                    <div class="meta-box">
+                        <div class="sample-box-title">Contexto da contratação (opcional, mas recomendado)</div>
+                        <div class="meta-grid">
+                            <div class="meta-field meta-field--largo">
+                                <label for="meta-orgao">Órgão contratante</label>
+                                <input type="text" id="meta-orgao" list="orgaos-list" placeholder="Ex: Prefeitura Municipal de Cuiabá" autocomplete="off">
+                                <datalist id="orgaos-list"></datalist>
+                            </div>
+                            <div class="meta-field">
+                                <label for="meta-valor">Valor estimado (R$)</label>
+                                <input type="text" id="meta-valor" placeholder="Ex: 1.500.000,00" inputmode="decimal">
+                            </div>
+                            <div class="meta-field">
+                                <label for="meta-vigencia">Vigência (dias)</label>
+                                <input type="number" id="meta-vigencia" placeholder="Ex: 360" min="1" step="1">
+                            </div>
+                            <div class="meta-field">
+                                <label for="meta-uf">UF</label>
+                                <select id="meta-uf">
+                                    <option value="">Não informada</option>
+                                    <option value="AC">AC</option><option value="AL">AL</option>
+                                    <option value="AP">AP</option><option value="AM">AM</option>
+                                    <option value="BA">BA</option><option value="CE">CE</option>
+                                    <option value="DF">DF</option><option value="ES">ES</option>
+                                    <option value="GO">GO</option><option value="MA">MA</option>
+                                    <option value="MT">MT</option><option value="MS">MS</option>
+                                    <option value="MG">MG</option><option value="PA">PA</option>
+                                    <option value="PB">PB</option><option value="PR">PR</option>
+                                    <option value="PE">PE</option><option value="PI">PI</option>
+                                    <option value="RJ">RJ</option><option value="RN">RN</option>
+                                    <option value="RS">RS</option><option value="RO">RO</option>
+                                    <option value="RR">RR</option><option value="SC">SC</option>
+                                    <option value="SP">SP</option><option value="SE">SE</option>
+                                    <option value="TO">TO</option>
+                                </select>
+                            </div>
+                            <div class="meta-field">
+                                <label for="meta-tipo">Instrumento</label>
+                                <select id="meta-tipo">
+                                    <option value="">Não informado</option>
+                                    <option value="Contrato (termo inicial)">Contrato (termo inicial)</option>
+                                    <option value="Empenho">Empenho</option>
+                                    <option value="Carta Contrato">Carta Contrato</option>
+                                    <option value="Arrendamento">Arrendamento</option>
+                                    <option value="Comodato">Comodato</option>
+                                    <option value="Concessão">Concessão</option>
+                                    <option value="Convênio">Convênio</option>
+                                    <option value="Acordo de Cooperação Técnica (ACT)">Acordo de Cooperação Técnica (ACT)</option>
+                                    <option value="Termo de Adesão">Termo de Adesão</option>
+                                    <option value="Termo de Compromisso">Termo de Compromisso</option>
+                                    <option value="Outros">Outros</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p class="meta-note">O órgão alimenta o perfil histórico (taxa de eventos e valor médio). Sem ele, o modelo usa a referência geral do PNCP. Valor e vigência sem preenchimento assumem R$ 10.000 e 365 dias.</p>
+                    </div>
 
                     <div class="sample-box">
-                        <div class="sample-box-title">Exemplos de Minutas</div>
-                        <button class="sample-btn" onclick="loadSample('tecnologia')">Edital de TI</button>
-                        <button class="sample-btn" onclick="loadSample('inovacao')">Contrato de Inovacao</button>
-                        <button class="sample-btn" onclick="loadSample('sustentavel')">Licitacao Sustentavel</button>
-                        <button class="sample-btn" onclick="loadSample('sis')">Sistema Integrado</button>
+                        <div class="sample-box-title">Exemplos de minutas</div>
+                        <button class="sample-btn" type="button" onclick="loadSample('tecnologia')">Edital de TI</button>
+                        <button class="sample-btn" type="button" onclick="loadSample('inovacao')">Contrato de inovação</button>
+                        <button class="sample-btn" type="button" onclick="loadSample('sustentavel')">Licitação sustentável</button>
+                        <button class="sample-btn" type="button" onclick="loadSample('sis')">Sistema integrado</button>
                     </div>
 
-                    <button class="btn btn-primary" onclick="analisarMinuta()" style="margin-top:16px;">
-                        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                        Analisar Minuta
-                    </button>
+                    <div class="btn-row">
+                        <button class="btn btn-primary" type="button" onclick="analisarMinuta()">
+                            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                            Analisar a minuta
+                        </button>
+                        <button class="btn btn-outline" type="button" onclick="limparFormulario()">Limpar</button>
+                    </div>
                 </div>
             </div>
 
             <div>
                 <div class="card">
                     <div class="card-title">
-                        <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--amarelo-queimado-escuro)"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-                        Funcionalidades do Modulo
+                        <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--petroleo)"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                        O que a avaliação devolve
                     </div>
                     <div class="feature-list">
-                        <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> Classificacao de Clausulas</div>
-                        <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg> NER - Entidades Nomeadas</div>
-                        <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg> Analise de Complexidade</div>
-                        <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg> Jurisprudencia TCU</div>
-                        <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> Deteccao de Lacunas</div>
-                        <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> Recomendacoes XAI</div>
+                        <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> Fase do ciclo, tipo de documento e checklist legal</div>
+                        <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg> Risco calibrado de evento adverso e limiar operacional</div>
+                        <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg> 16 padrões de cláusula da Lei 14.133/2021</div>
+                        <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg> Lacunas com prioridade e recomendação</div>
+                        <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> SHAP assinado, termos do objeto e contrafactuais</div>
+                        <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> Resumo em linguagem simples e exportação</div>
                     </div>
                 </div>
 
                 <div class="card" style="margin-top: 24px;">
                     <div class="card-title">
-                        <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--verde-piscina-escuro)"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
-                        Base de Conhecimento
+                        <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--petroleo)"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                        Base do modelo
                     </div>
                     <table>
-                        <tr><th>Fonte</th><th>Registros</th><th>Status</th></tr>
-                        <tr><td>Acordaos TCU</td><td>8.547</td><td class="status-ok">Ativo</td></tr>
-                        <tr><td>Contratos PNCP (treino)</td><td>100.000</td><td class="status-ok">Ativo</td></tr>
-                        <tr><td>Jurisprudencia TCE</td><td>3.291</td><td class="status-ok">Ativo</td></tr>
-                        <tr><td>Lei 14.133/21</td><td>Completo</td><td class="status-ok">Ativo</td></tr>
+                        <tr><th>Fonte</th><th>Registros</th><th>Situação</th></tr>
+                        <tr><td>Contratos PNCP (base deduplicada, 2021-2026)</td><td>614.281</td><td class="status-ok">Ativo</td></tr>
+                        <tr><td>Contratos PNCP (amostra de treino)</td><td>100.000</td><td class="status-ok">Ativo</td></tr>
+                        <tr><td>Features do modelo (texto, órgão, anomalia)</td><td>32</td><td class="status-ok">Ativo</td></tr>
+                        <tr><td>Perfil histórico de órgãos</td><td>14.943</td><td class="status-ok">Ativo</td></tr>
                     </table>
+                    <p class="fonte-dados">Alvo: aditivo de valor (&gt; 10% acumulado, com valor global positivo) ou múltiplas retificações. 2,15% de positivos (2,16% na base completa).</p>
                 </div>
             </div>
         </div>
 
         <div class="loading" id="loading">
             <div class="spinner"></div>
-            <p>Analisando minuta com modelos de NLP e XAI (Random Forest + Isolation Forest + SHAP)...</p>
+            <p>Lendo o objeto: texto, órgão, Isolation Forest, Random Forest e SHAP…</p>
         </div>
 
         <div id="resultado" style="display: none;">
             <div class="result-card">
                 <div class="result-title">
                     <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
-                    Relatorio de Conformidade Legal
+                    Parecer do PubliCopilot
                     <span class="score-badge" id="score-badge">--</span>
                 </div>
 
-                <div class="result-section">
-                    <div class="result-section-title">Clausulas Identificadas</div>
-                    <div class="result-content" id="clausulas-detectadas">-</div>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <span class="label">Conformidade heurística</span>
+                        <span class="value" id="sum-score">--</span>
+                        <span class="hint" id="sum-score-hint">Cláusulas e lacunas pela Lei 14.133/2021</span>
+                    </div>
+                    <div class="summary-card summary-card--risco" id="sum-risk-card">
+                        <span class="label">Risco ML calibrado</span>
+                        <span class="value" id="sum-risk">--</span>
+                        <span class="hint" id="sum-risk-classe">Probabilidade de evento adverso</span>
+                    </div>
+                    <div class="summary-card">
+                        <span class="label">Lacunas</span>
+                        <span class="value" id="sum-lacunas">--</span>
+                        <span class="hint" id="sum-lacunas-hint">Cláusulas ausentes</span>
+                    </div>
+                    <div class="summary-card">
+                        <span class="label">Cláusulas encontradas</span>
+                        <span class="value" id="sum-clausulas">--</span>
+                        <span class="hint" id="sum-clausulas-hint">Padrões identificados</span>
+                    </div>
                 </div>
 
-                <div class="result-section">
-                    <div class="result-section-title">Explicacoes XAI por Clausula</div>
-                    <div class="result-content" id="entidades-detectadas">-</div>
+                <div class="risk-meter" id="risk-meter">
+                    <div class="risk-meter__topo">
+                        <b id="risk-titulo">Probabilidade de evento adverso</b>
+                        <span id="risk-valor">--</span>
+                    </div>
+                    <div class="risk-meter__trilho">
+                        <span class="risk-meter__marca" id="risk-limiar" style="left: 19.5%"><span>limiar</span></span>
+                        <span class="risk-meter__marca" id="risk-atual" style="left: 0%; background: var(--petroleo); width: 3px;"><span>agora</span></span>
+                    </div>
+                    <div class="risk-meter__escala"><span>baixo</span><span>médio</span><span>alto</span></div>
+                    <p class="meta-note" id="risk-legenda">A probabilidade é calibrada (isotônica) e comparada ao limiar operacional do modelo.</p>
                 </div>
 
-                <div class="result-section">
-                    <div class="result-section-title">Lacunas Identificadas</div>
-                    <ul class="warning-list" id="lacunas-list">-</ul>
+                <p class="meta-note" id="orgao-perfil" style="margin-top: 14px;"></p>
+
+                <div class="acoes no-print">
+                    <button class="btn btn-outline" type="button" onclick="copiarParecer(this)">Copiar parecer</button>
+                    <button class="btn btn-outline" type="button" onclick="PubliUI.imprimir()">Imprimir / PDF</button>
+                    <button class="btn btn-outline" type="button" onclick="baixarJSON()">Exportar JSON</button>
+                    <button class="btn btn-outline" type="button" onclick="novaAnalise()">Nova análise</button>
                 </div>
 
-                <div class="result-section">
-                    <div class="result-section-title">Recomendacoes</div>
-                    <div class="result-content" id="recomendacoes">-</div>
-                </div>
+                <div class="report-layout" style="margin-top: 30px;">
+                    <div>
+                        <section class="report-section" id="sec-visao">
+                            <div class="result-section-title">Visão geral</div>
+                            <div class="result-content" id="visao-geral">-</div>
+                        </section>
 
-                <div class="result-section">
-                    <div class="result-section-title">Explicabilidade (XAI / SHAP)</div>
-                    <div class="result-content" id="explicabilidade">-</div>
+                        <section class="report-section report-section" id="sec-fase" style="display:none;" aria-labelledby="fase-titulo">
+                            <div class="result-section-title" id="fase-titulo">Fase do ciclo da contratação</div>
+                            <div class="result-content">
+                                <ol class="fase-stepper" id="fase-stepper"></ol>
+                                <p class="fase-info" id="fase-info"></p>
+                                <div id="fase-checklist"></div>
+                            </div>
+                        </section>
+
+                        <section class="report-section resumo-leigo" id="sec-resumo">
+                            <div class="result-section-title">Entenda o resultado (linguagem simples)</div>
+                            <div class="result-content" id="resumo-leigo">-</div>
+                        </section>
+
+                        <section class="report-section" id="sec-clausulas">
+                            <div class="result-section-title">Cláusulas identificadas</div>
+                            <div class="result-content" id="clausulas-detectadas">-</div>
+                        </section>
+
+                        <section class="report-section" id="sec-explicacoes">
+                            <div class="result-section-title">Explicação por cláusula</div>
+                            <div class="result-content" id="entidades-detectadas">-</div>
+                        </section>
+
+                        <section class="report-section" id="sec-lacunas">
+                            <div class="result-section-title">Lacunas identificadas</div>
+                            <ul class="warning-list" id="lacunas-list">-</ul>
+                        </section>
+
+                        <section class="report-section" id="sec-recomendacoes">
+                            <div class="result-section-title">Recomendações</div>
+                            <div class="result-content" id="recomendacoes">-</div>
+                        </section>
+
+                        <section class="report-section" id="sec-explicabilidade">
+                            <div class="result-section-title">Explicabilidade (SHAP, termos e contrafactuais)</div>
+                            <div class="result-content" id="explicabilidade">-</div>
+                        </section>
+                    </div>
+
+                    <nav class="report-nav no-print" aria-label="Índice do parecer">
+                        <div class="titulo">Neste parecer</div>
+                        <a href="#sec-visao" class="ativo">Visão geral</a>
+                        <a href="#sec-fase">Fase do ciclo</a>
+                        <a href="#sec-resumo">Linguagem simples</a>
+                        <a href="#sec-clausulas">Cláusulas</a>
+                        <a href="#sec-explicacoes">Explicação por cláusula</a>
+                        <a href="#sec-lacunas">Lacunas</a>
+                        <a href="#sec-recomendacoes">Recomendações</a>
+                        <a href="#sec-explicabilidade">Explicabilidade</a>
+                    </nav>
                 </div>
             </div>
         </div>
 
-        <div class="card" style="margin-top: 32px;">
+        <div class="card" id="qualidade" style="margin-top: 32px;">
             <div class="card-title">
-                <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--amarelo-queimado-escuro)"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
-                Metricas de Qualidade
+                <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--petroleo)"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                Qualidade do modelo (v3.4)
             </div>
             <div class="grid-2">
                 <div>
-                    <h4 style="font-size: 13px; color: var(--texto-sec); margin-bottom: 8px;">Score de Conformidade (Heuristico)</h4>
+                    <h4 style="font-size: 13px; color: var(--texto-sec); margin-bottom: 8px;">Score de conformidade (heurístico)</h4>
                     <div class="progress-bar">
                         <div class="progress-bar-fill green" id="bar-score" style="width: 0%;"></div>
                     </div>
-                    <p style="font-size: 12px; color: var(--texto-ter); margin-top: 8px;" id="bar-score-text">Calculado via NLP sobre a Lei 14.133/2021</p>
+                    <p style="font-size: 12px; color: var(--texto-ter); margin-top: 8px;" id="bar-score-text">Calculado por NLP sobre 16 padrões da Lei 14.133/2021</p>
                 </div>
                 <div>
-                    <h4 style="font-size: 13px; color: var(--texto-sec); margin-bottom: 8px;">Metricas do Modelo (Treinado PNCP) — Relatorio Academico</h4>
-                    <div class="progress-bar" title="Acuracia 93,36%">
-                        <div class="progress-bar-fill blue" id="bar-acc" style="width: 93.36%;"></div>
+                    <h4 style="font-size: 13px; color: var(--texto-sec); margin-bottom: 8px;">Métricas do modelo (PNCP)</h4>
+                    <div class="progress-bar" title="AUC-ROC 95,59%">
+                        <div class="progress-bar-fill blue" id="bar-acc" style="width: 95.59%;"></div>
                     </div>
-                    <p style="font-size: 12px; color: var(--texto-ter); margin-top: 8px;"><strong>Acuracia:</strong> 93,36% &nbsp;|&nbsp; <strong>AUC-ROC:</strong> 90,83% &nbsp;|&nbsp; <strong>F1-Score:</strong> 26,39% (desbalanceamento de classes: 1,99% positivos)</p>
+                    <p style="font-size: 12px; color: var(--texto-ter); margin-top: 8px;" id="metricas-modelo">
+                        <strong>AUC-ROC:</strong> 95,59% &nbsp;|&nbsp; <strong>PR-AUC:</strong> 46,25% &nbsp;|&nbsp;
+                        <strong>F1:</strong> 48,59% &nbsp;|&nbsp; <strong>Precisão:</strong> 47,15% &nbsp;|&nbsp;
+                        <strong>Recall:</strong> 50,12% &nbsp;|&nbsp; <strong>Brier:</strong> 0,0148
+                    </p>
+                    <p class="meta-note">Holdout de 20.000 contratos; limiar operacional de 19,5% (calibrado). A acurácia isolada (97,72%) engana porque a classe positiva é rara.</p>
                 </div>
             </div>
         </div>
-    </div>
+    </main>
+
+    <footer class="rodape-modulo">
+        <div class="container">
+            <span>Ferramenta de apoio à decisão: não substitui o parecer jurídico nem a decisão do agente de contratação.</span>
+            <span><a href="../index.html">PubliCopilot</a> · Fucape Business School</span>
+        </div>
+    </footer>
 
     <script>
-        fetch('/data/counterfactual_templates.json').then(function(r){return r.json();}).then(function(d){window._COUNTERFACTUAL_MAP=d;}).catch(function(){});
+        fetch('../data/counterfactual_templates.json').then(function(r){return r.json();}).then(function(d){window._COUNTERFACTUAL_MAP=d;}).catch(function(){});
         const SAMPLES = {
             tecnologia: `EDITAL DE LICITACAO No 001/2026
 
-PREGÃO ELETRONICO PARA CONTRATACAO DE SERVICOS DE TECNOLOGIA DA INFORMACAO
+PREGAO ELETRONICO PARA CONTRATACAO DE SERVICOS DE TECNOLOGIA DA INFORMACAO
 
 1. DO OBJETO
 1.1. Contratacao de empresa especializada para prestacao de servicos de desenvolvimento e manutencao de sistemas de informacao, compreendendo:
@@ -317,17 +526,48 @@ d) Patrimonio.
 2.1. A contratada devera seguir metodologia agil de implementacao.
 
 3. DA TRANSFERENCIA TECNOLOGICA
-3.1. Devera ser Provided treinamento para servidores.`
+3.1. Devera ser previsto treinamento para servidores.`
         };
+
+        function _c(tag) { return document.createElement(tag); }
+        function _t(texto) { return document.createTextNode(texto); }
+        function _clear(el) { while (el && el.firstChild) el.removeChild(el.firstChild); }
+
+        function atualizarContador() {
+            const campo = document.getElementById('minuta-input');
+            const alvo = document.getElementById('contador-chars');
+            if (campo && alvo) {
+                alvo.textContent = campo.value.length.toLocaleString('pt-BR') + ' caracteres';
+            }
+        }
 
         function loadSample(tipo) {
             document.getElementById('minuta-input').value = SAMPLES[tipo] || SAMPLES.tecnologia;
+            atualizarContador();
             if (typeof registrarEvento === 'function') {
                 registrarEvento('exemplo_selecionado', {
                     exemplo: tipo,
                     textoQtdChars: document.getElementById('minuta-input').value.length,
                 });
             }
+        }
+
+        function limparFormulario() {
+            ['minuta-input','meta-valor','meta-vigencia','meta-orgao'].forEach(function(id) {
+                const el = document.getElementById(id); if (el) el.value = '';
+            });
+            ['meta-uf','meta-tipo'].forEach(function(id) {
+                const el = document.getElementById(id); if (el) el.value = '';
+            });
+            document.getElementById('resultado').style.display = 'none';
+            atualizarContador();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function novaAnalise() {
+            document.getElementById('resultado').style.display = 'none';
+            document.getElementById('minuta-input').focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         async function analisarMinuta() {
@@ -345,25 +585,28 @@ d) Patrimonio.
             const inicioMs = performance.now();
 
             try {
-                const token = await PubliAuth.Auth.getIdToken();
-                if (!token) {
-                    PubliAuth.Modal.abrir('login');
-                    throw new Error('Voce precisa estar logado para usar este modulo.');
-                }
+                let token = null;
+                try { token = await PubliAuth.Auth.getIdToken(); } catch (e) { /* sem login */ }
                 if (typeof registrarEvento === 'function') {
                     registrarEvento('avaliar_inicio', { textoQtdChars: texto.length });
                 }
-                const resp = await fetch('/api/analisar', {
+                const reqHeaders = Object.assign({ 'Content-Type': 'application/json' }, PubliAcesso.headers());
+                if (token) reqHeaders['Authorization'] = 'Bearer ' + token;
+                const resp = await fetch(PubliAcesso.apiUrl, {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': 'Bearer ' + token
-                    },
-                    body: JSON.stringify({ texto: texto })
+                    headers: reqHeaders,
+                    body: JSON.stringify({
+                        texto: texto,
+                        valor: document.getElementById('meta-valor').value.trim() || null,
+                        vigencia_dias: document.getElementById('meta-vigencia').value.trim() || null,
+                        uf: document.getElementById('meta-uf').value || null,
+                        tipo: document.getElementById('meta-tipo').value || null,
+                        orgao: document.getElementById('meta-orgao').value.trim() || null,
+                    })
                 });
                 if (resp.status === 401 || resp.status === 403) {
-                    PubliAuth.Modal.abrir('login');
-                    throw new Error('Sessao expirada. Faca login novamente.');
+                    try { localStorage.removeItem('publi_codigo_acesso'); } catch (e) {}
+                    throw new Error('Codigo de acesso invalido. Recarregue a pagina e digite o codigo novamente.');
                 }
                 if (!resp.ok) {
                     const err = await resp.json().catch(() => ({}));
@@ -371,11 +614,16 @@ d) Patrimonio.
                 }
                 const resultado = await resp.json();
                 exibirResultado(resultado);
+                exibirFaseCiclo(resultado.fase_ciclo);
+                carregarResumoLeigo(resultado, reqHeaders);
+                document.getElementById('resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
                 const user = PubliAuth.getUser();
                 let analiseDocId = null;
                 if (user && typeof salvarAnalise === 'function') {
                     const analytics = {
                         texto_resumo: texto.substring(0, 300),
+                        orgao: document.getElementById('meta-orgao').value.trim() || null,
                         score: resultado.score,
                         classificacao: resultado.classificacao,
                         risco_ml: resultado.risco_ml,
@@ -415,7 +663,122 @@ d) Patrimonio.
             }
         }
 
+        async function carregarResumoLeigo(resultado, reqHeaders) {
+            const box = document.getElementById('resumo-leigo');
+            box.textContent = 'Gerando explicacao em linguagem simples...';
+            box.classList.add('carregando');
+            try {
+                const meta = {
+                    valor: document.getElementById('meta-valor').value.trim() || null,
+                    vigencia_dias: document.getElementById('meta-vigencia').value.trim() || null,
+                    uf: document.getElementById('meta-uf').value || null,
+                    orgao: document.getElementById('meta-orgao').value.trim() || null,
+                };
+                const resp = await fetch(PubliAcesso.apiUrl, {
+                    method: 'POST',
+                    headers: reqHeaders,
+                    body: JSON.stringify({
+                        modo: 'resumo',
+                        resultado: Object.assign({}, resultado, { metadados: meta }),
+                        texto: document.getElementById('minuta-input').value
+                    })
+                });
+                const data = await resp.json().catch(() => ({}));
+                if (!resp.ok || !data.resumo) throw new Error(data.erro || ('HTTP ' + resp.status));
+                box.textContent = data.resumo;
+                if (typeof registrarEvento === 'function') registrarEvento('resumo_leigo_ok', {});
+            } catch (e) {
+                box.textContent = 'Nao foi possivel gerar a explicacao simplificada agora. O relatorio tecnico abaixo continua valido.';
+                if (typeof registrarEvento === 'function') registrarEvento('resumo_leigo_erro', { erro: e.message || String(e) });
+            } finally {
+                box.classList.remove('carregando');
+            }
+        }
+
+        function exibirFaseCiclo(fc) {
+            const sec = document.getElementById('sec-fase');
+            const navLink = document.querySelector('.report-nav a[href="#sec-fase"]');
+            if (!fc || !fc.fase) {
+                sec.style.display = 'none';
+                if (navLink) navLink.style.display = 'none';
+                return;
+            }
+            sec.style.display = 'block';
+            if (navLink) navLink.style.display = '';
+
+            const etapas = ['Planejamento', 'Selecao do fornecedor', 'Contratacao', 'Execucao'];
+            const stepper = document.getElementById('fase-stepper');
+            _clear(stepper);
+            etapas.forEach(function(nome, i) {
+                const li = _c('li');
+                const ordem = i + 1;
+                li.className = ordem < fc.fase.ordem ? 'feita' : (ordem === fc.fase.ordem ? 'atual' : '');
+                const num = _c('span'); num.className = 'num'; num.textContent = ordem;
+                const lbl = _c('span'); lbl.className = 'lbl'; lbl.textContent = nome;
+                li.appendChild(num); li.appendChild(lbl);
+                stepper.appendChild(li);
+            });
+
+            const info = document.getElementById('fase-info');
+            _clear(info);
+            const st = _c('strong'); st.textContent = (fc.documento && fc.documento.nome) || 'Documento';
+            info.appendChild(st);
+            info.appendChild(_t(' — fase ' + fc.fase.ordem + ': ' + fc.fase.nome));
+            if (fc.modalidade) info.appendChild(_t(' · ' + fc.modalidade.nome));
+            info.appendChild(_t(' · confianca da identificacao: ' + (fc.confianca || 'n/d')));
+            if (fc.cobertura_obrigatorios != null) {
+                info.appendChild(_c('br'));
+                info.appendChild(_t('Itens obrigatorios desta fase encontrados no texto: '));
+                const cob = _c('strong'); cob.textContent = fc.cobertura_obrigatorios + '%';
+                info.appendChild(cob);
+            }
+
+            const box = document.getElementById('fase-checklist');
+            _clear(box);
+            const lista = fc.checklist || [];
+            if (lista.length === 0) return;
+            const table = _c('table');
+            const head = _c('tr');
+            ['Exigencia legal da fase', 'Base legal', 'Situacao'].forEach(function(h) { const th = _c('th'); th.textContent = h; head.appendChild(th); });
+            table.appendChild(head);
+            lista.forEach(function(item) {
+                const tr = _c('tr');
+                const td1 = _c('td'); td1.textContent = item.item + (item.obrigatorio ? '' : ' (recomendado)');
+                const td2 = _c('td'); td2.textContent = item.base_legal; td2.style.fontSize = '11.5px'; td2.style.color = 'var(--texto-ter)';
+                const td3 = _c('td');
+                const tag = _c('span');
+                tag.className = 'chk ' + (item.atendido ? 'chk-ok' : (item.obrigatorio ? 'chk-falta' : 'chk-rec'));
+                tag.textContent = item.atendido ? 'Encontrado' : (item.obrigatorio ? 'Nao encontrado' : 'Ausente');
+                td3.appendChild(tag);
+                tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+                table.appendChild(tr);
+            });
+            box.appendChild(table);
+            const nota = _c('p'); nota.className = 'meta-note';
+            nota.textContent = 'Verificacao automatica por palavras-chave: confirme manualmente os itens "Nao encontrado".';
+            box.appendChild(nota);
+        }
+
+        function _pct(valor) {
+            if (valor == null || isNaN(valor)) return '--';
+            return (valor * 100).toFixed(1).replace('.', ',') + '%';
+        }
+
+        function _pct2(valor) {
+            if (valor == null || isNaN(valor)) return '--';
+            return (valor * 100).toFixed(2).replace('.', ',') + '%';
+        }
+
+        function _num(valor) {
+            return (valor || 0).toLocaleString('pt-BR');
+        }
+
+        function _normalizarRotulo(texto) {
+            return (texto || '').replace(/[<>&]/g, '');
+        }
+
         function exibirResultado(r) {
+            window._ultimoResultado = r;
             document.getElementById('loading').classList.remove('show');
             document.getElementById('resultado').style.display = 'block';
 
@@ -427,194 +790,319 @@ d) Patrimonio.
             document.getElementById('score-badge').textContent = score + '%';
 
             const clausulas = r.clausulas_encontradas || [];
-            let clausulasHTML = '<table><tr><th>Clausula</th><th>Status</th></tr>';
-            if (clausulas.length === 0) {
-                clausulasHTML += '<tr><td colspan="2">Nenhuma clausula padrao identificada</td></tr>';
-            } else {
-                clausulas.forEach(c => {
-                    clausulasHTML += `<tr><td>${c}</td><td class="status-ok">OK</td></tr>`;
-                });
-            }
-            clausulasHTML += '</table>';
-            document.getElementById('clausulas-detectadas').innerHTML = clausulasHTML;
-
-            const explicacoes = r.explicacoes_clausulas || [];
-            let entidadesHTML = '<table><tr><th>Clausula</th><th>Explicacao XAI</th></tr>';
-            if (explicacoes.length === 0) {
-                entidadesHTML += '<tr><td colspan="2">-</td></tr>';
-            } else {
-                explicacoes.forEach(e => {
-                    const tit = (e.titulo || '').replace(/[<>&]/g, '');
-                    const txt = (e.explicacao || '').replace(/[<>&]/g, '');
-                    entidadesHTML += `<tr><td><strong>${tit}</strong></td><td style="font-size:12px;">${txt}</td></tr>`;
-                });
-            }
-            entidadesHTML += '</table>';
-            document.getElementById('entidades-detectadas').innerHTML = entidadesHTML;
-
             const lacunas = r.lacunas || [];
-            let lacunasHTML = '';
-            lacunas.forEach(l => {
-                const item = (l.item || '').replace(/[<>&]/g, '');
-                const pri = (l.prioridade || '').replace(/[<>&]/g, '');
-                const desc = (l.desc || '').replace(/[<>&]/g, '');
-                lacunasHTML += `<li><span class="warning-icon"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg></span><div><strong>${item}</strong> (${pri})<br><small>${desc}</small></div></li>`;
-            });
-            if (lacunasHTML === '') lacunasHTML = '<li><span class="status-ok">Nenhuma lacuna critica identificada</span></li>';
-            document.getElementById('lacunas-list').innerHTML = lacunasHTML;
+            const proba = r.rf_proba != null ? r.rf_proba : null;
+            const probaBruta = r.rf_proba_bruto != null ? r.rf_proba_bruto : null;
+            const limiares = r.limiares || {};
+            const limiar = limiares.operacional != null ? limiares.operacional : 0.195;
+            const limiarAlto = limiares.alto != null ? limiares.alto : 0.395;
+            const risco = r.risco_ml || 'n/d';
 
-            const recomendacoes = r.recomendacoes || [];
-            let recHTML = '<table><tr><th>Tipo</th><th>Recomendacao</th><th>Fundamento</th></tr>';
-            recomendacoes.forEach(rec => {
-                const tipo = (rec.tipo || '').replace(/[<>&]/g, '');
-                const txt = (rec.texto || '').replace(/[<>&]/g, '');
-                const fund = (rec.fundamento || '').replace(/[<>&]/g, '');
-                recHTML += `<tr><td>${tipo}</td><td>${txt}</td><td style="font-size:11px;color:var(--texto-ter);">${fund}</td></tr>`;
-            });
-            if (recomendacoes.length === 0) recHTML += '<tr><td colspan="3">Nenhuma recomendacao adicional.</td></tr>';
-            recHTML += '</table>';
-            document.getElementById('recomendacoes').innerHTML = recHTML;
+            // Resumo
+            document.getElementById('sum-score').textContent = score + '%';
+            document.getElementById('sum-score-hint').textContent =
+                r.classificacao === 'adequado' ? 'Conformidade adequada' :
+                (r.classificacao === 'alerta' ? 'Conformidade em alerta' : 'Conformidade crítica');
+            document.getElementById('sum-risk').textContent = proba != null ? _pct(proba) : '--';
+            document.getElementById('sum-risk-classe').textContent =
+                'Classificação: ' + String(risco).toUpperCase() + (probaBruta != null ? ' · bruto ' + _pct(probaBruta) : '');
+            const riskCard = document.getElementById('sum-risk-card');
+            riskCard.className = 'summary-card summary-card--risco ' + (risco || '');
+            document.getElementById('sum-lacunas').textContent = _num(lacunas.length);
+            const altas = lacunas.filter(l => l.prioridade === 'alta').length;
+            document.getElementById('sum-lacunas-hint').textContent =
+                altas ? altas + ' de prioridade alta' : 'Nenhuma de prioridade alta';
+            document.getElementById('sum-clausulas').textContent = _num(clausulas.length);
+            document.getElementById('sum-clausulas-hint').textContent =
+                'de 16 padrões monitorados';
 
-            const m = r.metricas_treino || {};
-            const acc = (m.acuracia != null) ? (m.acuracia * 100).toFixed(2) : '93,36';
-            const auc = (m.auc_roc != null) ? (m.auc_roc * 100).toFixed(2) : '90,83';
-            const f1 = (m.f1_score != null) ? (m.f1_score * 100).toFixed(2) : '26,39';
-            const rfProba = (r.rf_proba != null) ? (r.rf_proba * 100).toFixed(1) : null;
-            const riscoML = r.risco_ml || 'n/a';
+            // Medidor de risco
+            const trilho = document.querySelector('.risk-meter__trilho');
+            document.getElementById('risk-limiar').style.left = (limiar * 100) + '%';
+            document.getElementById('risk-atual').style.left = proba != null ? (proba * 100) + '%' : '0%';
+            document.getElementById('risk-atual').style.background =
+                risco === 'alto' ? 'var(--ressalva)' : (risco === 'medio' ? '#7a5a00' : 'var(--petroleo)');
+            document.getElementById('risk-valor').textContent = proba != null ? _pct(proba) : '--';
+            document.getElementById('risk-titulo').textContent =
+                'Probabilidade de evento adverso — risco ' + String(risco).toUpperCase();
+            document.getElementById('risk-legenda').textContent =
+                'Probabilidade calibrada (isotônica) de aditivo de valor ou múltiplas retificações. '
+                + 'Limiar operacional: ' + _pct(limiar) + '; faixa alta: ' + _pct(limiarAlto) + '. '
+                + 'O limiar foi escolhido por F1 out-of-fold, não por 0,5.';
 
-            let shapHTML = '<ul style="margin-top: 8px; padding-left: 20px;">';
-            (r.features_shap || []).slice(0, 5).forEach(f => {
-                const nome = (f.feature || '').replace(/[<>&]/g, '');
-                const peso = (f.peso != null) ? (f.peso * 100).toFixed(2) : '0';
-                shapHTML += `<li>${nome} &mdash; ${peso}% de impacto na predicao de risco</li>`;
-            });
-            if ((r.features_shap || []).length === 0) {
-                shapHTML += '<li>Explicabilidade baseada em referencial teorico (fallback).</li>';
-            }
-            shapHTML += '</ul>';
-
-            let cfHTML = '';
-            (r.contrafactuais || []).forEach(cf => {
-                const txt = (cf.contrafactual || '').replace(/[<>&]/g, '');
-                cfHTML += `<p style="margin-top:8px;font-size:13px;">${txt}</p>`;
-            });
-
-            var COUNTERFACTUAL_LEGAL = window._COUNTERFACTUAL_MAP || {
-                "objeto_len": { "nome_traduzido": "Tamanho do texto do objeto", "template_mitigacao": "A revisão da extensão do objeto para alinhamento aos padrões de mercado reduz ambiguidades." },
-                "objeto_palavras": { "nome_traduzido": "Nível de detalhamento da descrição do objeto", "template_mitigacao": "O detalhamento adequado reduz a assimetria informacional ex-ante." },
-                "complexidade_lexica": { "nome_traduzido": "Densidade de termos técnicos no objeto", "template_mitigacao": "A simplificação descritiva reduz a ambiguidade informacional." },
-                "score_tecnico": { "nome_traduzido": "Menções a tecnologia e inovação no objeto", "template_mitigacao": "Métricas objetivas de entrega afastam riscos de inexecução contratual." },
-                "valor_log": { "nome_traduzido": "Valor estimado do contrato", "template_mitigacao": "O parcelamento do objeto pode reenquadrar a contratação em faixas de menor complexidade." },
-                "uf_encoded": { "nome_traduzido": "Localização geográfica (UF)", "template_mitigacao": "Publicidade centralizada em portais nacionais mitiga desvantagens regionais." },
-                "tipo_encoded": { "nome_traduzido": "Tipo de instrumento contratual", "template_mitigacao": "Modelagem adequada do instrumento mitiga riscos de inadequação regulatória." },
-                "vigencia_log": { "nome_traduzido": "Duração prevista do contrato", "template_mitigacao": "Alteração da vigência para prazos recomendados atende ao princípio do planejamento." },
-                "if_anomaly_score": { "nome_traduzido": "Score de anomalia textual", "template_mitigacao": "Revisão semântica para expurgar cláusulas obsoletas reduz riscos de recursos ex-post." },
-                "if_is_anomaly": { "nome_traduzido": "Indicador de padrão atípico textual", "template_mitigacao": "Saneamento de desvios textuais resguarda a vinculação ao edital." },
-                "interacao_if_valor": { "nome_traduzido": "Risco semântico associado ao valor", "template_mitigacao": "Audiência pública ex-ante para grandes vultos com objetos complexos." },
-                "interacao_if_vigencia": { "nome_traduzido": "Risco semântico associado à vigência", "template_mitigacao": "SLAs e garantias claras atenuam riscos de vigências prolongadas." }
-            };
-
-            var explDiv = document.getElementById('explicabilidade');
-            _clear(explDiv);
-
-            var p1 = _c('p');
-            var s1 = _c('strong');
-            s1.textContent = 'Modelo treinado (PNCP):';
-            p1.appendChild(s1);
-            p1.appendChild(_t(' ' + (r.modelo_treinado ? 'SIM' : 'NAO (fallback heuristico)') + ' — Random Forest + Isolation Forest + SHAP'));
-            explDiv.appendChild(p1);
-
-            var p2 = _c('p');
-            p2.style.marginTop = '8px';
-            var parts = [
-                {s: 'Acuracia:', v: acc + '%'},
-                {s: 'AUC-ROC:', v: auc + '%'},
-                {s: 'F1-Score:', v: f1 + '% (desbalanceamento)'}
-            ];
-            parts.forEach(function(part, i) {
-                if (i > 0) p2.appendChild(_t(' | '));
-                var st = _c('strong');
-                st.textContent = part.s;
-                p2.appendChild(st);
-                p2.appendChild(_t(' ' + part.v));
-            });
-            explDiv.appendChild(p2);
-
-            if (rfProba !== null) {
-                var p3 = _c('p');
-                p3.style.marginTop = '8px';
-                var st3 = _c('strong');
-                st3.textContent = 'Risco ML (Random Forest):';
-                p3.appendChild(st3);
-                p3.appendChild(_t(' ' + rfProba + '% — classificacao '));
-                var st3b = _c('strong');
-                st3b.textContent = riscoML.toUpperCase();
-                p3.appendChild(st3b);
-                explDiv.appendChild(p3);
+            // Perfil do órgão
+            const op = r.orgao_perfil || {};
+            const orgaoBox = document.getElementById('orgao-perfil');
+            if (op.reconhecido) {
+                orgaoBox.textContent = 'Órgão reconhecido: ' + op.nome + ' · ' + _num(op.n)
+                    + ' contratos no histórico · taxa histórica de eventos '
+                    + _pct(op.taxa_evento) + ' · valor médio '
+                    + (op.valor_medio != null ? op.valor_medio.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : 'n/d') + '.';
+            } else if (document.getElementById('meta-orgao').value.trim()) {
+                orgaoBox.textContent = 'Órgão não encontrado no histórico do PNCP; o modelo usa a taxa geral de eventos (2,5%) como referência.';
+            } else {
+                orgaoBox.textContent = 'Informe o órgão contratante para usar o perfil histórico (taxa de eventos e valor médio). Sem ele, o modelo usa a referência geral do PNCP.';
             }
 
-            var p4 = _c('p');
-            p4.style.marginTop = '12px';
-            var st4 = _c('strong');
-            st4.textContent = 'Top features SHAP:';
-            p4.appendChild(st4);
-            explDiv.appendChild(p4);
+            // Visão geral
+            const visao = document.getElementById('visao-geral');
+            _clear(visao);
+            const p1 = _c('p');
+            p1.innerHTML = '<strong>Score heurístico:</strong> ' + score + '% de conformidade com os 16 padrões da Lei 14.133/2021. ';
+            const p2 = _c('p');
+            p2.innerHTML = '<strong>Risco ML:</strong> probabilidade calibrada de <strong>' + (proba != null ? _pct(proba) : '--') +
+                '</strong> (' + String(risco).toUpperCase() + '). O modelo prevê aditivo de valor ou múltiplas retificações; '
+                + 'não é uma probabilidade de rescisão nem de suspensão.';
+            const p3 = _c('p');
+            p3.innerHTML = '<strong>Leitura:</strong> ' + clausulas.length + ' cláusulas identificadas e ' + lacunas.length +
+                ' lacunas. Use o índice do parecer para navegar até o detalhe de cada bloco.';
+            visao.appendChild(p1); visao.appendChild(p2); visao.appendChild(p3);
 
-            var ul = _c('ul');
-            ul.style.cssText = 'margin-top:8px;padding-left:20px;';
-            var features = r.features_shap || [];
-            features.slice(0, 5).forEach(function(f) {
-                var li = _c('li');
-                li.textContent = (f.feature || '') + ' — ' + ((f.peso != null ? f.peso * 100 : 0).toFixed(2)) + '% de impacto na predicao de risco';
-                ul.appendChild(li);
-            });
-            if (features.length === 0) {
-                var li = _c('li');
-                li.textContent = 'Explicabilidade baseada em referencial teorico (fallback).';
-                ul.appendChild(li);
+            // Cláusulas
+            const clausulasBox = document.getElementById('clausulas-detectadas');
+            _clear(clausulasBox);
+            if (clausulas.length === 0) {
+                clausulasBox.textContent = 'Nenhuma cláusula padrão identificada.';
+            } else {
+                const table = _c('table');
+                const head = _c('tr');
+                ['Cláusula', 'Status'].forEach(function(h){ const th = _c('th'); th.textContent = h; head.appendChild(th); });
+                table.appendChild(head);
+                clausulas.forEach(function(c) {
+                    const tr = _c('tr');
+                    const td1 = _c('td'); td1.textContent = c;
+                    const td2 = _c('td'); td2.className = 'status-ok'; td2.textContent = 'OK';
+                    tr.appendChild(td1); tr.appendChild(td2); table.appendChild(tr);
+                });
+                clausulasBox.appendChild(table);
             }
-            explDiv.appendChild(ul);
 
-            (r.contrafactuais || []).forEach(function(cf) {
-                var p = _c('p');
-                p.style.cssText = 'margin-top:8px;font-size:13px;';
-                p.textContent = cf.contrafactual || '';
-                explDiv.appendChild(p);
-            });
+            // Explicação por cláusula
+            const explicacoes = r.explicacoes_clausulas || [];
+            const explicacoesBox = document.getElementById('entidades-detectadas');
+            _clear(explicacoesBox);
+            if (explicacoes.length === 0) {
+                explicacoesBox.textContent = '-';
+            } else {
+                const table = _c('table');
+                const head = _c('tr');
+                ['Cláusula', 'Explicação XAI'].forEach(function(h){ const th = _c('th'); th.textContent = h; head.appendChild(th); });
+                table.appendChild(head);
+                explicacoes.forEach(function(e) {
+                    const tr = _c('tr');
+                    const td1 = _c('td'); td1.textContent = _normalizarRotulo(e.titulo);
+                    const td2 = _c('td'); td2.style.fontSize = '12px'; td2.textContent = _normalizarRotulo(e.explicacao);
+                    tr.appendChild(td1); tr.appendChild(td2); table.appendChild(tr);
+                });
+                explicacoesBox.appendChild(table);
+            }
 
-            var cfs = r.contrafactuais || [];
-            var hasLegal = cfs.some(function(cf) { return cf.feature; });
-            if (hasLegal) {
-                var pTitle = _c('p');
-                pTitle.style.cssText = 'margin-top:16px;font-size:13px;font-weight:600;color:var(--preto);';
-                pTitle.textContent = 'Fundamento Juridico (XAI Normativamente Ancorada):';
-                explDiv.appendChild(pTitle);
-
-                cfs.forEach(function(cf) {
-                    var feat = cf.feature || '';
-                    var info = COUNTERFACTUAL_LEGAL[feat];
-                    if (info) {
-                        var box = _c('div');
-                        box.style.cssText = 'background:rgba(46,196,182,0.07);border-left:4px solid #2e7d32;border-radius:8px;padding:12px 14px;margin-top:10px;';
-                        var strong = _c('strong');
-                        strong.style.cssText = 'color:#2e7d32;font-size:13px;';
-                        strong.textContent = info.nome_traduzido || feat;
-                        box.appendChild(strong);
-                        var q = _c('p');
-                        q.style.cssText = 'margin:4px 0 0 0;font-size:12px;color:#333;';
-                        q.textContent = info.template_mitigacao || '';
-                        box.appendChild(q);
-                        explDiv.appendChild(box);
-                    }
+            // Lacunas
+            const lacunasBox = document.getElementById('lacunas-list');
+            _clear(lacunasBox);
+            if (lacunas.length === 0) {
+                const li = _c('li');
+                li.textContent = 'Nenhuma lacuna crítica identificada.';
+                lacunasBox.appendChild(li);
+            } else {
+                lacunas.forEach(function(l) {
+                    const li = _c('li');
+                    const icone = _c('span'); icone.className = 'warning-icon';
+                    icone.innerHTML = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>';
+                    const div = _c('div');
+                    const strong = _c('strong'); strong.textContent = _normalizarRotulo(l.item);
+                    div.appendChild(strong);
+                    div.appendChild(_t(' (' + _normalizarRotulo(l.prioridade) + ')'));
+                    const br = _c('br'); div.appendChild(br);
+                    const small = _c('small'); small.textContent = _normalizarRotulo(l.desc); div.appendChild(small);
+                    li.appendChild(icone); li.appendChild(div);
+                    lacunasBox.appendChild(li);
                 });
             }
 
+            // Recomendações
+            const recBox = document.getElementById('recomendacoes');
+            _clear(recBox);
+            const recs = r.recomendacoes || [];
+            if (recs.length === 0) {
+                recBox.textContent = 'Nenhuma recomendação adicional.';
+            } else {
+                const table = _c('table');
+                const head = _c('tr');
+                ['Tipo', 'Recomendação', 'Fundamento'].forEach(function(h){ const th = _c('th'); th.textContent = h; head.appendChild(th); });
+                table.appendChild(head);
+                recs.forEach(function(rec) {
+                    const tr = _c('tr');
+                    const td1 = _c('td'); td1.textContent = _normalizarRotulo(rec.tipo);
+                    const td2 = _c('td'); td2.textContent = _normalizarRotulo(rec.texto);
+                    const td3 = _c('td'); td3.style.fontSize = '11.5px'; td3.style.color = 'var(--texto-ter)'; td3.textContent = _normalizarRotulo(rec.fundamento);
+                    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); table.appendChild(tr);
+                });
+                recBox.appendChild(table);
+            }
+
+            // Explicabilidade
+            const expl = document.getElementById('explicabilidade');
+            _clear(expl);
+            const m = r.metricas_treino || {};
+            const metaP = _c('p');
+            metaP.innerHTML = '<strong>Modelo:</strong> Random Forest calibrado (v' + (m.versao_modelo || '3.4') + ', ' +
+                (m.n_features || 32) + ' features) · <strong>AUC-ROC:</strong> ' + (m.auc_roc != null ? _pct(m.auc_roc) : 'n/d') +
+                ' · <strong>PR-AUC:</strong> ' + (m.pr_auc != null ? _pct(m.pr_auc) : 'n/d') +
+                ' · <strong>F1:</strong> ' + (m.f1_score != null ? _pct(m.f1_score) : 'n/d') +
+                ' · <strong>Brier:</strong> ' + (m.brier_calibrado != null ? String(m.brier_calibrado).replace('.', ',') : 'n/d');
+            expl.appendChild(metaP);
+
+            const alvo = _c('p'); alvo.className = 'meta-note';
+            alvo.textContent = r.target_definicao || 'Evento adverso observável: aditivo de valor ou múltiplas retificações.';
+            expl.appendChild(alvo);
+
+            const tituloShap = _c('p');
+            tituloShap.style.cssText = 'margin-top:16px;font-weight:600;color:var(--tinta);';
+            tituloShap.textContent = 'Contribuição de cada fator (SHAP)';
+            expl.appendChild(tituloShap);
+
+            const tabela = _c('table');
+            tabela.className = 'shap-table';
+            const head = _c('tr');
+            ['Fator', 'Valor', 'Contribuição', 'Direção', 'SHAP (abs.)'].forEach(function(h){ const th = _c('th'); th.textContent = h; head.appendChild(th); });
+            tabela.appendChild(head);
+            const features = (r.features_shap || []).slice(0, 10);
+            features.forEach(function(f) {
+                const tr = _c('tr');
+                const tdNome = _c('td'); tdNome.className = 'nome'; tdNome.textContent = f.rotulo || f.feature;
+                const tdValor = _c('td'); tdValor.className = 'valor';
+                tdValor.textContent = f.valor != null ? (Math.abs(f.valor) < 10 ? Number(f.valor).toLocaleString('pt-BR', { maximumFractionDigits: 3 }) : Number(f.valor).toLocaleString('pt-BR')) : '—';
+                const tdBarra = _c('td');
+                const eixo = _c('div'); eixo.className = 'shap-eixo';
+                const barra = _c('span');
+                const assinado = f.contribuicao != null ? f.contribuicao : (f.direcao === 'reduz' ? -1 : 1) * (f.peso || 0);
+                const magnitude = Math.min(50, Math.abs(assinado) * 100);
+                barra.className = 'shap-barra ' + (assinado >= 0 ? 'mais' : 'menos');
+                barra.style.width = magnitude + '%';
+                eixo.appendChild(barra); tdBarra.appendChild(eixo);
+                const tdDir = _c('td');
+                const dir = _c('span'); dir.className = 'shap-direcao ' + (assinado >= 0 ? 'mais' : 'menos');
+                dir.textContent = assinado >= 0 ? 'aumenta' : 'reduz';
+                tdDir.appendChild(dir);
+                const tdPeso = _c('td'); tdPeso.className = 'valor'; tdPeso.textContent = _pct(f.peso);
+                tr.appendChild(tdNome); tr.appendChild(tdValor); tr.appendChild(tdBarra); tr.appendChild(tdDir); tr.appendChild(tdPeso);
+                tabela.appendChild(tr);
+            });
+            expl.appendChild(tabela);
+
+            // Termos do objeto
+            const termos = r.termos_risco || [];
+            if (termos.length) {
+                const tituloTermos = _c('p');
+                tituloTermos.style.cssText = 'margin-top:18px;font-weight:600;color:var(--tinta);';
+                tituloTermos.textContent = 'Termos do objeto que mais puxaram o risco textual';
+                expl.appendChild(tituloTermos);
+                const chips = _c('div'); chips.className = 'chips';
+                termos.forEach(function(t) {
+                    const chip = _c('span'); chip.className = 'chip';
+                    const b = _c('b'); b.textContent = t.termo;
+                    chip.appendChild(b);
+                    chip.appendChild(_t(' +' + Number(t.contribuicao).toFixed(2).replace('.', ',')));
+                    chips.appendChild(chip);
+                });
+                expl.appendChild(chips);
+            }
+
+            // Contrafactuais
+            const cfs = r.contrafactuais || [];
+            const mapaLegal = window._COUNTERFACTUAL_MAP || {};
+            cfs.forEach(function(cf) {
+                const p = _c('p');
+                p.style.cssText = 'margin-top:12px;font-size:13.5px;';
+                p.textContent = cf.contrafactual || '';
+                expl.appendChild(p);
+                const info = mapaLegal[cf.feature];
+                if (info) {
+                    const box = _c('div');
+                    box.className = 'nota';
+                    box.style.marginTop = '8px';
+                    const strong = _c('strong'); strong.textContent = info.nome_traduzido || cf.feature;
+                    box.appendChild(strong);
+                    box.appendChild(_c('br'));
+                    box.appendChild(_t(info.template_mitigacao || ''));
+                    expl.appendChild(box);
+                }
+            });
+
+            if (!features.length) {
+                const p = _c('p'); p.className = 'meta-note';
+                p.textContent = 'SHAP indisponível nesta execução; a ordem exibida é a importância média do treino.';
+                expl.appendChild(p);
+            }
+
+            // Barras de qualidade
             document.getElementById('bar-score').style.width = score + '%';
             document.getElementById('bar-score-text').textContent =
-                score + '% de conformidade heuristica sobre a Lei 14.133/2021';
-            const accNum = parseFloat(acc.replace(',', '.'));
-            document.getElementById('bar-acc').style.width = Math.min(100, accNum) + '%';
+                score + '% de conformidade heurística sobre a Lei 14.133/2021';
+            const aucNum = m.auc_roc != null ? m.auc_roc * 100 : 95.59;
+            document.getElementById('bar-acc').style.width = Math.min(100, aucNum) + '%';
+            if (m.auc_roc != null) {
+                document.getElementById('metricas-modelo').innerHTML =
+                    '<strong>AUC-ROC:</strong> ' + _pct2(m.auc_roc) + ' &nbsp;|&nbsp; ' +
+                    '<strong>PR-AUC:</strong> ' + _pct2(m.pr_auc) + ' &nbsp;|&nbsp; ' +
+                    '<strong>F1:</strong> ' + _pct2(m.f1_score) + ' &nbsp;|&nbsp; ' +
+                    '<strong>Precisão:</strong> ' + _pct2(m.precisao) + ' &nbsp;|&nbsp; ' +
+                    '<strong>Recall:</strong> ' + _pct2(m.recall) + ' &nbsp;|&nbsp; ' +
+                    '<strong>Brier:</strong> ' + (m.brier_calibrado != null ? String(m.brier_calibrado).replace('.', ',') : 'n/d');
+            }
         }
+
+        function copiarParecer(botao) {
+            const r = window._ultimoResultado || {};
+            const linhas = [
+                'PARECER DO PUBLICOPILOT',
+                'Score heurístico: ' + (r.score != null ? r.score + '%' : '--'),
+                'Risco ML calibrado: ' + (r.rf_proba != null ? _pct(r.rf_proba) : '--') + ' (' + String(r.risco_ml || 'n/d').toUpperCase() + ')',
+                'Cláusulas encontradas: ' + (r.clausulas_encontradas || []).length,
+                'Lacunas: ' + (r.lacunas || []).length,
+                '',
+                'LACUNAS:',
+            ];
+            (r.lacunas || []).forEach(function(l) { linhas.push('- ' + l.item + ' (' + l.prioridade + '): ' + l.desc); });
+            linhas.push('', 'RECOMENDAÇÕES:');
+            (r.recomendacoes || []).forEach(function(rec) { linhas.push('- [' + rec.tipo + '] ' + rec.texto + ' (' + rec.fundamento + ')'); });
+            linhas.push('', 'FATORES (SHAP):');
+            (r.features_shap || []).slice(0, 10).forEach(function(f) {
+                linhas.push('- ' + (f.rotulo || f.feature) + ': ' + (f.direcao === 'aumenta' ? '+' : '-') + _pct(f.peso));
+            });
+            linhas.push('', 'Ferramenta de apoio à decisão. Não substitui o parecer jurídico.');
+            PubliUI.copiarTexto(linhas.join('\n'), botao, 'Copiar parecer');
+            if (typeof registrarEvento === 'function') registrarEvento('parecer_copiado', {});
+        }
+
+        function baixarJSON() {
+            if (!window._ultimoResultado) return;
+            PubliUI.baixar('parecer-publicopilot.json', JSON.stringify(window._ultimoResultado, null, 2), 'application/json');
+            if (typeof registrarEvento === 'function') registrarEvento('parecer_exportado_json', {});
+        }
+
+        async function carregarOrgaos() {
+            try {
+                const resp = await fetch('../data/orgaos.json');
+                if (!resp.ok) return;
+                const lista = await resp.json();
+                const datalist = document.getElementById('orgaos-list');
+                lista.forEach(function(item) {
+                    const option = document.createElement('option');
+                    option.value = item.nome;
+                    option.label = item.n + ' contratos';
+                    datalist.appendChild(option);
+                });
+            } catch (e) { /* autocomplete é opcional */ }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const campo = document.getElementById('minuta-input');
+            if (campo) campo.addEventListener('input', atualizarContador);
+            atualizarContador();
+            carregarOrgaos();
+        });
 
         (async function () {
             try {
@@ -636,5 +1124,6 @@ d) Patrimonio.
             }
         })();
     </script>
+    <script src="../js/app-ui.js?v=3.4" defer></script>
 </body>
 </html>

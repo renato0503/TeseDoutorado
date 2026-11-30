@@ -1,6 +1,6 @@
 # Fase de Testes Multi-Orgão — PubliCopilot
 
-> Documento vivo. Atualizado em **Outubro de 2026**.
+> Documento vivo. Atualizado em **26 de Outubro de 2026** (v3.2 — acesso por código, DeepSeek e fase do ciclo; ver [`v3.2_ia_fase_ciclo_2026-10-26.md`](v3.2_ia_fase_ciclo_2026-10-26.md)).
 
 Esta fase do PubliCopilot foi desenhada para validação empírica com **4 órgãos públicos parceiros**: **SESP-MT**, **Politec-MT**, **TJPR** e **TJRN**. Cada órgão recebe um conjunto de usuários cadastrados manualmente pelo administrador, com acesso ilimitado à plataforma para rodar análises e gerar editais quantas vezes desejarem, com **telemetria completa** de tudo o que é executado.
 
@@ -47,11 +47,32 @@ Após o primeiro login, o usuário é forçado a redefinir a senha (sinalizado p
 | `autoridade_competente` | Aprova/homologa decisões finais                                  |
 | `servidor`           | Outros servidores do orgão (consulta, leitura, curiosidade)         |
 
+### Acesso provisório por código (demonstração — v3.2, 26/10/2026)
+
+Para demonstrações e testes rápidos, os **Módulos de Avaliação e Geração** estão
+abertos por um **código de acesso único**, até a tela de login ser refeita:
+
+- A pessoa abre o módulo, digita o código (entregue pelo administrador) e entra.
+  O código fica salvo no navegador (`localStorage`).
+- O front envia o header `X-Codigo-Acesso`; a API compara o SHA-256 do código com
+  a env var `CODIGO_ACESSO_SHA256`. O código não aparece em texto no JS nem no repositório.
+- Requisições por código são registradas com `uid = "acesso:<ip>"` e
+  `claims.acessoPorCodigo = true` (rate limit e audit log por IP).
+- O **login Firebase continua aceito** (usuários provisionados mantêm `orgaoId` na telemetria)
+  e o **Dashboard admin continua exigindo login**.
+- **Desligar:** `CODIGO_ACESSO_SHA256=""` na função. **Trocar:** novo hash na env var e
+  na constante `HASH` de `public/js/acesso.js`.
+
+> Enquanto o acesso por código estiver ativo, as análises feitas por ele **não**
+> ficam vinculadas a um órgão. Para coleta de dados da pesquisa por órgão, use os
+> usuários provisionados.
+
 ### Limites
 
 - **Rate limit:** 1000 req/min por UID (configurável via env var `MAX_REQ_PER_MIN`; definir `0` desativa).
+- **Tamanho do texto:** até **300.000 caracteres** por análise (env `MAX_TAMANHO_TEXTO`; era 50.000 até a v3.1 — Termos de Referência reais ultrapassavam).
 - **Quota:** sem quota diária nesta fase.
-- **Anonimo:** o login anônimo **foi removido** do gate principal. Os modulos exigem usuario identificado para haver rastreabilidade.
+- **Anonimo:** o login anônimo **foi removido** do gate principal. Os modulos exigem usuario identificado (ou o código de acesso provisório) para haver rastreabilidade.
 
 ---
 
@@ -213,7 +234,10 @@ A plataforma registra **todo evento relevante** na coleção `logs/` (best-effor
 
 | Tipo           | Quando                                       | Campos                                          |
 |----------------|----------------------------------------------|-------------------------------------------------|
-| `api_analisar` | Toda chamada à `/api/analisar`               | `modo` (avaliacao/geracao), `statusCode`, `duracaoMs`, `subtipo`, `score`, `risco_ml`, `clausulasQtd`, `lacunasQtd`, `ip`, `userAgent`, `origin`, `orgaoId` |
+| `api_analisar` | Toda chamada à API                           | `modo` (avaliacao/resumo/geracao), `statusCode`, `duracaoMs`, `subtipo`, `score`, `risco_ml`, `clausulasQtd`, `lacunasQtd`, `ip`, `userAgent`, `origin`, `orgaoId` |
+
+Eventos de frontend adicionados na v3.2: `resumo_leigo_ok` e `resumo_leigo_erro`
+(resumo em linguagem simples do Módulo 1).
 
 ### Privacidade / LGPD
 
@@ -222,6 +246,12 @@ A plataforma registra **todo evento relevante** na coleção `logs/` (best-effor
 - `userAgent` e `referer` são coletados em logs para diagnosticar problemas técnicos.
 - IPs são coletados apenas para rate-limit / auditoria de segurança.
 - Logs nunca contêm a senha do usuário (campo `senha` é redacted automaticamente).
+- **IA externa (DeepSeek, v3.2):** o resumo em linguagem simples envia ao DeepSeek
+  o resultado da análise e **apenas um trecho** do documento (início + títulos de seção),
+  com **CPF, e-mail, telefone e matrícula mascarados** (`fase_ciclo.anonimizar()`).
+  O documento completo não sai da Cloud Function. A Geração envia apenas os campos
+  do formulário. Ainda assim, recomenda-se remover dados pessoais (ex.: dados de
+  gestores/fiscais) antes de colar documentos reais em demonstrações públicas.
 
 ---
 
@@ -284,16 +314,31 @@ Limit: 20
 
 ```bash
 firebase deploy --only firestore:rules,firestore:indexes
-firebase deploy --only functions
 firebase deploy --only hosting
 ```
+
+A Cloud Function é publicada via `gcloud` (mantém o segredo do DeepSeek e as
+env vars existentes) — comando completo em [`../README.md`](../README.md#deploy).
+
+### Testes de fumaça em produção (v3.2)
+
+```powershell
+$env:PUBLI_CODIGO_ACESSO = "<codigo>"
+python scripts\smoke_test.py            # 35 verificações (inclui IA)
+python scripts\smoke_test.py --sem-ia   # sem consumir DeepSeek/NVIDIA
+```
+
+Rodar **antes de cada sessão de teste com órgãos** e após cada deploy.
 
 ---
 
 ## 7. Próximos Passos (fora do escopo desta sprint)
 
+- [x] Questionário de usabilidade/TAM criado: `docs/questionario_usabilidade_2026.md` (20 itens TAM, 8 itens específicos do produto, SUS opcional e perguntas abertas).
 - [ ] Painel de avaliação por especialista (pesquisador preencher notas Kappa, IVC).
 - [ ] Export do dataset anotado em CSV para Papers 16/17.
 - [ ] Cron job de backup semanal para GCS.
 - [ ] Migrar para Cloud Run (sai do plano Blaze e suporta escala).
 - [ ] Substituir login anônimo por fluxo de "lead" com captura de e-mail.
+- [ ] Refazer a tela de login e remover o acesso provisório por código (v3.2).
+- [ ] Evoluir o checklist da fase do ciclo de palavras-chave para classificação semântica.

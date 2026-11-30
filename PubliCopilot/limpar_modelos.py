@@ -4,24 +4,33 @@ limpar_modelos.py — Remove arquivos .pkl duplicados/redundantes do PubliCopilo
 Estrategia: manter apenas arquivos REFERENCIADOS pelo codigo em producao
 (main.py, model_loader.py, risk_engine.py, xai_explainer.py).
 
-Arquivos a MANTER (11 total):
+Arquivos a MANTER (v3.4):
   - random_forest.pkl
   - isolation_forest.pkl
   - tfidf_vectorizer.pkl
   - scaler.pkl
-  - shap_explainer.pkl
   - shap_background.pkl
+  - shap_values_sample.pkl
+  - shap_feature_values.pkl
   - metricas.json
-  - feature_columns.pkl          (necessario p/ listar colunas do RF)
-  - label_encoder_uf.pkl         (necessario p/ encoding UF)
-  - label_encoder_tipo.pkl       (necessario p/ encoding tipo contrato)
-  - counterfactual_templates.json (necessario p/ explicacoes XAI)
+  - feature_columns.pkl
+  - feature_labels.json
+  - orgao_profile.json
+  - text_risk_model.pkl
+  - calibracao.pkl
+  - encoder_uf.pkl / encoder_tipo.pkl
+  - label_encoder_uf.pkl / label_encoder_tipo.pkl (aliases legados)
+  - counterfactual_templates.json
+  - models_keep.txt
 
-Arquivos a DELETAR (4 total — espurios/duplicados):
-  - random_forest_sem_vigencia.pkl     (12,4 MB) - modelo antigo nao usado
-  - scaler_sem_vigencia.pkl            (0,9 KB)  - scaler redundante
-  - feature_columns_sem_vigencia.pkl   (0,2 KB)  - lista de colunas antiga
-  - shap_values_sample.pkl             (51,7 KB) - sample nao usado em runtime
+O shap_explainer.pkl foi aposentado: o TreeExplainer e reconstruido no
+runtime a partir do Random Forest (economiza ~34 MB no deploy).
+
+Arquivos a DELETAR (espurios/duplicados):
+  - random_forest_sem_vigencia.pkl
+  - scaler_sem_vigencia.pkl
+  - feature_columns_sem_vigencia.pkl
+  - shap_explainer.pkl (legado)
 
 Economia estimada: ~12,5 MB (reducao de 30% no tamanho do package de deploy).
 
@@ -29,12 +38,15 @@ Uso:
     python limpar_modelos.py            # dry-run (mostra o que faria)
     python limpar_modelos.py --aplicar  # executa a limpeza de fato
 """
-
-import os
 import sys
 from pathlib import Path
 
-SAVED_DIR = Path(r"C:\Users\Renato\Documents\Doutorado\PubliCopilot\functions\models\saved")
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import ROOT
+
+import os
+
+SAVED_DIR = ROOT / "PubliCopilot" / "functions" / "models" / "saved"
 
 # Lista de arquivos ESSENCIAIS (referenciados pelo codigo em runtime)
 KEEP = {
@@ -42,13 +54,22 @@ KEEP = {
     "isolation_forest.pkl",
     "tfidf_vectorizer.pkl",
     "scaler.pkl",
-    "shap_explainer.pkl",
     "shap_background.pkl",
+    "shap_values_sample.pkl",        # figuras do Artigo 2
+    "shap_feature_values.pkl",       # figuras do Artigo 2
     "metricas.json",
-    "feature_columns.pkl",          # usado por get_feature_columns()
-    "label_encoder_uf.pkl",         # usado por get_label_encoder_uf()
-    "label_encoder_tipo.pkl",       # usado por get_label_encoder_tipo()
+    "feature_columns.pkl",           # usado por get_feature_columns()
+    "feature_labels.json",           # rotulos legiveis do SHAP
+    "orgao_profile.json",            # perfil historico por orgao
+    "text_risk_model.pkl",           # TF-IDF + regressao logistica
+    "calibracao.pkl",                # isotonic regression
+    "encoder_uf.pkl",                # usado por get_encoder_uf()
+    "encoder_tipo.pkl",              # usado por get_encoder_tipo()
+    "label_encoder_uf.pkl",          # alias legado (get_encoder_uf fallback)
+    "label_encoder_tipo.pkl",        # alias legado (get_encoder_tipo fallback)
     "counterfactual_templates.json",  # usado por xai_explainer.py
+    "models_keep.txt",
+    "manifest.json",
 }
 
 # Lista de arquivos a DELETAR (espurios/duplicados)
@@ -56,7 +77,7 @@ DELETE = {
     "random_forest_sem_vigencia.pkl",
     "scaler_sem_vigencia.pkl",
     "feature_columns_sem_vigencia.pkl",
-    "shap_values_sample.pkl",
+    "shap_explainer.pkl",  # reconstruido no runtime
 }
 
 def main():
@@ -123,7 +144,7 @@ def main():
     print("=" * 60)
     print()
     print("Proximos passos:")
-    print("  1. cd C:\\Users\\Renato\\Documents\\Doutorado\\PubliCopilot")
+    print("  1. cd PubliCopilot")
     print("  2. firebase deploy --only functions --project publicopilot")
     print("  3. Validar que a Cloud Function carrega modelos corretamente")
 

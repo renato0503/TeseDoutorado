@@ -4,10 +4,16 @@ adiciona listas de figuras/tabelas/abreviaturas, e insere mais
 tabelas e figuras comentadas.
 """
 import re, sys
-sys.path.insert(0, r"C:\Users\Renato\Documents\Doutorado\scripts")
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import ROOT
+
+sys.path.insert(0, str(ROOT / "scripts"))
 from reacentuar_artigo import MAPA_ACENTOS
 
-THESIS = r"C:\Users\Renato\Documents\Doutorado\Tese\tese_draft.html"
+THESIS = ROOT / "Tese" / "tese_draft.html"
 
 with open(THESIS, "r", encoding="utf-8") as f:
     content = f.read()

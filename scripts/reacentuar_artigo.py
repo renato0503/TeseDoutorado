@@ -10,12 +10,16 @@ As secoes em ingles (ABSTRACT) sao preservadas.
 
 Uso: python scripts/reacentuar_artigo.py
 """
-
-import re
+import sys
 from pathlib import Path
 
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import ROOT
+
+import re
+
 ARTIGO_PATH = Path(
-    r"C:\Users\Renato\Documents\Doutorado\Tese\artigos_tese"
+    ROOT / "Tese" / "artigos_tese"
     r"\02-Artigo-Tecnologico-Copiloto\artigo_02_tecnologico.html"
 )
 

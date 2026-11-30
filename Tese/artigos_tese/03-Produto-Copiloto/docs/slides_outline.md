@@ -1,9 +1,9 @@
-# Estrutura dos Slides de Defesa
+﻿# Estrutura dos Slides de Defesa
 
 **Tese:** Copiloto Algoritmico para Compras Publicas Complexas
 **Autor:** Renato de Oliveira Rosa
 **Orientador:** Prof. Dr. Olavo Venturim Caldas
-**Programa:** Doutorado em Contabilidade - Fucape Business School
+**Programa:** Doutorado em Administração e Contabilidade - Fucape Business School
 **Tempo estimado:** 20-25 minutos
 
 ---
@@ -34,9 +34,9 @@
 ## Slide 4: Objetivos
 - **Geral:** Desenvolver um artefato (Copiloto Algoritmico) baseado em XAI para mitigar assimetria informacional em compras complexas
 - **Especificos:**
-  1. Diagnosticar compras complexas no PNCP (5.687 de 572k)
+  1. Diagnosticar compras complexas no PNCP (8.059 de 614.281)
   2. Construir motor de ML (Isolation Forest + Random Forest + SHAP)
-  3. Desenvolver produto funcional com modelo Freemium
+  3. Desenvolver produto funcional de apoio à decisão
 
 ## Slide 5: Fundamentacao Teorica
 - **Economia dos Custos de Transacao** (Williamson, 1985): assimetria, oportunismo, racionalidade limitada
@@ -52,9 +52,9 @@
 - **Ciclo 3:** Validacao -> metricas de ML + demonstracao funcional
 
 ## Slide 7: Entregavel 1 - Diagnostico Empirico
-- **Base:** 572.045 contratos PNCP (Set/2021 - Ago/2024)
+- **Base:** 614.281 contratos PNCP (Set/2021 - Ago/2024)
 - **Metodo:** Filtro semantico NLP (dicionario Inovacao + Sustentabilidade)
-- **Resultado:** 5.687 compras complexas (0.99%)
+- **Resultado:** 8.059 compras complexas (1,31%)
   - 3.098 fornecedores unicos
   - 1.622 orgaos unicos
   - R$ 491,9 bi em valor total
@@ -74,8 +74,6 @@
 - **2 Modulos:**
   1. Avaliacao de Minutas (ML real)
   2. Geracao de Editais (XAI)
-- **Modelo Freemium:** 3 analises gratuitas, Premium com reescrita
-- **Consultoria:** Esteira para Consultoria Renato Rosa
 - **Deploy:** Firebase (Hosting + Cloud Functions)
 
 ## Slide 10: DEMO AO VIVO (3-5 min)
@@ -106,7 +104,7 @@
 - Artigo Tecnologico 2: Copiloto DSR (submissao: JISTEM)
 - Repositorio GitHub: github.com/renato0503/TeseDoutorado
 - Produto: Copiloto Algoritmico (Firebase)
-- Versao estatica: comprapublica.web.app (Firebase)
+- Versao estatica: publicopiloto.web.app (Firebase)
 
 ## Slide 14: Agradecimentos
 - Orientador: Prof. Dr. Olavo Venturim Caldas

@@ -47,6 +47,63 @@ XAI_EXPLICACOES = {
 }
 
 
+def _shap_pct(feature, metricas=None):
+    """Percentual de importancia SHAP da feature, lido de metricas.json.
+
+    Evita numeros fixos no texto das recomendacoes: o percentual acompanha
+    o modelo efetivamente implantado (retreinado em 26/10/2026).
+    """
+    if metricas is None:
+        try:
+            metricas = get_metricas()
+        except Exception:
+            metricas = {}
+    shap = (metricas or {}).get("feature_importance_shap") or {}
+    if not shap:
+        # o metricas.json do entregavel 3 organiza por modelo
+        modelos = (metricas or {}).get("modelo_B_com_vigencia") or {}
+        shap = modelos.get("feature_importance_shap") or {}
+    valor = shap.get(feature)
+    if valor is None:
+        return "n/d"
+    return f"{valor:.2f}".replace(".", ",")
+
+
+def _codificar_categoria(encoder, valor, padrao=0):
+    """Codifica um valor categorico usando o encoder treinado.
+
+    O LabelEncoder foi treinado com as strings literais do PNCP (ex.:
+    'Contrato (termo inicial)'), portanto a comparacao precisa tolerar
+    diferencas de caixa e espacos.
+    """
+    if encoder is None or valor is None:
+        return padrao
+    texto = str(valor).strip()
+    if not texto:
+        return padrao
+    codigo = None
+    try:
+        codigo = int(encoder.transform([texto])[0])
+    except Exception:
+        codigo = None
+    if codigo is not None and codigo >= 0:
+        return codigo
+    categorias = None
+    for atributo in ("categories_", "classes_"):
+        try:
+            categorias = list(getattr(encoder, atributo)[0])
+            break
+        except Exception:
+            categorias = None
+    if categorias is None:
+        return codigo if codigo is not None else padrao
+    alvo = texto.lower()
+    for i, categoria in enumerate(categorias):
+        if str(categoria).strip().lower() == alvo:
+            return i
+    return codigo if codigo is not None else padrao
+
+
 def _extrair_features_ml(texto, metadados=None):
     """Extrai features numericas do texto para o Random Forest.
 
@@ -73,6 +130,13 @@ def _extrair_features_ml(texto, metadados=None):
     if vigencia <= 0:
         vigencia = 365
 
+    uf = str(metadados.get("uf", "BR")).strip().upper()[:2]
+    tipo = str(metadados.get("tipo", "desconhecido")).strip()
+    encoder_uf = get_label_encoder_uf()
+    encoder_tipo = get_label_encoder_tipo()
+    uf_encoded = _codificar_categoria(encoder_uf, uf)
+    tipo_encoded = _codificar_categoria(encoder_tipo, tipo)
+
     return {
         "objeto_len": len(texto),
         "objeto_palavras": len(palavras),
@@ -86,8 +150,8 @@ def _extrair_features_ml(texto, metadados=None):
             if kw in texto.lower()
         ),
         "valor_log": np.log1p(valor),
-        "uf_encoded": 0,
-        "tipo_encoded": 0,
+        "uf_encoded": uf_encoded,
+        "tipo_encoded": tipo_encoded,
         "vigencia_log": np.log1p(vigencia),
         "if_anomaly_score": 0.0,
         "if_is_anomaly": 0,
@@ -216,7 +280,12 @@ def analisar_risco_contratual(texto, metadados=None):
 
             from models.anomaly_detector import detectar_anomalia
             anomalia_result = detectar_anomalia(texto)
-            features_dict["if_anomaly_score"] = anomalia_result.get("score_anomalia", 0)
+            # "score_raw" e o valor bruto do Isolation Forest — e o mesmo
+            # usado no treinamento da feature (ver scripts/train_all_models.py).
+            # "score_anomalia" e a versao normalizada, usada apenas para display.
+            features_dict["if_anomaly_score"] = anomalia_result.get(
+                "score_raw", anomalia_result.get("score_anomalia", 0)
+            )
             features_dict["if_is_anomaly"] = 1 if anomalia_result.get("is_anomalia") else 0
             features_dict["interacao_if_valor"] = features_dict["if_anomaly_score"] * features_dict["valor_log"]
             features_dict["interacao_if_vigencia"] = features_dict["if_anomaly_score"] * features_dict["vigencia_log"]
@@ -338,31 +407,31 @@ def gerar_recomendacoes(lacunas, clausulas, shap_features=None):
         TRADUCAO_REC = {
             "vigencia_log": {
                 "texto": "A duração do contrato influi diretamente no perfil de risco. Contratos com vigência incompatível com o mercado elevam custos transacionais ex-post. Considere readequar a vigência conforme as diretrizes do princípio da eficiência administrativa.",
-                "fundamento": "Art. 5º da Lei 14.133/2021 e evidência estatística (SHAP: 10.40%).",
+                "fundamento": "Art. 5º da Lei 14.133/2021 e evidência estatística (SHAP: {SHAP_PCT}%).",
             },
             "valor_log": {
                 "texto": "O valor estimado impacta a complexidade de fiscalização e o risco de retificações. Assegure a realização de ampla pesquisa mercadológica para afastar desvios em relação ao preço referencial.",
-                "fundamento": "Art. 23 da Lei 14.133/2021 e evidência estatística (SHAP: 13.91%).",
+                "fundamento": "Art. 23 da Lei 14.133/2021 e evidência estatística (SHAP: {SHAP_PCT}%).",
             },
             "complexidade_lexica": {
                 "texto": "A densidade de termos técnicos no objeto pode elevar a assimetria informacional entre os licitantes. Recomenda-se simplificar a redação do objeto para ampliar a participação de proponentes em respeito ao princípio da isonomia.",
-                "fundamento": "Art. 5º da Lei 14.133/2021 e evidência estatística (SHAP: 6.17%).",
+                "fundamento": "Art. 5º da Lei 14.133/2021 e evidência estatística (SHAP: {SHAP_PCT}%).",
             },
             "score_tecnico": {
                 "texto": "O objeto possui menção difusa a termos técnicos ou de inovação. Defina especificações objetivas para assegurar a clareza e vinculação ao edital.",
-                "fundamento": "Art. 6º, XXIII da Lei 14.133/2021 e evidência estatística (SHAP: 0.13%).",
+                "fundamento": "Art. 6º, XXIII da Lei 14.133/2021 e evidência estatística (SHAP: {SHAP_PCT}%).",
             },
             "objeto_palavras": {
                 "texto": "A descrição sucinta do objeto amplia o risco de ambiguidades na fase executiva. Enriqueça a descrição detalhando os critérios de aceitabilidade dos produtos/serviços.",
-                "fundamento": "Art. 40 da Lei 14.133/2021 e evidência estatística (SHAP: 7.47%).",
+                "fundamento": "Art. 40 da Lei 14.133/2021 e evidência estatística (SHAP: {SHAP_PCT}%).",
             },
             "interacao_if_valor": {
                 "texto": "A atipicidade semântica associada ao expressivo valor do contrato constitui zona crítica de risco. Recomenda-se audiência pública prévia e justificação detalhada da modelagem adotada.",
-                "fundamento": "Art. 21 da Lei 14.133/2021 e evidência estatística (SHAP: 11.31%).",
+                "fundamento": "Art. 21 da Lei 14.133/2021 e evidência estatística (SHAP: {SHAP_PCT}%).",
             },
             "interacao_if_vigencia": {
                 "texto": "A atipicidade textual associada à vigência estendida indica risco potencial de hold-up ou desalinhamento contratual ex-post. Recomenda-se reforçar os SLAs e as cláusulas de penalidade.",
-                "fundamento": "Teoria dos Custos de Transação (Williamson, 1985) e evidência estatística (SHAP: 9.57%).",
+                "fundamento": "Teoria dos Custos de Transação (Williamson, 1985) e evidência estatística (SHAP: {SHAP_PCT}%).",
             },
         }
 
@@ -371,10 +440,13 @@ def gerar_recomendacoes(lacunas, clausulas, shap_features=None):
             feature_name = sf["feature"]
             if feature_name in TRADUCAO_REC:
                 rec = TRADUCAO_REC[feature_name]
+                fundamento = rec["fundamento"].replace(
+                    "{SHAP_PCT}", _shap_pct(feature_name)
+                )
                 recomendacoes.append({
                     "tipo": "IMPORTANTE",
                     "texto": rec["texto"],
-                    "fundamento": rec["fundamento"],
+                    "fundamento": fundamento,
                 })
 
     nomes_lacunas = [l["item"] for l in lacunas]

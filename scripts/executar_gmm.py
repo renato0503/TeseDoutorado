@@ -2,6 +2,12 @@ import pandas as pd
 import numpy as np
 from scipy import stats
 import warnings
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import ROOT
+
 warnings.filterwarnings('ignore')
 
 print("=" * 70)
@@ -10,7 +16,7 @@ print("Estrutura de Capital e Oligopólio nas Compras de TI")
 print("=" * 70)
 
 # Carregar dados
-df = pd.read_csv(r'C:\Users\Renato\Documents\Doutorado\Artigos\22-Estrutura-Capital-Oligopolio-Compras-TI\Raw_Data\indicadores_anuais.csv')
+df = pd.read_csv(ROOT / "Artigos" / "22-Estrutura-Capital-Oligopolio-Compras-TI" / "Raw_Data" / "indicadores_anuais.csv")
 
 # Limpar dados - remover NaN
 df_clean = df.dropna(subset=['endividamento_total', 'ROA', 'ativo_total'])
@@ -197,7 +203,7 @@ resultados = {
     }
 }
 
-output_path = r'C:\Users\Renato\Documents\Doutorado\Artigos\22-Estrutura-Capital-Oligopolio-Compras-TI\Raw_Data\resultados_gmm.json'
+output_path = ROOT / "Artigos" / "22-Estrutura-Capital-Oligopolio-Compras-TI" / "Raw_Data" / "resultados_gmm.json"
 with open(output_path, 'w') as f:
     json.dump(resultados, f, indent=2, ensure_ascii=False)
 print(f"\nResultados salvos em: {output_path}")

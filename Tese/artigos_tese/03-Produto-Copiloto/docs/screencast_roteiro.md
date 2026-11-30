@@ -1,4 +1,4 @@
-# Roteiro para Screencast de Defesa
+﻿# Roteiro para Screencast de Defesa
 
 **Duracao:** 2-3 minutos
 **Formato:** Gravacao de tela com narracao (OBS Studio / Loom)
@@ -14,8 +14,8 @@ E uma ferramenta de IA Explicavel que ajuda pregoeiros e gestores publicos a est
 Compras Complexas - contratacoes de tecnologia, inovacao e sustentabilidade."
 
 **[Mouse destaca os numeros na Home]**
-- 572.045 contratos PNCP
-- 5.687 compras complexas
+- 614.281 contratos PNCP
+- 8.059 compras complexas
 - 99.13% acuracia (Random Forest)
 - Modelos ML carregados: ON
 
@@ -75,27 +75,21 @@ baseada em teoria economica e na legislacao vigente."
 
 ---
 
-## Cena 4: Premium e Consultoria (30 seg)
+## Cena 4: Uso institucional e limites (30 seg)
 
-**[Volta para Home, mouse destaca caixa de consultoria]**
+**[Volta para Home, mouse destaca o aviso de uso responsável]**
 
-"O produto opera no modelo Freemium: a versao gratuita permite 3 analises por sessao. 
-A versao Premium oferece analises ilimitadas, sugestoes de reescrita de clausulas 
-e relatorio de auditoria completo."
+"O Copiloto é um apoio à decisão: ele não substitui o parecer jurídico nem a autoridade do gestor. O uso é institucional, com autenticação, trilha de auditoria e revisão humana obrigatória."
 
-**[Mouse sobre o link de consultoria]**
+**[Mouse destaca a documentação técnica]**
 
-"E o mais importante: o Copiloto nao e so software. Ele funciona como esteira 
-para a Consultoria Renato Rosa, onde unimos inteligencia artificial 
-a expertise humana para transformar licitacoes de risco em contratacoes de sucesso."
-
----
+"A documentação, o código-fonte e o protocolo de avaliação com especialistas estão disponíveis no repositório."
 
 ## Cena 5: Encerramento (15 seg)
 
 **[Volta para Home]**
 
 "Copiloto Algoritmico. Design Science Research aplicada a Compras Publicas Complexas. 
-Doutorado em Contabilidade - Fucape Business School. Orientador: Prof. Dr. Olavo Venturim Caldas."
+Doutorado em Administração e Contabilidade - Fucape Business School. Orientador: Prof. Dr. Olavo Venturim Caldas."
 
 **[Tela final com URL do GitHub e link do Streamlit]**

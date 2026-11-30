@@ -34,7 +34,7 @@ Submeter o Copiloto Algorítmico à avaliação de especialistas em compras púb
 
 ### Parte II — Tarefas Guiadas
 
-O avaliador receberá acesso ao Copiloto (Streamlit Cloud) e executará as seguintes tarefas:
+O avaliador receberá acesso ao Copiloto (aplicação web em produção, https://publicopilot.web.app) e executará as seguintes tarefas:
 
 **Tarefa 1:** Carregar o exemplo "Edital de TI" e analisar os resultados.
 **Tarefa 2:** Modificar o valor estimado do contrato e observar mudanças na predição.
@@ -67,8 +67,8 @@ Para cada afirmação, o avaliador atribui nota de 1 (discordo totalmente) a 5 (
 | # | Afirmação | 1 | 2 | 3 | 4 | 5 |
 |---|-----------|---|---|---|---|---|
 | C1 | Confio que as predições do Copiloto são baseadas em dados reais do PNCP | | | | | |
-| C2 | O fato de o modelo ter acurácia de 93,36% e AUC-ROC de 90,83% me transmite confiança | | | | | |
-| C3 | A exibição da distribuição do target (1,99% positivos, após remediação) aumenta minha confiança | | | | | |
+| C2 | O fato de o modelo ter acurácia de 92,62% e AUC-ROC de 93,10% me transmite confiança | | | | | |
+| C3 | A exibição da distribuição do target (2,48% positivos, após remediação) aumenta minha confiança | | | | | |
 
 #### Dimensão 4: Explicabilidade
 
@@ -138,23 +138,37 @@ Com base na versão atual do artefato (Sprint 10, modelo pós-remediação), esp
 | Dimensão | Média esperada | Justificativa |
 |----------|---------------|---------------|
 | Utilidade | 4.0 - 4.5 | O Copiloto resolve um problema real com dados reais do PNCP (100k contratos) |
-| Usabilidade | 3.5 - 4.0 | Interface Streamlit é funcional mas não é uma UI profissional |
-| Confiança | 3.5 - 4.0 | Acurácia 93,36% / AUC-ROC 90,83% + alvo observável + baselines aumentam credibilidade |
+| Usabilidade | 3.5 - 4.0 | A interface web é profissional, mas exige familiarização inicial |
+| Confiança | 3.5 - 4.0 | Acurácia 92,62% / AUC-ROC 93,10% + alvo observável + baselines aumentam credibilidade |
 | Explicabilidade | 3.5 - 4.5 | Contrafactuais normativos são inovadores, mas termos técnicos (SHAP) persistem |
 | Intenção de Uso | 3.5 - 4.0 | Freemium pode gerar resistência inicial |
 
 ---
 
-## Status do Modelo (Atualização Sprint 10)
+## Status do Modelo (Atualização Sprint 10 · retreinamento 26/10/2026)
 
-O modelo do Copiloto passou por remediação metodológica (Sprint 6), resultando em:
-- **Acurácia:** 93,36% (antes: 98,27%)
-- **AUC-ROC:** 90,83% (antes: 98,97%)
-- **F1-Score:** 26,39% (devido ao desbalanceamento severo: 1,99% positivos)
+O modelo do Copiloto passou por remediação metodológica (Sprint 6) e foi
+**retreinado em 26/10/2026** após a recuperação dos artefatos de ML perdidos
+na migração de infraestrutura. Métricas vigentes:
+
+- **Acurácia:** 92,62%
+- **AUC-ROC:** 93,10%
+- **F1-Score:** 31,27% (devido ao desbalanceamento severo: 2,48% positivos)
 - **Alvo:** eventos adversos observáveis (aditivos >10% ou ≥2 retificações)
-- A queda nas métricas reflete a correção de tautologia, não degradação do modelo
+- **Base:** 100.000 contratos PNCP (amostra de 611.896 deduplicados)
+- **Features:** 11 — `objeto_palavras`, `complexidade_lexica`, `score_tecnico`,
+  `valor_log`, `uf_encoded`, `tipo_encoded`, `vigencia_log`, `if_anomaly_score`,
+  `if_is_anomaly`, `interacao_if_valor`, `interacao_if_vigencia`
+- A queda na acurácia reflete a correção de tautologia e o desbalanceamento,
+  não degradação do modelo
 
-Os avaliadores devem ser informados sobre otarget desbalanceado e as implicações para interpretação das métricas.
+> **Importante para a avaliação:** o Módulo de Avaliação coleta agora quatro
+> campos opcionais — valor estimado, vigência (dias), UF e instrumento
+> contratual. Sem eles o modelo assume os valores de referência (R$ 10.000 e
+> 365 dias). Peça ao avaliador que preencha os campos, pois a estimativa de
+> risco muda de forma relevante (no caso de teste: `rf_proba` 0,42 → 0,77).
+
+Os avaliadores devem ser informados sobre o target desbalanceado e as implicações para interpretação das métricas.
 
 ---
 

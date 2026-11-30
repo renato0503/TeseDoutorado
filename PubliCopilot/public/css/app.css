@@ -1,0 +1,394 @@
+/* PubliCopilot — componentes compartilhados dos módulos (v3.4)
+   Carregar depois de css/modulos-minuta.css. Usa os tokens da identidade
+   "Minuta anotada" definidos ali. */
+
+/* ---------- navegação ---------- */
+.pc-header {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+}
+.pc-header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 66px;
+}
+.pc-nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+.pc-nav a {
+    white-space: nowrap;
+}
+.nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--filete);
+    background: var(--folha);
+    color: var(--tinta);
+    border-radius: 2px;
+    cursor: pointer;
+}
+.nav-toggle svg { width: 22px; height: 22px; fill: currentColor; }
+
+@media (max-width: 820px) {
+    .nav-toggle { display: inline-flex; }
+    .pc-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 8px 20px 16px;
+        background: var(--papel);
+        border-bottom: 1px solid var(--filete);
+        box-shadow: 0 12px 24px rgba(21, 33, 46, .08);
+    }
+    .pc-nav.aberto { display: flex; }
+    .pc-nav a {
+        width: 100%;
+        padding: 12px 0;
+        border-bottom: 1px dashed var(--filete);
+    }
+    .pc-nav a:last-child { border-bottom: 0; }
+    .pc-header .container { position: relative; }
+}
+
+/* ---------- subnavegação / índice de página ---------- */
+.subnav {
+    position: sticky;
+    top: 66px;
+    z-index: 70;
+    background: rgba(245, 242, 235, .96);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--filete);
+}
+.subnav .container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+}
+.subnav .container::-webkit-scrollbar { display: none; }
+.subnav a {
+    flex: 0 0 auto;
+    font: 500 11.5px/1 var(--mono);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--tinta-3);
+    text-decoration: none;
+    padding-bottom: 3px;
+    border-bottom: 2px solid transparent;
+}
+.subnav a:hover { color: var(--tinta); }
+.subnav a.ativo { color: var(--tinta); border-bottom-color: var(--petroleo); }
+
+@media (max-width: 820px) {
+    .subnav { top: 66px; }
+    .subnav .container { gap: 14px; }
+}
+
+/* ---------- cartões de resumo ---------- */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 1px;
+    background: var(--filete);
+    border: 1px solid var(--filete);
+    margin-bottom: 26px;
+}
+.summary-card {
+    background: var(--folha);
+    padding: 18px 20px;
+}
+.summary-card .label {
+    font: 500 11px/1.3 var(--mono);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--tinta-3);
+    display: block;
+    margin-bottom: 8px;
+}
+.summary-card .value {
+    font: 600 34px/1 var(--serif);
+    color: var(--tinta);
+    letter-spacing: -.02em;
+}
+.summary-card .value small { font-size: 16px; color: var(--tinta-3); }
+.summary-card .hint {
+    display: block;
+    font-size: 12.5px;
+    color: var(--tinta-2);
+    margin-top: 8px;
+    line-height: 1.4;
+}
+.summary-card--risco .value { color: var(--petroleo); }
+.summary-card--risco.alto .value { color: var(--ressalva); }
+.summary-card--risco.medio .value { color: #7a5a00; }
+.summary-card--risco.baixo .value { color: var(--petroleo); }
+
+/* ---------- medidor de risco ---------- */
+.risk-meter { margin: 18px 0 6px; }
+.risk-meter__topo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+.risk-meter__topo b { font: 600 15px var(--sans); color: var(--tinta); }
+.risk-meter__topo span { font: 500 12px var(--mono); color: var(--tinta-3); }
+.risk-meter__trilho {
+    position: relative;
+    height: 12px;
+    background: linear-gradient(90deg, var(--petroleo-claro), #f7efd2 58%, var(--ressalva-claro));
+    border: 1px solid var(--filete);
+}
+.risk-meter__marca {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    background: var(--tinta);
+}
+.risk-meter__marca span {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font: 500 9.5px var(--mono);
+    color: var(--tinta-3);
+    white-space: nowrap;
+}
+.risk-meter__escala {
+    display: flex;
+    justify-content: space-between;
+    font: 500 10.5px var(--mono);
+    color: var(--tinta-3);
+    margin-top: 6px;
+}
+
+/* ---------- parecer em duas colunas ---------- */
+.report-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 235px;
+    gap: 34px;
+    align-items: start;
+}
+.report-nav {
+    position: sticky;
+    top: 128px;
+    border-left: 1px solid var(--filete);
+    padding-left: 18px;
+}
+.report-nav .titulo {
+    font: 500 10.5px/1.3 var(--mono);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--tinta-3);
+    margin-bottom: 12px;
+}
+.report-nav a {
+    display: block;
+    padding: 7px 0 7px 12px;
+    margin-left: -18px;
+    border-left: 2px solid transparent;
+    font-size: 13.5px;
+    color: var(--tinta-2);
+    text-decoration: none;
+    line-height: 1.35;
+}
+.report-nav a:hover { color: var(--tinta); }
+.report-nav a.ativo {
+    color: var(--tinta);
+    border-left-color: var(--petroleo);
+    font-weight: 600;
+}
+.report-section { scroll-margin-top: 145px; }
+.report-section + .report-section { margin-top: 34px; }
+
+@media (max-width: 1020px) {
+    .report-layout { grid-template-columns: 1fr; }
+    .report-nav {
+        position: static;
+        border-left: 0;
+        border-bottom: 1px solid var(--filete);
+        padding: 0 0 12px;
+        margin-bottom: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+    }
+    .report-nav .titulo { width: 100%; margin-bottom: 4px; }
+    .report-nav a {
+        margin-left: 0;
+        padding: 4px 0;
+        border-left: 0;
+        border-bottom: 1px solid transparent;
+        font-size: 12.5px;
+    }
+    .report-nav a.ativo { border-bottom-color: var(--petroleo); }
+}
+
+/* ---------- SHAP assinado ---------- */
+.shap-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+}
+.shap-table th,
+.shap-table td {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--filete);
+    vertical-align: middle;
+}
+.shap-table th {
+    border-bottom: 1px solid var(--tinta);
+}
+.shap-table td.nome { font-size: 13.5px; color: var(--tinta); }
+.shap-table td.valor { font: 500 12px var(--mono); color: var(--tinta-2); white-space: nowrap; }
+.shap-eixo {
+    position: relative;
+    min-width: 120px;
+    height: 10px;
+    background: var(--papel-2);
+}
+.shap-eixo::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    left: 50%;
+    width: 1px;
+    background: var(--filete);
+}
+.shap-barra {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+}
+.shap-barra.mais { left: 50%; background: var(--ressalva); }
+.shap-barra.menos { right: 50%; background: var(--petroleo); }
+.shap-direcao { font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+.shap-direcao.mais { color: var(--ressalva); }
+.shap-direcao.menos { color: var(--petroleo); }
+
+/* ---------- chips ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    background: var(--papel);
+    border: 1px solid var(--filete);
+    font: 500 12px var(--mono);
+    color: var(--tinta-2);
+}
+.chip b { color: var(--tinta); font-weight: 600; }
+
+/* ---------- barra de ações ---------- */
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+.acoes .btn-primary,
+.acoes .btn-secondary,
+.acoes .btn-outline { padding: 11px 16px; font-size: 14px; }
+
+/* ---------- aviso / nota ---------- */
+.nota {
+    border-left: 3px solid var(--petroleo);
+    background: var(--papel);
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: var(--tinta-2);
+    line-height: 1.55;
+}
+.nota strong { color: var(--tinta); }
+
+/* ---------- voltar ao topo ---------- */
+.to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 80;
+    width: 42px;
+    height: 42px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: var(--tinta);
+    color: var(--papel);
+    border: 1px solid var(--tinta);
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(21, 33, 46, .18);
+}
+.to-top.visivel { display: inline-flex; }
+.to-top svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* ---------- acessibilidade ---------- */
+:focus-visible {
+    outline: 3px solid var(--petroleo);
+    outline-offset: 2px;
+}
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 999;
+    background: var(--tinta);
+    color: var(--papel);
+    padding: 10px 16px;
+    font: 600 13px var(--sans);
+    text-decoration: none;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+/* ---------- impressão ---------- */
+@media print {
+    .cabeca,
+    .pc-header,
+    .subnav,
+    .report-nav,
+    .no-print,
+    .to-top,
+    footer {
+        display: none !important;
+    }
+    body { background: #fff; color: #000; }
+    .container, .page { max-width: none; padding: 0; }
+    .card { border: 0; padding: 0; }
+    .result-card {
+        border: 0 !important;
+        border-top: 0 !important;
+        padding: 0 !important;
+    }
+    .result-content,
+    .clause-preview,
+    .xai-box { break-inside: avoid; }
+    a { color: #000; text-decoration: none; }
+}
+
+/* âncoras das páginas de módulo */
+#resultado,
+#qualidade,
+#dados,
+#referencias,
+#entrada {
+    scroll-margin-top: 140px;
+}

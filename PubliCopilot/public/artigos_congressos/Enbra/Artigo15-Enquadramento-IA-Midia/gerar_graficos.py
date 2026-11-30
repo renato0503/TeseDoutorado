@@ -1,4 +1,9 @@
 import matplotlib
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import ROOT
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -9,7 +14,7 @@ import os
 plt.rcParams["font.family"] = "Times New Roman"
 plt.rcParams["font.size"] = 10
 
-out_dir = r"C:\Users\Renato\Documents\Doutorado\Artigos\15-Enquadramento-IA-Controle-Publico-Midia"
+out_dir = ROOT / "Artigos" / "15-Enquadramento-IA-Controle-Publico-Midia"
 
 # ============================================================
 # FIGURA 1: Enquadramentos por Portal (dado principal - chi2)

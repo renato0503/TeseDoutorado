@@ -2,6 +2,11 @@ import pandas as pd
 import numpy as np
 from scipy import stats
 import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import DATA_DIR, ROOT
 
 np.random.seed(2026)
 
@@ -11,7 +16,7 @@ print("Regressão Logística + Modelo de Cox")
 print("=" * 70)
 
 # Carregar dados do PNCP
-pncp = pd.read_csv(r'C:\Users\Renato\Documents\Doutorado\dados\processed\pncp_contratos_full.csv')
+pncp = pd.read_csv(DATA_DIR / "pncp_contratos_full.csv")
 print(f"\nTotal contratos PNCP: {len(pncp):,}")
 
 # Agregar por fornecedor
@@ -33,7 +38,7 @@ fornecedores['disp_geografica'] = fornecedores['n_ufs']
 fornecedores['concentracao_orgaos'] = fornecedores['n_contratos'] / fornecedores['n_orgaos']
 
 # Juntar com dados de mercado (artigo 19)
-credit = pd.read_csv(r'C:\Users\Renato\Documents\Doutorado\Artigos\19-GovTechs-Valor-Mercado-Goveranca-Algoritmica\Raw_Data\fundamentalistas.csv')
+credit = pd.read_csv(ROOT / "Artigos" / "19-GovTechs-Valor-Mercado-Goveranca-Algoritmica" / "Raw_Data" / "fundamentalistas.csv")
 credit = credit[['ticker', 'market_cap', 'total_debt', 'return_on_assets', 'beta']].copy()
 credit.columns = ['ticker', 'market_cap', 'total_debt', 'ROA', 'beta']
 
@@ -190,7 +195,7 @@ resultados = {
     }
 }
 
-output_path = r'C:\Users\Renato\Documents\Doutorado\Artigos\20-Risco-Credito-Fornecedores-Custos-Transacao\Raw_Data\resultados_credit_scoring.json'
+output_path = ROOT / "Artigos" / "20-Risco-Credito-Fornecedores-Custos-Transacao" / "Raw_Data" / "resultados_credit_scoring.json"
 with open(output_path, 'w') as f:
     json.dump(resultados, f, indent=2, ensure_ascii=False)
 print(f"\nResultados salvos em: {output_path}")

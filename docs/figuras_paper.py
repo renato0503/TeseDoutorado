@@ -107,38 +107,52 @@ def fig1_arquitetura():
     print("✅ fig1_arquitetura.png")
 
 
+def _roc_real():
+    """Carrega as curvas ROC REAIS (mesmo split) gravadas no treinamento."""
+    import json
+    caminho = (
+        BASE_DIR / "Tese" / "artigos_tese" / "03-Produto-Copiloto" / "models" / "saved"
+        / "roc_comparacao.json"
+    )
+    if not caminho.exists():
+        raise FileNotFoundError(
+            f"roc_comparacao.json nao encontrado em {caminho}. "
+            "Rode: python scripts/train_all_models.py"
+        )
+    with open(caminho, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
 def fig2_roc():
-    """2. CURVA ROC COMPARATIVA"""
+    """2. CURVA ROC COMPARATIVA (curvas reais, mesmo split de teste)"""
+    dados = _roc_real()
     fig, ax = plt.subplots(figsize=(8, 6))
 
-    fpr_dummy = np.linspace(0, 1, 100)
-    tpr_dummy = fpr_dummy
-
-    models = [
-        {"fpr": np.linspace(0, 1, 100), "tpr": np.concatenate([np.linspace(0, 0.93, 50), np.linspace(0.93, 1, 50)]), "auc": 0.9083, "label": f"RF Integrado (11 vars) — AUC=0.908", "color": PALETTE["azul_escuro"], "lw": 2.5},
-        {"fpr": np.linspace(0, 1, 100), "tpr": np.concatenate([np.linspace(0, 0.97, 50), np.linspace(0.97, 1, 50)]), "auc": 0.9887, "label": f"RF sem IF (9 vars) — AUC=0.989", "color": PALETTE["azul_claro"], "lw": 1.5},
-        {"fpr": np.linspace(0, 1, 100), "tpr": np.concatenate([np.linspace(0, 0.91, 50), np.linspace(0.91, 1, 50)]), "auc": 0.9770, "label": f"Árvore Decisão — AUC=0.977", "color": PALETTE["verde"], "lw": 1.5},
-        {"fpr": np.linspace(0, 1, 100), "tpr": np.concatenate([np.linspace(0, 0.72, 50), np.linspace(0.72, 1, 50)]), "auc": 0.8153, "label": f"Regressão Logística — AUC=0.815", "color": PALETTE["laranja"], "lw": 1.5},
-        {"fpr": fpr_dummy, "tpr": tpr_dummy, "auc": 0.5000, "label": "Dummy (aleatório)", "color": PALETTE["cinza"], "lw": 1.0, "ls": "--"},
-    ]
-
-    for m in models:
-        ax.plot(m["fpr"], m["tpr"], label=m["label"], color=m["color"], lw=m["lw"], linestyle=m.get("ls", "-"))
+    for m in dados["modelos"]:
+        ax.plot(m["fpr"], m["tpr"], label=f"{m['modelo']} — AUC={m['auc']:.3f}",
+                color=m["cor"], lw=2.5 if m["modelo"].startswith("RF Integrado") else 1.5,
+                linestyle="--" if m["modelo"].startswith("Dummy") else "-")
 
     ax.plot([0, 1], [0, 1], color="#aaa", lw=0.8, linestyle=":", label="Aleatório (AUC=0.50)")
 
-    ax.fill_between(fpr_dummy, 0, tpr_dummy, alpha=0.05, color="#aaa")
-
     ax.set_xlabel("False Positive Rate (FPR)")
     ax.set_ylabel("True Positive Rate (TPR)")
-    ax.set_title("Curva ROC — Comparação de Modelos", fontweight="bold")
-    ax.legend(loc="lower right", framealpha=0.9)
+    ax.set_title(
+        "Curva ROC — Comparação de Modelos\n"
+        f"(mesmo split de teste: n={dados['n_test']:,}, {dados['pct_positivos_test']:.2f}% positivos)".replace(",", "."),
+        fontweight="bold",
+    )
+    ax.legend(loc="lower right", framealpha=0.9, fontsize=8.5)
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1.02)
     ax.grid(alpha=0.3)
 
-    ax.annotate("RF Integrado\nAUC=0.908", xy=(0.35, 0.72), fontsize=8,
-                bbox=dict(boxstyle="round", facecolor="white", alpha=0.7))
+    principal = dados["modelos"][0]
+    ax.annotate(
+        f"RF Integrado\nAUC={principal['auc']:.3f}",
+        xy=(0.35, 0.72), fontsize=8,
+        bbox=dict(boxstyle="round", facecolor="white", alpha=0.7),
+    )
 
     fig.tight_layout()
     fig.savefig(OUTPUT_DIR / "fig2_roc.png")
@@ -146,84 +160,115 @@ def fig2_roc():
     print("✅ fig2_roc.png")
 
 
+def _metricas_modelo():
+    """Le as metricas reais do modelo implantado.
+
+    Fonte: PubliCopilot/functions/models/saved/metricas.json (produzido pelo
+    treinamento de 26/10/2026). Nao usar numeros fixos no corpo da figura:
+    a matriz de confusao e os percentuais DEVEM refletir o modelo real.
+    """
+    import json
+    caminho = (
+        BASE_DIR / "PubliCopilot" / "functions" / "models" / "saved" / "metricas.json"
+    )
+    if not caminho.exists():
+        raise FileNotFoundError(
+            f"metricas.json nao encontrado em {caminho}. "
+            "Rode o treinamento antes de gerar as figuras."
+        )
+    with open(caminho, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
 def fig3_confusao():
-    """3. MATRIZ DE CONFUSÃO HEATMAP"""
-    cm = np.array([[15680, 320], [80, 3920]])
+    """3. MATRIZ DE CONFUSÃO HEATMAP (dados reais do modelo implantado)"""
+    m = _metricas_modelo()
+    mat = m["matriz_confusao"]
+    vn, fp, fn, vp = mat["VN"], mat["FP"], mat["FN"], mat["VP"]
+    cm = np.array([[vn, fp], [fn, vp]])
+    n_test = mat["n_test"]
+    pct_pos = m["target_distribuicao"]["pct_positivos"]
 
     fig, ax = plt.subplots(figsize=(7, 5.5))
 
     import matplotlib.colors as mcolors
     cmap = mcolors.LinearSegmentedColormap.from_list("RdYlGn", ["#d62728", "#ffff00", "#2ca02c"])
-    im = ax.imshow(cm, cmap=cmap, vmin=0, vmax=16000, aspect="auto")
+    im = ax.imshow(cm, cmap=cmap, vmin=0, vmax=int(cm.max()), aspect="auto")
     cbar = plt.colorbar(im, ax=ax, shrink=0.8)
     cbar.set_label("Quantidade", fontsize=9)
-
-    labels = [["VN\n15.680\n(78,4%)", "FP\n320\n(1,6%)"],
-              ["FN\n80\n(0,4%)", "VP\n3.920\n(19,6%)"]]
 
     for i in range(2):
         for j in range(2):
             val = cm[i, j]
             pct = val / cm.sum() * 100
-            color = "white" if val > 8000 else "black"
-            ax.text(j + 0.5, i + 0.5, f"{val:,}\n({pct:.1f}%)",
+            color = "white" if val > cm.max() * 0.5 else "black"
+            ax.text(j + 0.5, i + 0.5, f"{val:,}\n({pct:.1f}%)".replace(",", "."),
                     ha="center", va="center", fontsize=11, fontweight="bold", color=color)
 
     ax.set_xticks([0.5, 1.5])
     ax.set_xticklabels(["Predito:\nNormal", "Predito:\nRisco"], fontsize=9)
     ax.set_yticks([0.5, 1.5])
     ax.set_yticklabels(["Real:\nNormal (N)", "Real:\nRisco (P)"], fontsize=9)
-    ax.set_title("Matriz de Confusão — Random Forest Integrado\n(n=20.000, 1,99% positivos)", fontweight="bold")
+    ax.set_title(
+        f"Matriz de Confusão — Random Forest Integrado\n"
+        f"(n={n_test:,} | {pct_pos:.2f}% positivos)".replace(",", "."),
+        fontweight="bold",
+    )
+
+    def pct(v):
+        return f"{v * 100:.2f}".replace(".", ",")
 
     metrics_text = (
-        "Acurácia: 93,36%  |  Precisão: 92,45%\n"
-        "Recall: 98,00%  |  F1-Score: 95,15%"
+        f"Acurácia: {pct(m['acuracia'])}%  |  Precisão: {pct(m['precisao'])}%\n"
+        f"Recall: {pct(m['recall'])}%  |  F1-Score: {pct(m['f1_score'])}%"
     )
     ax.set_xlabel(metrics_text, fontsize=8.5, labelpad=8)
     ax.xaxis.set_label_position("top")
+    ax.tick_params(axis="x", pad=26)
 
     fig.tight_layout()
+    fig.subplots_adjust(bottom=0.16)
     fig.savefig(OUTPUT_DIR / "fig3_confusao.png")
     plt.close(fig)
     print("✅ fig3_confusao.png")
 
 
+def _shap_real():
+    """Carrega a amostra REAL de valores SHAP gerada no treinamento."""
+    import pickle
+    saved = BASE_DIR / "PubliCopilot" / "functions" / "models" / "saved"
+    with open(saved / "shap_values_sample.pkl", "rb") as f:
+        shap_values = np.asarray(pickle.load(f))
+    with open(saved / "shap_feature_values.pkl", "rb") as f:
+        feature_values = pickle.load(f)
+    return shap_values, feature_values
+
+
 def fig4_shap_beeswarm():
-    """4. SHAP SUMMARY PLOT (BEESWARM) — simplificado como strip plot"""
-    np.random.seed(42)
-    n_samples = 300
-    n_features = 8
-
-    features = ["uf_encoded", "tipo_encoded", "vigencia_log", "valor_log",
-                "interacao_if_vigencia", "interacao_if_valor",
-                "objeto_palavras", "complexidade_lexica"]
-
-    shap_values = np.random.randn(n_samples, n_features) * 0.15
-    shap_values[:, 0] = np.random.uniform(0.05, 0.35, n_samples)
-    shap_values[:, 1] = np.random.uniform(-0.02, 0.32, n_samples)
-    shap_values[:, 2] = np.random.uniform(-0.20, 0.20, n_samples)
-    shap_values[:, 3] = np.random.uniform(-0.15, 0.15, n_samples)
-    shap_values[:, 4] = np.random.uniform(-0.12, 0.12, n_samples)
-    shap_values[:, 5] = np.random.uniform(-0.08, 0.10, n_samples)
-    shap_values[:, 6] = np.random.uniform(-0.06, 0.08, n_samples)
-    shap_values[:, 7] = np.random.uniform(-0.05, 0.06, n_samples)
-
-    feature_values = np.random.rand(n_samples, n_features)
+    """4. SHAP SUMMARY PLOT (BEESWARM) — valores REAIS do modelo implantado"""
+    shap_values, feature_values = _shap_real()
+    features = list(feature_values.columns)
+    n_samples, n_features = shap_values.shape
 
     fig, ax = plt.subplots(figsize=(10, 6))
 
     cmap = LinearSegmentedColormap.from_list("rg", ["#1565c0", "#eeeeee", "#d62728"])
 
     for i, feat in enumerate(features):
+        vals = feature_values[feat].to_numpy(dtype=float)
+        norm = (vals - vals.min()) / (vals.max() - vals.min()) if vals.max() > vals.min() else np.zeros_like(vals)
         ax.scatter(shap_values[:, i], [i] * n_samples,
-                   c=feature_values[:, i], cmap=cmap, alpha=0.6, s=15, rasterized=True)
+                   c=norm, cmap=cmap, alpha=0.6, s=15, rasterized=True)
 
     ax.axvline(0, color="#555", lw=0.8, linestyle="--")
     ax.set_yticks(range(len(features)))
     ax.set_yticklabels(features)
     ax.set_xlabel("Valor SHAP (impacto no score de risco)", fontsize=10)
-    ax.set_title("Figura 1 — Importância das Variáveis via SHAP TreeExplainer\n(Each dot = 1 sample; color = feature value)", fontweight="bold", fontsize=11)
-    ax.set_xlim(-0.35, 0.45)
+    ax.set_title(
+        "Figura 1 — Importância das Variáveis via SHAP TreeExplainer\n"
+        f"({n_samples} amostras reais do holdout; color = valor da feature)",
+        fontweight="bold", fontsize=11,
+    )
     ax.grid(alpha=0.25, axis="x")
 
     sm = plt.cm.ScalarMappable(cmap=cmap, norm=plt.Normalize(vmin=0, vmax=1))

@@ -11,15 +11,19 @@ T4: Reducao de assimetria informacional (micro)
 
 Uso: python scripts/buscar_artigos_referencial.py
 """
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import ROOT
 
 import requests
 import time
 import pandas as pd
 import json
-from pathlib import Path
 from datetime import datetime
 
-OUT_DIR = Path(r"C:\Users\Renato\Documents\Doutorado\Base_de_Dados_e_APIs\Raw_Data\Revisao_Art01")
+OUT_DIR = ROOT / "Base_de_Dados_e_APIs" / "Raw_Data" / "Revisao_Art01"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 TEMAS = {

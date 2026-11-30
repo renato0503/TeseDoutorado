@@ -11,17 +11,21 @@ omissao comportamental do gestor ("apagao das canetas").
 
 Uso: python scripts/regressao_artigo01.py
 """
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import DATA_DIR, ROOT
 
 import pandas as pd
 import numpy as np
 import json
 import statsmodels.api as sm
 from sklearn.metrics import roc_auc_score, confusion_matrix, classification_report
-from pathlib import Path
 
 RANDOM_SEED = 42
-DADOS_DIR = Path(r"C:\Users\Renato\Documents\Doutorado\dados\processed")
-ARTIGO_DIR = Path(r"C:\Users\Renato\Documents\Doutorado\Tese\artigos_tese\01-Artigo-Cientifico-Diagnostico\dados")
+DADOS_DIR = DATA_DIR
+ARTIGO_DIR = ROOT / "Tese" / "artigos_tese" / "01-Artigo-Cientifico-Diagnostico" / "dados"
 ARTIGO_DIR.mkdir(exist_ok=True)
 
 print("=" * 60)

@@ -3,6 +3,11 @@ import numpy as np
 from scipy import stats
 import json
 import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import ROOT
 
 print("=" * 70)
 print("ARTIGO 23 - ANÁLISE BIBLIOMÉTRICA")
@@ -10,10 +15,10 @@ print("Mapeamento da Produção Científica em Governança Algorítmica")
 print("=" * 70)
 
 # Carregar dados
-pais_df = pd.read_csv(r'C:\Users\Renato\Documents\Doutorado\Artigos\23-Mapeamento-Producao-Cientifica-Governanca-Algoritmica\Raw_Data\distribuicao_por_pais.csv')
-periodicos_df = pd.read_csv(r'C:\Users\Renato\Documents\Doutorado\Artigos\23-Mapeamento-Producao-Cientifica-Governanca-Algoritmica\Raw_Data\top_periodicos.csv')
-citados_df = pd.read_csv(r'C:\Users\Renato\Documents\Doutorado\Artigos\23-Mapeamento-Producao-Cientifica-Governanca-Algoritmica\Raw_Data\top_citados.csv')
-ano_df = pd.read_csv(r'C:\Users\Renato\Documents\Doutorado\Artigos\23-Mapeamento-Producao-Cientifica-Governanca-Algoritmica\Raw_Data\distribuicao_por_ano.csv')
+pais_df = pd.read_csv(ROOT / "Artigos" / "23-Mapeamento-Producao-Cientifica-Governanca-Algoritmica" / "Raw_Data" / "distribuicao_por_pais.csv")
+periodicos_df = pd.read_csv(ROOT / "Artigos" / "23-Mapeamento-Producao-Cientifica-Governanca-Algoritmica" / "Raw_Data" / "top_periodicos.csv")
+citados_df = pd.read_csv(ROOT / "Artigos" / "23-Mapeamento-Producao-Cientifica-Governanca-Algoritmica" / "Raw_Data" / "top_citados.csv")
+ano_df = pd.read_csv(ROOT / "Artigos" / "23-Mapeamento-Producao-Cientifica-Governanca-Algoritmica" / "Raw_Data" / "distribuicao_por_ano.csv")
 
 # Estatísticas gerais
 print("\n" + "=" * 70)
@@ -126,7 +131,7 @@ resultados = {
     }
 }
 
-output_path = r'C:\Users\Renato\Documents\Doutorado\Artigos\23-Mapeamento-Producao-Cientifica-Governanca-Algoritmica\Raw_Data\resultados_bibliometria.json'
+output_path = ROOT / "Artigos" / "23-Mapeamento-Producao-Cientifica-Governanca-Algoritmica" / "Raw_Data" / "resultados_bibliometria.json"
 with open(output_path, 'w', encoding='utf-8') as f:
     json.dump(resultados, f, indent=2, ensure_ascii=False)
 print(f"\nResultados salvos em: {output_path}")

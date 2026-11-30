@@ -9,6 +9,42 @@
 
 ---
 
+## Base Canônica do Copiloto (26/10/2026)
+
+Os dados de treino do artefato são gerados por um pipeline único, a partir do
+banco DuckDB do projeto PNCP (`D:\Dev\PNCP\data\pncp.duckdb`).
+
+```powershell
+python scripts\construir_datasets_pncp.py
+```
+
+| Dataset | Registros | Tamanho | Uso |
+|---|---|---|---|
+| `pncp_contratos_full.csv` | 611.896 | 191,7 MB | Corpus completo (TF-IDF, Isolation Forest, seleção de compras complexas) |
+| `pncp_target_real.csv` | 100.000 | 31,3 MB | Treino do Random Forest (target observável) |
+| `pncp_compras_complexas.csv` | 7.901 | 3,8 MB | Subconjunto de compras de inovação/sustentabilidade (1,29%) |
+| `target_distribution.json` | — | — | Distribuição do target e contribuição de cada critério |
+
+Distribuição do target na base completa:
+
+| Critério | % |
+|---|---|
+| Aditivo > 10% do valor global | 0,37% |
+| ≥ 2 retificações | 2,15% |
+| Vigência entre 1 e 29 dias | 16,66% |
+| Adesão a ATA | 0,04% |
+| Remanejamento orçamentário | 0,03% |
+| **Target restrito (usado no RF)** | **2,48%** |
+
+> ⚠️ **Nota de consistência (pendência em aberto):** a base ampliada para
+> 611.896 contratos (a partir de 572.045) altera os números do **Artigo 1**,
+> que reporta OR, HR, Gini e Kaplan-Meier calculados sobre a base original.
+> Decisão pendente do pesquisador: **congelar** a base do Artigo 1 em
+> 572.045 (data freeze documentado) ou **reexecutar** a análise empírica.
+> Detalhes em `docs/regeneracao_2026-10-26.md`.
+
+---
+
 ## Status atual: 18 Artigos + 1 Artefato
 
 ### Legenda de Status

@@ -17,11 +17,34 @@ PubliCopilot/functions/functions_venv_old/
 PubliCopilot/functions/functions_venv/
 .firebase/
 
+# Ambientes Python (venv/ local e de treino)
+venv/
+train_venv/
+functions_venv/
+.venv/
+
+# Repositorios/workspaces aninhados (projetos independentes, com .git proprio
+# ou de grande volume) — nao pertencem ao repositorio da tese
+Artigos 2026/
+Artigos_Bolsa_ICTI/
+EscritaArtigos/
+ThePapperAI/
+
 # Python
 __pycache__/
 *.pyc
 .pytest_cache/
 .ruff_cache/
+
+# Credenciais e segredos — NUNCA versionar
+service-account*.json
+*-service-account*.json
+*service-account-key*.json
+.gcloudignore.local
+.env
+.env.local
+*.pem
+*.key
 
 # Arquivos de saída (serão gerados depois)
 # *.html  # agora serão versionados

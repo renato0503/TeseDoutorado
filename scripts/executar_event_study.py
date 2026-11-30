@@ -1,6 +1,11 @@
 import pandas as pd
 import numpy as np
 from scipy import stats
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import ROOT
 
 np.random.seed(2026)
 
@@ -10,12 +15,12 @@ print("Reação do Mercado à Fiscalização do TCU")
 print("=" * 70)
 
 # Carregar dados de CAR
-car_df = pd.read_csv(r'C:\Users\Renato\Documents\Doutorado\Artigos\21-Reacao-Mercado-Fiscalizacao-TCU-Estudo-Evento\Raw_Data\car_medio_por_offset.csv')
+car_df = pd.read_csv(ROOT / "Artigos" / "21-Reacao-Mercado-Fiscalizacao-TCU-Estudo-Evento" / "Raw_Data" / "car_medio_por_offset.csv")
 print("\nCAR médio por offset:")
 print(car_df)
 
 # Carregar retornos
-retornos = pd.read_csv(r'C:\Users\Renato\Documents\Doutorado\Artigos\21-Reacao-Mercado-Fiscalizacao-TCU-Estudo-Evento\Raw_Data\retornos_diarios.csv')
+retornos = pd.read_csv(ROOT / "Artigos" / "21-Reacao-Mercado-Fiscalizacao-TCU-Estudo-Evento" / "Raw_Data" / "retornos_diarios.csv")
 print(f"\nRetornos: {len(retornos)} observações")
 print(retornos.head())
 
@@ -101,7 +106,7 @@ resultado = {
 }
 
 import json
-output_path = r'C:\Users\Renato\Documents\Doutorado\Artigos\21-Reacao-Mercado-Fiscalizacao-TCU-Estudo-Evento\Raw_Data\resultados_evento.json'
+output_path = ROOT / "Artigos" / "21-Reacao-Mercado-Fiscalizacao-TCU-Estudo-Evento" / "Raw_Data" / "resultados_evento.json"
 with open(output_path, 'w') as f:
     json.dump(resultado, f, indent=2, ensure_ascii=False)
 

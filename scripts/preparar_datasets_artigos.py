@@ -14,14 +14,19 @@ import numpy as np
 from pathlib import Path
 from collections import defaultdict
 from datetime import datetime
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import DATA_DIR, ROOT
 
 print("=" * 70)
 print("PREPARAÇÃO DE DATASETS PNCP PARA ARTIGOS")
 print("=" * 70)
 
 # Carregar dados processados
-DADOS_PROCESSED = Path(r"C:\Users\Renato\Documents\Doutorado\dados\processed")
-ARTIGOS_DIR = Path(r"C:\Users\Renato\Documents\Doutorado\Artigos")
+DADOS_PROCESSED = DATA_DIR
+ARTIGOS_DIR = ROOT / "Artigos"
 
 df = pd.read_csv(DADOS_PROCESSED / "pncp_contratos_full.csv", encoding="utf-8-sig")
 print(f"\nCarregados {len(df):,} contratos")

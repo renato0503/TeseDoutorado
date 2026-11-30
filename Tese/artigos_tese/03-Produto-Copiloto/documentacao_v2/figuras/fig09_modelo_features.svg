@@ -21,7 +21,7 @@
   <rect width="900" height="500" fill="url(#bg-grad)"/>
 
   <text x="450" y="35" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">Fluxo de Features: Entrada → Engenharia → Predição</text>
-  <text x="450" y="55" text-anchor="middle" font-size="11" fill="#94a3b8">Pipeline completo de transformação de 11 features (Risk Engine v1.3)</text>
+  <text x="450" y="55" text-anchor="middle" font-size="11" fill="#94a3b8">Pipeline completo de transformação de 11 features (Risk Engine v3.3)</text>
 
   <!-- Input Text -->
   <g transform="translate(50, 100)">
@@ -108,5 +108,5 @@
     <text x="200" y="50" text-anchor="middle" font-size="11" fill="#ccfbf1">→ risco_alto (0/1) + prob_risco_alto (0-1) + SHAP values</text>
   </g>
 
-  <text x="450" y="585" text-anchor="middle" font-size="10" fill="#64748b" font-style="italic">Fonte: PubliCopilot v1.3 · functions/main.py → risk_engine.py → model_loader.py</text>
+  <text x="450" y="585" text-anchor="middle" font-size="10" fill="#64748b" font-style="italic">Fonte: PubliCopilot v3.3 · functions/main.py → risk_engine.py → model_loader.py</text>
 </svg>

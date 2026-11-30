@@ -46,6 +46,14 @@ PRIMARY_ORIGIN = ALLOWED_ORIGINS[0].strip() if ALLOWED_ORIGINS else "https://pub
 # com SESP/Politec/TJPR/TJRN). Para desligar: export MAX_REQ_PER_MIN=0.
 MAX_REQ_PER_MIN = int(os.environ.get("MAX_REQ_PER_MIN", "1000"))
 
+# Acesso provisorio por codigo (fase de testes, ate a nova tela de login).
+# Requisicoes sem token Firebase sao aceitas se o header X-Codigo-Acesso
+# bater com este hash SHA-256. Para desligar: CODIGO_ACESSO_SHA256="".
+CODIGO_ACESSO_SHA256 = os.environ.get(
+    "CODIGO_ACESSO_SHA256",
+    "023f5351b94db0bdcde8dd21da240ac75adc1fc82371c516543b25485cb900de",
+).strip().lower()
+
 # Habilita/desabilita gravacao de audit logs no Firestore. Padrao ligado.
 # Em testes pesados, pode desligar para evitar custo de escrita.
 ENABLE_AUDIT_LOG = os.environ.get("ENABLE_AUDIT_LOG", "1") == "1"
@@ -55,11 +63,14 @@ import functions_framework  # noqa: E402
 from models.risk_engine import analisar_risco_contratual, gerar_recomendacoes  # noqa: E402
 from models.xai_explainer import gerar_explicacoes_clausulas  # noqa: E402
 from models.nvidia_client import gerar_minuta as nvidia_gerar_minuta, gerar_sugestao_reescrita as nvidia_gerar_sugestao  # noqa: E402
+from models.deepseek_client import gerar_resumo_leigo, gerar_edital as gerar_edital_deepseek  # noqa: E402
+from models.fase_ciclo import identificar_fase, extrair_trecho  # noqa: E402
 
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 
-MAX_TAMANHO_TEXTO = 50000
+# Termos de Referencia reais passam facilmente de 50 mil caracteres.
+MAX_TAMANHO_TEXTO = int(os.environ.get("MAX_TAMANHO_TEXTO", "300000"))
 
 def _extrair_dados(request):
     if request.content_type and "application/json" in request.content_type:
@@ -73,10 +84,7 @@ def _tratar_corpo(data):
     texto = (data.get("texto") or data.get("minuta") or "").strip()
     if len(texto) > MAX_TAMANHO_TEXTO:
         raise ValueError(f"Texto excede o limite de {MAX_TAMANHO_TEXTO} caracteres.")
-    try:
-        valor = float(data.get("valor") or 0) or None
-    except (TypeError, ValueError):
-        valor = None
+    valor = _normalizar_valor(data.get("valor"))
     try:
         vigencia_dias = int(data.get("vigencia_dias") or 0) or None
     except (TypeError, ValueError):
@@ -86,6 +94,21 @@ def _tratar_corpo(data):
         metadados["valor"] = valor
     if vigencia_dias is not None:
         metadados["vigencia_dias"] = vigencia_dias
+    uf = str(data.get("uf") or "").strip().upper()[:2]
+    if uf:
+        metadados["uf"] = uf
+    tipo = str(data.get("tipo") or "").strip()
+    if tipo:
+        metadados["tipo"] = tipo
+    orgao = str(data.get("orgao") or "").strip()
+    if orgao:
+        metadados["orgao"] = orgao
+    try:
+        ano = int(data.get("ano") or 0) or None
+    except (TypeError, ValueError):
+        ano = None
+    if ano:
+        metadados["ano"] = ano
     return texto, metadados
 
 
@@ -181,6 +204,17 @@ def _extrair_claims_decoded(token):
         return {}
 
 
+def _codigo_acesso_valido(request):
+    """True se o header X-Codigo-Acesso corresponde ao codigo provisorio."""
+    import hashlib
+    import hmac
+    codigo = request.headers.get("X-Codigo-Acesso", "").strip()
+    if not CODIGO_ACESSO_SHA256 or not codigo:
+        return False
+    digest = hashlib.sha256(codigo.encode("utf-8")).hexdigest()
+    return hmac.compare_digest(digest, CODIGO_ACESSO_SHA256)
+
+
 def _obter_uid_email_claims(request):
     """Retorna (uid, email, claims_dict) extraidos do token Authorization.
     Faz cache interno por requisicao (request.headers nao muda dentro do handler)."""
@@ -190,6 +224,10 @@ def _obter_uid_email_claims(request):
         if uid and request.headers.get("Authorization", "").startswith("Bearer "):
             token = request.headers.get("Authorization", "").split(" ", 1)[1].strip()
         claims = _extrair_claims_decoded(token) if token else {}
+        if err and _codigo_acesso_valido(request):
+            ip = (request.headers.get("X-Forwarded-For") or request.remote_addr or "")
+            ip = ip.split(",")[0].strip() or "desconhecido"
+            uid, email, claims, err = f"acesso:{ip}", None, {"acessoPorCodigo": True}, None
         request._publi_uid_cache = (uid, email, claims, err)
     return request._publi_uid_cache
 
@@ -255,6 +293,29 @@ def _registrar_audit_log(tipo, request, *, uid=None, email=None, claims=None,
         logger.warning("Falha ao registrar audit log (%s): %s", tipo, exc)
 
 
+def _normalizar_valor(valor_raw):
+    """Converte o valor informado pelo usuario para float.
+
+    Aceita numero (2500000 ou 2500000.55) e string em formato brasileiro
+    ("1.500.000,00"). Retorna None quando o valor nao e interpretavel.
+    """
+    if valor_raw is None or valor_raw == "":
+        return None
+    if isinstance(valor_raw, bool):
+        return None
+    if isinstance(valor_raw, (int, float)):
+        return float(valor_raw)
+    try:
+        texto = str(valor_raw).strip().replace("R$", "").replace(" ", "")
+        if not texto:
+            return None
+        if "," in texto:
+            texto = texto.replace(".", "").replace(",", ".")
+        return float(texto)
+    except (TypeError, ValueError):
+        return None
+
+
 def _executar_geracao(data, headers, uid):
     import time
     start = time.time()
@@ -263,13 +324,8 @@ def _executar_geracao(data, headers, uid):
     descricao = (data.get("descricao") or data.get("objeto") or "").strip()
     orgao = (data.get("orgao") or "").strip()
     modalidade = (data.get("modalidade") or "").strip()
-    valor_str = (data.get("valor") or "0").replace(".", "").replace(",", ".")
     contexto = data.get("contexto_extra") or data.get("justificativa") or ""
-
-    try:
-        valor = float(valor_str) if valor_str else None
-    except (TypeError, ValueError):
-        valor = None
+    valor = _normalizar_valor(data.get("valor"))
 
     try:
         vigencia_dias = int(data.get("vigencia_dias") or data.get("vigencia") or 0) or None
@@ -287,28 +343,69 @@ def _executar_geracao(data, headers, uid):
 
     logger.info("Geracao iniciada: tipo=%s, uid=%s", tipo_contrato, uid)
 
-    resultado_nvidia = nvidia_gerar_minuta(
-        tipo_contrato, descricao, valor, vigencia_dias, contexto_extra
-    )
+    escopo = "clausulas" if (data.get("escopo") or "").strip().lower() == "clausulas" else "completo"
 
-    if resultado_nvidia:
-        logger.info("Geracao via NVIDIA concluida em %.2fs para uid=%s", time.time() - start, uid)
+    # 1) DeepSeek (principal)  2) NVIDIA  3) templates
+    fonte = "deepseek"
+    resultado_ia = gerar_edital_deepseek({
+        "tipo_contrato": tipo_contrato,
+        "descricao": descricao,
+        "orgao": orgao,
+        "uasg": (data.get("uasg") or "").strip(),
+        "modalidade": modalidade,
+        "criterio": data.get("criterio"),
+        "valor": data.get("valor"),
+        "vigencia": data.get("vigencia"),
+        "justificativa": data.get("justificativa"),
+        "contexto_extra": data.get("contexto_extra"),
+    }, escopo=escopo)
+    if not resultado_ia:
+        logger.warning("DeepSeek indisponivel, tentando NVIDIA para uid=%s", uid)
+        fonte = "nvidia"
+        resultado_ia = nvidia_gerar_minuta(
+            tipo_contrato, descricao, valor, vigencia_dias, contexto_extra
+        )
+
+    if resultado_ia:
+        logger.info("Geracao via %s concluida em %.2fs para uid=%s", fonte, time.time() - start, uid)
+        clausulas = _normalizar_clausulas(resultado_ia.get("clausulas", []))
         payload = {
             "modo": "geracao",
-            "fonte": "nvidia",
-            "minuta": resultado_nvidia.get("minuta", ""),
-            "clausulas": resultado_nvidia.get("clausulas", []),
+            "fonte": fonte,
+            "escopo": escopo,
+            "minuta": resultado_ia.get("minuta", ""),
+            "clausulas": clausulas,
+            "pontos_atencao": resultado_ia.get("pontos_atencao", []),
             "metadados": {
                 "tipo": tipo_contrato,
                 "descricao": descricao,
-                "total_clausulas": len(resultado_nvidia.get("clausulas", [])),
+                "total_clausulas": len(clausulas),
             },
             "usuario_id": uid,
         }
         return (json.dumps(payload, ensure_ascii=False), 200, headers)
 
-    logger.warning("NVIDIA API indisponivel, usando fallback para uid=%s", uid)
+    logger.warning("DeepSeek e NVIDIA indisponiveis, usando fallback para uid=%s", uid)
     return _gerar_fallback(data, headers, uid)
+
+
+def _normalizar_clausulas(clausulas):
+    """Unifica o formato das clausulas vindas dos LLMs com o que a interface espera
+    (titulo, texto, xai, explicacao, fundamento_legal, obrigatoria)."""
+    normalizadas = []
+    for c in clausulas or []:
+        if not isinstance(c, dict):
+            continue
+        explicacao = c.get("explicacao") or c.get("explicacao_xai") or ""
+        normalizadas.append({
+            "titulo": c.get("titulo") or c.get("tipo") or "",
+            "texto": c.get("texto") or "",
+            "fundamento_legal": c.get("fundamento_legal") or c.get("fundamentacao") or "",
+            "xai": bool(explicacao),
+            "explicacao": explicacao,
+            "obrigatoria": c.get("obrigatoria", True) is not False,
+        })
+    return normalizadas
 
 
 def _gerar_fallback(data, headers, uid):
@@ -416,7 +513,7 @@ def analisar_minuta(request):
             "Access-Control-Allow-Origin": cors_origin,
             "Vary": "Origin",
             "Access-Control-Allow-Methods": "POST, OPTIONS",
-            "Access-Control-Allow-Headers": "Content-Type, Authorization",
+            "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Codigo-Acesso",
             "Access-Control-Max-Age": "3600",
         }
         return ("", 204, headers)
@@ -476,6 +573,35 @@ def analisar_minuta(request):
         )
 
     modo = (data.get("modo") or "avaliacao").strip().lower()
+
+    # Resumo em linguagem simples (DeepSeek) de um resultado de avaliacao ja calculado.
+    if modo == "resumo":
+        resultado = data.get("resultado")
+        if not isinstance(resultado, dict):
+            return _finalizar(
+                400,
+                json.dumps({"erro": "Informe o campo 'resultado' com o JSON da avaliacao."}),
+                modo="resumo",
+                extras={"subtipo": "sem_resultado"},
+            )
+        texto_original = str(data.get("texto") or "")[:MAX_TAMANHO_TEXTO]
+        if texto_original and not resultado.get("fase_ciclo"):
+            resultado["fase_ciclo"] = identificar_fase(texto_original)
+        # So um trecho anonimizado (sem CPF/e-mail/telefone/matricula) sai para a API externa.
+        trecho = extrair_trecho(texto_original) if texto_original else ""
+        texto, erro = gerar_resumo_leigo(resultado, trecho)
+        if not texto:
+            return _finalizar(
+                503,
+                json.dumps({"erro": "Resumo automatico indisponivel no momento.", "detalhe": erro}),
+                modo="resumo",
+                extras={"subtipo": "deepseek_falha"},
+            )
+        return _finalizar(
+            200,
+            json.dumps({"resumo": texto, "fonte": "deepseek"}, ensure_ascii=False),
+            modo="resumo",
+        )
 
     if modo == "geracao":
         try:
@@ -542,12 +668,18 @@ def analisar_minuta(request):
             "lacunas": resultado.get("lacunas", []),
             "recomendacoes": recomendacoes,
             "rf_proba": resultado.get("rf_proba"),
+            "rf_proba_bruto": resultado.get("rf_proba_bruto"),
             "rf_score": resultado.get("rf_score"),
             "risco_ml": resultado.get("risco_ml"),
+            "limiares": resultado.get("limiares", {}),
             "features_shap": resultado.get("features_shap", []),
+            "termos_risco": resultado.get("termos_risco", []),
             "contrafactuais": resultado.get("contrafactuais", []),
+            "orgao_perfil": resultado.get("orgao_perfil", {}),
+            "target_definicao": resultado.get("target_definicao"),
             "modelo_treinado": resultado.get("modelo_treinado", False),
             "metricas_treino": resultado.get("metricas_treino", {}),
+            "fase_ciclo": identificar_fase(texto),
             "usuario_id": uid,
         }
         return _finalizar(

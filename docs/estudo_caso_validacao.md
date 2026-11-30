@@ -117,7 +117,7 @@ Foram selecionados 5 editais do PNCP com características distintas:
 - **Recall:** 2/2 = 100%
 - **F1-Score:** 80%
 
-**Nota sobre as métricas do modelo:** O modelo utilizado neste estudo de caso foi avaliado com acurácia de 93,36% e AUC-ROC de 90,83% (após correção de tautologia no alvo, Sprint 6). O F1-Score de 26,39% reflete o desbalanceamento severo do target (1,99% de casos positivos). A matriz de confusão acima é derivada da análise qualitativa dos 5 casos, não da validação quantitativa do modelo com essa amostra. O estudo de caso serve como validação conceitual (DSR) de que o Copiloto consegue discriminate editais de alto e baixo risco em contextos reais.
+**Nota sobre as métricas do modelo:** O modelo utilizado neste estudo de caso foi retreinado em 26/10/2026 (após recuperação dos artefatos de ML perdidos na migração de infraestrutura) e avaliado com acurácia de 92,62% e AUC-ROC de 93,10% (target observável, Sprint 6). O F1-Score de 31,27% reflete o desbalanceamento severo do target (2,48% de casos positivos). A matriz de confusão acima é derivada da análise qualitativa dos 5 casos, não da validação quantitativa do modelo com essa amostra. O estudo de caso serve como validação conceitual (DSR) de que o Copiloto consegue discriminate editais de alto e baixo risco em contextos reais.
 
 ---
 

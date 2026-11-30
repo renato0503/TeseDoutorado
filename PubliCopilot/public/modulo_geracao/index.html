@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modulo de Geracao - PubliCopilot</title>
+    <title>Geração de cláusulas · PubliCopilot</title>
     <link rel="icon" type="image/png" href="../publicopilot.png">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
     <link rel="stylesheet" href="../theme.css">
     <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/modulos.css?v=3.4">
 
     <!-- Firebase SDK (síncrono, mesmo padrão do index.html) -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -19,284 +22,373 @@
     <script>
         (async function() {
             try {
-                if (typeof window.whenFirebaseReady === 'function') {
-                    await window.whenFirebaseReady();
-                }
-                if (typeof PubliAuth === 'undefined') {
-                    await new Promise(r => setTimeout(r, 300));
-                }
-                if (typeof PubliAuth === 'undefined') {
-                    console.error('PubliAuth nao carregou');
-                    return;
-                }
-                await PubliAuth.whenReady();
-                if (!PubliAuth.isLogado()) {
-                    PubliAuth.Modal.abrir('login');
-                }
-            } catch (e) {
-                console.error('Gate error:', e);
-            }
+                if (typeof window.whenFirebaseReady === 'function') await window.whenFirebaseReady();
+                if (typeof PubliAuth !== 'undefined') await PubliAuth.whenReady();
+            } catch (e) { console.error('Gate error:', e); }
         })();
     </script>
+    <script src="../js/acesso.js"></script>
     <style>
-        .page { padding: 32px 0 60px; }
+        .page { padding: 32px 0 80px; }
         .page-head { margin-bottom: 28px; display: flex; align-items: center; gap: 14px; }
         .page-head .badge { margin-bottom: 0; }
         .page-head h1 { font-size: 28px; font-weight: 800; color: var(--preto); letter-spacing: -0.5px; }
         .page-head p { color: var(--texto-sec); font-size: 15px; }
 
+        .passos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1px;
+            background: var(--borda);
+            border: 1px solid var(--borda);
+            margin: 0 0 30px;
+        }
+        .passos li {
+            background: var(--folha);
+            padding: 16px 18px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            font-size: 13.5px;
+            color: var(--texto-sec);
+            line-height: 1.45;
+        }
+        .passos .n {
+            flex: 0 0 26px;
+            height: 26px;
+            border: 1px solid var(--tinta);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font: 600 13px var(--mono);
+            color: var(--tinta);
+        }
+        .passos b { display: block; color: var(--texto); font-size: 14px; margin-bottom: 2px; }
+
         .tab-buttons { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-        .tab-btn { padding: 10px 20px; border: 1px solid var(--borda); background: var(--surface); border-radius: 20px; font-size: 13px; font-weight: 600; color: var(--texto-sec); cursor: pointer; transition: all 0.2s; }
-        .tab-btn.active { background: var(--amarelo-queimado); color: #1c1402; border-color: var(--amarelo-queimado); }
+        .tab-btn { padding: 10px 18px; border: 1px solid var(--borda); background: var(--surface); border-radius: 0; font-size: 13px; font-weight: 600; color: var(--texto-sec); cursor: pointer; transition: all 0.2s; }
+        .tab-btn.active { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
         .tab-btn:hover:not(.active) { background: var(--surface-alt); }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
 
-        .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+        .form-grid .largo { grid-column: 1 / -1; }
+        .campo label { display: block; font-size: 12px; font-weight: 700; color: var(--texto); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .03em; }
+        .campo .ajuda { font-size: 12px; color: var(--texto-ter); margin-top: 5px; line-height: 1.4; }
 
-        .stats-row { display: flex; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
-        .stat-item { background: var(--surface-alt); border: 1px solid var(--borda); padding: 14px 22px; border-radius: var(--raio-sm); text-align: center; flex: 1; min-width: 100px; }
-        .stat-value { font-size: 22px; font-weight: 800; color: var(--preto); }
-        .stat-label { font-size: 11px; color: var(--texto-ter); margin-top: 4px; font-weight: 600; }
+        .btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; align-items: center; }
+        .btn-row .btn-primary { flex: 1 1 230px; }
 
-        .result-card { background: linear-gradient(135deg, rgba(46,196,182,0.08) 0%, rgba(212,160,23,0.10) 100%); border: 1px solid var(--borda); border-radius: var(--raio); padding: 28px; margin-top: 24px; box-shadow: var(--sombra); }
-        .result-title { font-size: 18px; font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; color: var(--preto); }
-        .result-title svg { width: 22px; height: 22px; fill: var(--verde-piscina-escuro); }
+        .stats-row { display: flex; gap: 0; margin-bottom: 24px; flex-wrap: wrap; border: 1px solid var(--borda); background: var(--borda); }
+        .stat-item { background: var(--folha); padding: 16px 20px; flex: 1; min-width: 120px; }
+        .stat-value { font-size: 28px; font-weight: 800; color: var(--preto); font-family: var(--serif); }
+        .stat-label { font-size: 12px; color: var(--texto-ter); margin-top: 4px; font-weight: 600; }
+
+        .result-card { background: var(--folha); border: 1px solid var(--borda); border-radius: 0; padding: 28px; margin-top: 24px; }
+        .result-title { font-size: 18px; font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; color: var(--preto); flex-wrap: wrap; }
+        .result-title svg { width: 22px; height: 22px; fill: var(--petroleo); }
         .result-section { margin-bottom: 18px; }
         .result-section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--texto-ter); margin-bottom: 10px; font-weight: 700; }
-        .result-content { background: var(--surface); border: 1px solid var(--borda); padding: 16px; border-radius: var(--raio-sm); font-size: 13px; white-space: pre-wrap; max-height: 420px; overflow-y: auto; }
+        .result-content { background: var(--surface); border: 1px solid var(--borda); padding: 16px; border-radius: 0; font-size: 13px; white-space: pre-wrap; max-height: 520px; overflow-y: auto; }
 
-        .clause-preview { background: var(--surface-alt); border: 1px solid var(--borda); border-radius: var(--raio-sm); padding: 16px; margin-bottom: 12px; border-left: 3px solid var(--verde-piscina); }
-        .clause-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; color: var(--preto); }
-        .clause-text { font-size: 13px; color: var(--texto-sec); line-height: 1.6; }
-        .xai-box { margin-top: 12px; padding: 12px; background: rgba(46,196,182,0.08); border-radius: 8px; font-size: 12px; }
-        .xai-box strong { color: var(--verde-piscina-escuro); }
+        .clause-preview { background: var(--surface-alt); border: 1px solid var(--borda); border-radius: 0; padding: 18px 0; margin-bottom: 0; border-top: 1px solid var(--filete); }
+        .clause-preview:first-child { border-top: 0; }
+        .clause-title { font-size: 15px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; color: var(--preto); flex-wrap: wrap; }
+        .clause-text { font-size: 14px; color: var(--texto-sec); line-height: 1.65; }
+        .xai-box { margin-top: 12px; padding: 12px; background: var(--papel); border-left: 3px solid var(--petroleo); font-size: 12.5px; }
+        .xai-box strong { color: var(--petroleo); }
 
-        .similar-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: rgba(212,160,23,0.12); color: var(--amarelo-queimado-escuro); border-radius: 20px; font-size: 12px; margin: 0 8px 8px 0; }
+        .tag { display: inline-flex; align-items: center; padding: 2px 8px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase; }
+        .tag-xai { background: var(--petroleo-claro); color: var(--petroleo); }
+        .tag-required { background: #f7efd2; color: #7a5a00; }
+        .tag-fonte { background: var(--papel); color: var(--texto-sec); border: 1px solid var(--borda); }
+
+        .similar-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--papel); color: var(--texto-sec); border-radius: 0; font-size: 12px; margin: 0 8px 8px 0; }
         .similar-badge svg { width: 14px; height: 14px; fill: currentColor; }
 
         .loading { display: none; text-align: center; padding: 48px; }
         .loading.show { display: block; }
         .loading p { color: var(--texto-sec); font-size: 14px; }
 
+        .fonte-badge { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--texto-ter); background: var(--surface); border: 1px solid var(--borda); border-radius: 0; padding: 5px 10px; }
+        .fonte-badge:empty { display: none; }
+        .atencao-list { list-style: none; padding: 0; margin: 0; }
+        .atencao-list li { position: relative; padding: 10px 12px 10px 34px; margin-bottom: 8px; background: #f7efd2; font-size: 13px; color: var(--texto); }
+        .atencao-list li::before { content: "!"; position: absolute; left: 12px; top: 10px; width: 16px; height: 16px; background: #7a5a00; color: #fff; font-size: 11px; font-weight: 800; line-height: 16px; text-align: center; }
+        .btn-copiar { padding: 6px 12px; font-size: 12px; text-transform: none; letter-spacing: 0; }
+        #stat-fonte { font-size: 20px; font-family: var(--sans); font-weight: 700; padding-top: 5px; }
+        #minuta-completa { white-space: pre-wrap; max-height: 560px; overflow-y: auto; line-height: 1.65; font-family: var(--serif); font-size: 15px; }
+
         @media (max-width: 768px) { .page { padding: 20px 0 40px; } }
     </style>
+    <link rel="stylesheet" href="../css/modulos-minuta.css?v=3.4">
+    <link rel="stylesheet" href="../css/app.css?v=3.4">
 </head>
 <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="cabeca">
+        <div class="container">
+            <span>PubliCopilot · Módulo 2 · Geração de cláusulas</span>
+            <span>Pesquisa de Doutorado · Fucape Business School · v3.4</span>
+        </div>
+    </div>
     <header class="pc-header">
         <div class="container">
             <a href="../index.html" class="pc-logo">
-                <img src="../publicopilot.png" alt="PubliCopilot">
-                <span class="pc-logo-text">Publi<span>Copilot</span></span>
+                <img src="../publicopilot.png" alt="" width="32" height="32">
+                <span class="pc-logo-text">PubliCopilot</span>
             </a>
-            <nav class="pc-nav">
-                <a href="../index.html#modulos">Modulos</a>
-                <a href="../index.html#recursos">Recursos</a>
-                <a href="../index.html#sobre">Sobre</a>
+            <nav class="pc-nav" aria-label="Navegação dos módulos">
+                <a href="../index.html">Início</a>
+                <a href="../modulo_avaliacao/index.html">Avaliação</a>
+                <a href="../modulo_geracao/index.html" class="atual">Geração</a>
+                <a href="../dashboard/index.html">Painel</a>
+                <a href="../index.html#modelo">O modelo</a>
             </nav>
         </div>
     </header>
 
-    <div class="container page">
+    <div class="subnav no-print">
+        <div class="container">
+            <a href="#dados">1 · Dados</a>
+            <a href="#resultado">2 · Minuta gerada</a>
+            <a href="#referencias">3 · Referências</a>
+        </div>
+    </div>
+
+    <main class="container page" id="conteudo">
         <div class="page-head">
-            <span class="badge green">Modulo 2</span>
+            <span class="badge green">Módulo 2</span>
             <div>
-                <h1>Modulo de Geracao de Editais</h1>
-                <p>Recomendacao de clausulas com justificativas XAI para editais de inovacao, tecnologia e sustentabilidade</p>
+                <h1>Geração de <em>cláusulas</em></h1>
+                <p>Descreva a contratação. O PubliCopilot redige as cláusulas ou a minuta completa, com a base legal e a justificativa de cada uma e os pontos que o redator deve conferir.</p>
             </div>
         </div>
 
-        <div class="card">
+        <ol class="passos no-print" aria-label="Como usar a geração">
+            <li><span class="n">1</span><div><b>Descreva a contratação</b>Órgão, objeto, valor e vigência.</div></li>
+            <li><span class="n">2</span><div><b>Escolha o escopo</b>Só cláusulas ou a minuta completa.</div></li>
+            <li><span class="n">3</span><div><b>Revise e copie</b>Cada cláusula traz base legal e XAI.</div></li>
+        </ol>
+
+        <div class="card no-print" id="dados">
             <div class="card-title">
-                <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--verde-piscina-escuro)"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
-                Configuracao do Edital
+                <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--petroleo)"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                Dados da contratação
             </div>
 
             <div class="tab-container">
-                <div class="tab-buttons">
-                    <button class="tab-btn active" onclick="showTab('basico')">Dados Basicos</button>
-                    <button class="tab-btn" onclick="showTab('objeto')">Objeto</button>
-                    <button class="tab-btn" onclick="showTab('tecnico')">Requisitos Tecnicos</button>
-                    <button class="tab-btn" onclick="showTab('juridico')">Clausulas Juridicas</button>
+                <div class="tab-buttons" role="tablist" aria-label="Dados da contratação">
+                    <button class="tab-btn active" type="button" onclick="showTab('basico', event)">1 · Dados básicos</button>
+                    <button class="tab-btn" type="button" onclick="showTab('objeto', event)">2 · Objeto</button>
+                    <button class="tab-btn" type="button" onclick="showTab('tecnico', event)">3 · Requisitos técnicos</button>
+                    <button class="tab-btn" type="button" onclick="showTab('juridico', event)">4 · Cláusulas jurídicas</button>
                 </div>
 
                 <div id="tab-basico" class="tab-content active">
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
-                        <div>
-                            <label>Orgao Licitante *</label>
-                            <input type="text" id="orgao" placeholder="Ex: Prefeitura Municipal de Vitoria">
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="orgao">Órgão licitante *</label>
+                            <input type="text" id="orgao" placeholder="Ex: Prefeitura Municipal de Vitória">
                         </div>
-                        <div>
-                            <label>UASG *</label>
+                        <div class="campo">
+                            <label for="uasg">UASG *</label>
                             <input type="text" id="uasg" placeholder="Ex: 989901">
                         </div>
-                        <div>
-                            <label>Modalidade *</label>
+                        <div class="campo">
+                            <label for="modalidade">Modalidade *</label>
                             <select id="modalidade">
                                 <option value="">Selecione...</option>
-                                <option value="pregao">Pregao Eletronico</option>
-                                <option value="concorrencia">Concorrencia</option>
-                                <option value="tomada_preco">Tomada de Precos</option>
+                                <option value="pregao">Pregão eletrônico</option>
+                                <option value="concorrencia">Concorrência</option>
+                                <option value="tomada_preco">Tomada de preços (Lei 8.666)</option>
                                 <option value="inexigibilidade">Inexigibilidade</option>
                                 <option value="dispensa">Dispensa</option>
                             </select>
                         </div>
-                        <div>
-                            <label>Tipo de Contratacao</label>
+                        <div class="campo">
+                            <label for="tipo_contratacao">Tipo de contratação</label>
                             <select id="tipo_contratacao">
                                 <option value="">Selecione...</option>
-                                <option value="tecnologia">Tecnologia da Informacao</option>
-                                <option value="inovacao">Inovacao / GovTech</option>
-                                <option value="sustentavel">Compras Sustentaveis</option>
-                                <option value="servicos">Servicos Gerais</option>
-                                <option value="obras">Obras e Engenharia</option>
+                                <option value="tecnologia">Tecnologia da informação</option>
+                                <option value="inovacao">Inovação / GovTech</option>
+                                <option value="sustentavel">Compras sustentáveis</option>
+                                <option value="servicos">Serviços gerais</option>
+                                <option value="obras">Obras e engenharia</option>
                             </select>
                         </div>
-                        <div>
-                            <label>Valor Estimado (R$) *</label>
+                        <div class="campo">
+                            <label for="valor">Valor estimado (R$) *</label>
                             <input type="text" id="valor" placeholder="Ex: 1.500.000,00">
                         </div>
-                        <div>
-                            <label>Prazo de Vigencia</label>
+                        <div class="campo">
+                            <label for="vigencia">Prazo de vigência</label>
                             <input type="text" id="vigencia" placeholder="Ex: 12 meses">
                         </div>
                     </div>
                 </div>
 
                 <div id="tab-objeto" class="tab-content">
-                    <div>
-                        <label>Descricao do Objeto *</label>
-                        <textarea id="objeto" rows="5" placeholder="Descreva detalhadamente o objeto da contratacao..."></textarea>
+                    <div class="campo">
+                        <label for="objeto">Descrição do objeto *</label>
+                        <textarea id="objeto" rows="6" placeholder="Descreva o objeto da contratação…"></textarea>
+                        <p class="ajuda">Quanto mais específico o objeto, menor a assimetria informacional e mais precisa a cláusula gerada.</p>
                     </div>
-                    <div>
-                        <label>Justificativa</label>
-                        <textarea id="justificativa" rows="4" placeholder="Justifique a necessidade da contratacao..."></textarea>
+                    <div class="campo" style="margin-top: 14px;">
+                        <label for="justificativa">Justificativa</label>
+                        <textarea id="justificativa" rows="4" placeholder="Justifique a necessidade da contratação…"></textarea>
                     </div>
-                    <div>
-                        <label>Criterio de Julgamento</label>
+                    <div class="campo" style="margin-top: 14px;">
+                        <label for="criterio">Critério de julgamento</label>
                         <select id="criterio">
-                            <option value="menor_preco">Menor Preco</option>
-                            <option value="melhor_tecnica">Melhor Tecnica</option>
-                            <option value="tecnica_preco">Tecnica e Preco</option>
-                            <option value="maior_desconto">Maior Desconto</option>
+                            <option value="menor_preco">Menor preço</option>
+                            <option value="melhor_tecnica">Melhor técnica</option>
+                            <option value="tecnica_preco">Técnica e preço</option>
+                            <option value="maior_desconto">Maior desconto</option>
                         </select>
                     </div>
                 </div>
 
                 <div id="tab-tecnico" class="tab-content">
-                    <div>
-                        <label>Requisitos Tecnicos Minimos</label>
-                        <textarea id="requisitos_tecnicos" rows="5" placeholder="Liste os requisitos tecnicos minimos..."></textarea>
+                    <div class="campo">
+                        <label for="requisitos_tecnicos">Requisitos técnicos mínimos</label>
+                        <textarea id="requisitos_tecnicos" rows="6" placeholder="Liste os requisitos técnicos mínimos…"></textarea>
                     </div>
-                    <div>
-                        <label>Indicadores de Desempenho (KPIs)</label>
-                        <textarea id="kpis" rows="4" placeholder="Ex: Disponibilidade minima de 99,5%, Tempo de resposta < 2s..."></textarea>
+                    <div class="campo" style="margin-top: 14px;">
+                        <label for="kpis">Indicadores de desempenho (KPIs)</label>
+                        <textarea id="kpis" rows="4" placeholder="Ex: Disponibilidade mínima de 99,5%, tempo de resposta &lt; 2s…"></textarea>
                     </div>
                 </div>
 
                 <div id="tab-juridico" class="tab-content">
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
-                        <div>
-                            <label>Condicoes de Pagamento</label>
-                            <input type="text" id="pagamento" placeholder="Ex: 30 dias apos atesto">
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="pagamento">Condições de pagamento</label>
+                            <input type="text" id="pagamento" placeholder="Ex: 30 dias após atesto">
                         </div>
-                        <div>
-                            <label>Garantia Exigida</label>
+                        <div class="campo">
+                            <label for="garantia">Garantia exigida</label>
                             <select id="garantia">
                                 <option value="">Selecione...</option>
-                                <option value="nao_exigida">Nao Exigida</option>
-                                <option value="garantia_financeira">Garantia Financeira (5%)</option>
-                                <option value="garantia_contratual">Garantia Contratual (5-10%)</option>
+                                <option value="nao_exigida">Não exigida</option>
+                                <option value="garantia_financeira">Garantia financeira (5%)</option>
+                                <option value="garantia_contratual">Garantia contratual (5-10%)</option>
                             </select>
                         </div>
                     </div>
-                    <div style="margin-top: 16px;">
-                        <label>Penalidades</label>
-                        <textarea id="penalidades" rows="3" placeholder="Descreva as penalidades aplicaveis..."></textarea>
+                    <div class="campo" style="margin-top: 14px;">
+                        <label for="penalidades">Penalidades</label>
+                        <textarea id="penalidades" rows="3" placeholder="Descreva as penalidades aplicáveis…"></textarea>
                     </div>
                 </div>
             </div>
 
             <div class="btn-row">
-                <button class="btn btn-primary" onclick="gerarEdital()">
+                <button class="btn btn-primary" type="button" onclick="gerarEdital()">
                     <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
-                    Gerar Edital Completo
+                    Gerar a minuta completa
                 </button>
-                <button class="btn btn-secondary" onclick="gerarClausulas()">
+                <button class="btn btn-secondary" type="button" onclick="gerarClausulas()">
                     <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
-                    Gerar Apenas Clausulas
+                    Gerar só as cláusulas
                 </button>
-                <button class="btn btn-outline" onclick="carregarExemplo()">
-                    <svg viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 10H6v-2h8v2zm4-4H6v-2h12v2z"/></svg>
-                    Carregar Exemplo
-                </button>
+                <button class="btn btn-outline" type="button" onclick="carregarExemplo()">Carregar exemplo</button>
+                <button class="btn btn-outline" type="button" onclick="limparFormulario()">Limpar</button>
             </div>
         </div>
 
         <div class="loading" id="loading">
             <div class="spinner"></div>
-            <p>Gerando edital com base em templates da Lei 14.133/2021 e justificativas XAI...</p>
+            <p>Redigindo com base na Lei 14.133/2021: a minuta completa leva de 20 a 35 segundos…</p>
         </div>
 
         <div id="resultado" style="display: none;">
             <div class="result-card">
                 <div class="result-title">
                     <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
-                    Minuta do Edital Gerada
+                    Minuta gerada
+                    <span class="fonte-badge" id="fonte-badge"></span>
                 </div>
 
                 <div class="stats-row">
-                    <div class="stat-item"><div class="stat-value" id="stat-clausulas">--</div><div class="stat-label">Clausulas</div></div>
-                    <div class="stat-item"><div class="stat-value" id="stat-similar">--</div><div class="stat-label">Referencias</div></div>
+                    <div class="stat-item"><div class="stat-value" id="stat-clausulas">--</div><div class="stat-label">Cláusulas</div></div>
+                    <div class="stat-item"><div class="stat-value" id="stat-similar">--</div><div class="stat-label">Bases legais citadas</div></div>
                     <div class="stat-item"><div class="stat-value" id="stat-xai">--</div><div class="stat-label">Justificativas XAI</div></div>
+                    <div class="stat-item"><div class="stat-value" id="stat-fonte">--</div><div class="stat-label">Fonte do texto</div></div>
                 </div>
 
-                <div class="result-section">
-                    <div class="result-section-title">Clausulas Recomendadas</div>
-                    <div id="clausulas-geradas"></div>
+                <div class="acoes no-print">
+                    <button class="btn btn-outline" type="button" onclick="copiarMinuta(this)">Copiar minuta</button>
+                    <button class="btn btn-outline" type="button" onclick="baixarMinuta()">Baixar .txt</button>
+                    <button class="btn btn-outline" type="button" onclick="PubliUI.imprimir()">Imprimir / PDF</button>
                 </div>
 
-                <div class="result-section">
-                    <div class="result-section-title">Referencias (Base de Conhecimento)</div>
-                    <div id="editais-similares"></div>
-                </div>
+                <div class="report-layout" style="margin-top: 26px;">
+                    <div>
+                        <section class="report-section" id="sec-clausulas">
+                            <div class="result-section-title">Cláusulas recomendadas</div>
+                            <div id="clausulas-geradas"></div>
+                        </section>
 
-                <div class="result-section">
-                    <div class="result-section-title">Minuta Completa</div>
-                    <div class="result-content" id="minuta-completa"></div>
+                        <section class="report-section" id="sec-atencao">
+                            <div class="result-section-title">Pontos de atenção antes de publicar</div>
+                            <ul class="atencao-list" id="editais-similares"></ul>
+                        </section>
+
+                        <section class="report-section" id="sec-minuta">
+                            <div class="result-section-title" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                                Minuta completa
+                                <button type="button" class="btn btn-outline btn-copiar no-print" onclick="copiarMinuta(this)">Copiar minuta</button>
+                            </div>
+                            <div class="result-content" id="minuta-completa"></div>
+                        </section>
+                    </div>
+                    <nav class="report-nav no-print" aria-label="Índice da minuta">
+                        <div class="titulo">Nesta minuta</div>
+                        <a href="#sec-clausulas" class="ativo">Cláusulas</a>
+                        <a href="#sec-atencao">Pontos de atenção</a>
+                        <a href="#sec-minuta">Minuta completa</a>
+                    </nav>
                 </div>
             </div>
         </div>
 
-        <div class="card" style="margin-top: 24px;">
+        <div class="card no-print" style="margin-top: 24px;">
             <div class="card-title">
-                <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--amarelo-queimado-escuro)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-                Funcionalidades do Modulo
+                <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--petroleo)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                O que a geração entrega
             </div>
-            <div class="feature-list">
-                <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg> Templates Lei 14.133</div>
-                <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg> Marco Legal Startups</div>
-                <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg> Clausulas XAI</div>
-                <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> Geracao de Justificativas</div>
-                <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg> Conformidade Lei 14.133</div>
-                <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M17 8c.34 0 .67.04 1 .09V6l-3-3H7c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h7l2 2v3h-2.09c-.05.33-.09.66-.09 1v3h1l2.54-.67c.47-.12.81-.55.81-1.06V8.98c.45-.15.89-.36 1.32-.62l.14-.14c-.21-.17-.42-.33-.62-.5z"/></svg> Criterios Sustentaveis</div>
+            <div class="feature-list" style="--sec:'2'">
+                <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg> Cláusulas avulsas ou a minuta completa</div>
+                <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg> Base legal em cada cláusula (Lei 14.133/2021)</div>
+                <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg> Justificativa (XAI) de cada cláusula</div>
+                <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> Pontos de atenção antes de publicar</div>
+                <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg> Inovação e Marco Legal das Startups (LC 182/2021)</div>
+                <div class="feature-item"><svg viewBox="0 0 24 24"><path d="M17 8c.34 0 .67.04 1 .09V6l-3-3H7c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h7l2 2v3h-2.09c-.05.33-.09.66-.09 1v3h1l2.54-.67c.47-.12.81-.55.81-1.06V8.98c.45-.15.89-.36 1.32-.62l.14-.14c-.21-.17-.42-.33-.62-.5z"/></svg> Critérios de sustentabilidade</div>
             </div>
         </div>
 
-        <div class="card">
+        <div class="card no-print" id="referencias">
             <div class="card-title">
-                <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--verde-piscina-escuro)"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
-                Base de Conhecimento
+                <svg viewBox="0 0 24 24" style="width:22px;height:22px;fill:var(--petroleo)"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                Referências usadas
             </div>
             <table>
-                <tr><th>Fonte</th><th>Documentos</th><th>Ultima Atualizacao</th></tr>
-                <tr><td>Contratos PNCP (base de treino)</td><td>100.000</td><td>2021-2024</td></tr>
-                <tr><td>Acordaos TCU</td><td>8.547</td><td>Jun/2024</td></tr>
-                <tr><td>Lei 14.133/21</td><td>Completo</td><td>Abr/2021</td></tr>
-                <tr><td>Marco Legal Startups</td><td>Completo</td><td>Ago/2021</td></tr>
+                <tr><th>Fonte</th><th>Abrangência</th><th>Vigência</th></tr>
+                <tr><td>Contratos PNCP (base de treino)</td><td>100.000</td><td>2021-2026</td></tr>
+                <tr><td>Lei 14.133/2021</td><td>Texto completo</td><td>Abr/2021</td></tr>
+                <tr><td>LC 182/2021 · Marco Legal das Startups</td><td>Texto completo</td><td>Ago/2021</td></tr>
             </table>
         </div>
-    </div>
+    </main>
+
+    <footer class="rodape-modulo">
+        <div class="container">
+            <span>Ferramenta de apoio à decisão: não substitui o parecer jurídico nem a decisão do agente de contratação.</span>
+            <span><a href="../index.html">PubliCopilot</a> · Fucape Business School</span>
+        </div>
+    </footer>
 
     <script>
         function showTab(tabId, event) {
@@ -307,37 +399,48 @@
         }
 
         function carregarExemplo() {
-            document.getElementById('orgao').value = 'Prefeitura Municipal de Vitoria';
+            document.getElementById('orgao').value = 'Prefeitura Municipal de Vitória';
             document.getElementById('uasg').value = '989901';
             document.getElementById('modalidade').value = 'pregao';
             document.getElementById('tipo_contratacao').value = 'inovacao';
             document.getElementById('valor').value = '1.500.000,00';
             document.getElementById('vigencia').value = '24 meses';
-            document.getElementById('objeto').value = 'Contratacao de solucao de inteligencia artificial para automacao de processos de auditoria em compras publicas, compreendendo sistema de deteccao de anomalias, ferramenta de analise preditiva de riscos e dashboard de monitoramento em tempo real.';
-            document.getElementById('justificativa').value = 'A presente contratacao visa promover a modernizacao da administracao publica municipal e a eficiencia na prestacao dos servicos de auditoria, reduzindo o tempo de analise de processos e aumentando a precisao na deteccao de irregularidades.';
+            document.getElementById('objeto').value = 'Contratação de solução de inteligência artificial para automação de processos de auditoria em compras públicas, compreendendo sistema de detecção de anomalias, ferramenta de análise preditiva de riscos e dashboard de monitoramento em tempo real.';
+            document.getElementById('justificativa').value = 'A presente contratação visa promover a modernização da administração pública municipal e a eficiência na prestação dos serviços de auditoria, reduzindo o tempo de análise de processos e aumentando a precisão na detecção de irregularidades.';
             document.getElementById('criterio').value = 'menor_preco';
-            document.getElementById('requisitos_tecnicos').value = '- Sistema deve utilizar algoritmos de Machine Learning\n- Interface web responsiva\n- API REST para integracao\n- Conformidade com LGPD\n- Armazenamento criptografado de dados';
-            document.getElementById('kpis').value = '- Disponibilidade minima: 99,5%\n- Tempo de resposta: < 2 segundos\n- Taxa de deteccao de anomalias: > 85%\n- Uptime: 99%';
-            document.getElementById('pagamento').value = '30 dias apos atesto da nota fiscal';
+            document.getElementById('requisitos_tecnicos').value = '- Sistema deve utilizar algoritmos de Machine Learning\n- Interface web responsiva\n- API REST para integração\n- Conformidade com LGPD\n- Armazenamento criptografado de dados';
+            document.getElementById('kpis').value = '- Disponibilidade mínima: 99,5%\n- Tempo de resposta: < 2 segundos\n- Taxa de detecção de anomalias: > 85%\n- Uptime: 99%';
+            document.getElementById('pagamento').value = '30 dias após atesto da nota fiscal';
             document.getElementById('garantia').value = 'garantia_contratual';
-            document.getElementById('penalidades').value = 'Multa de 2% sobre o valor do contrato em caso de inadimplemento; Multa de 10% em caso de rescisao por culpa da contratada.';
-            if (typeof registrarEvento === 'function') {
-                registrarEvento('carregar_exemplo', { modulo: 'geracao' });
-            }
+            document.getElementById('penalidades').value = 'Multa de 2% sobre o valor do contrato em caso de inadimplemento; Multa de 10% em caso de rescisão por culpa da contratada.';
+            if (typeof registrarEvento === 'function') registrarEvento('carregar_exemplo', { modulo: 'geracao' });
+        }
+
+        function limparFormulario() {
+            ['orgao','uasg','valor','vigencia','objeto','justificativa','requisitos_tecnicos','kpis','pagamento','penalidades'].forEach(function(id) {
+                const el = document.getElementById(id); if (el) el.value = '';
+            });
+            ['modalidade','tipo_contratacao','criterio','garantia'].forEach(function(id) {
+                const el = document.getElementById(id); if (el) el.value = '';
+            });
+            document.getElementById('resultado').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function _getToken() {
             if (typeof PubliAuth !== 'undefined' && PubliAuth.isLogado && PubliAuth.isLogado()) {
                 return PubliAuth.getToken();
             }
-            var u = firebase.auth().currentUser;
-            return u ? u.getIdToken(false) : Promise.resolve(null);
+            try {
+                var u = firebase.auth().currentUser;
+                return u ? u.getIdToken(false) : Promise.resolve(null);
+            } catch (e) { return Promise.resolve(null); }
         }
 
         function _apiCall(payload) {
             var inicioMs = performance.now();
             _getToken().then(function(token) {
-                var headers = { 'Content-Type': 'application/json' };
+                var headers = Object.assign({ 'Content-Type': 'application/json' }, PubliAcesso.headers());
                 if (token) { headers['Authorization'] = 'Bearer ' + token; }
                 if (typeof registrarEvento === 'function') {
                     registrarEvento('gerar_inicio', {
@@ -348,7 +451,7 @@
                         valor: payload.valor,
                     });
                 }
-                return fetch('/api/analisar', {
+                return fetch(PubliAcesso.apiUrl, {
                     method: 'POST',
                     headers: headers,
                     body: JSON.stringify(payload)
@@ -357,28 +460,14 @@
                 if (resp.status === 429) {
                     document.getElementById('loading').classList.remove('show');
                     alert('Limite de requisicoes excedido. Aguarde e tente novamente.');
-                    if (typeof registrarEvento === 'function') {
-                        registrarEvento('gerar_erro', {
-                            status: 429,
-                            erro: 'rate_limit',
-                            duracaoMs: Math.round(performance.now() - inicioMs),
-                        });
-                    }
+                    if (typeof registrarEvento === 'function') registrarEvento('gerar_erro', { status: 429, erro: 'rate_limit', duracaoMs: Math.round(performance.now() - inicioMs) });
                     return null;
                 }
                 if (resp.status === 401) {
                     document.getElementById('loading').classList.remove('show');
-                    alert('Sessao expirada. Faca login novamente.');
-                    if (typeof PubliAuth !== 'undefined' && PubliAuth.Modal) {
-                        PubliAuth.Modal.abrir('login');
-                    }
-                    if (typeof registrarEvento === 'function') {
-                        registrarEvento('gerar_erro', {
-                            status: 401,
-                            erro: 'unauthorized',
-                            duracaoMs: Math.round(performance.now() - inicioMs),
-                        });
-                    }
+                    try { localStorage.removeItem('publi_codigo_acesso'); } catch (e) {}
+                    alert('Codigo de acesso invalido. Recarregue a pagina e digite o codigo novamente.');
+                    if (typeof registrarEvento === 'function') registrarEvento('gerar_erro', { status: 401, erro: 'unauthorized', duracaoMs: Math.round(performance.now() - inicioMs) });
                     return null;
                 }
                 return resp.json();
@@ -387,16 +476,11 @@
                 if (data.erro) {
                     document.getElementById('loading').classList.remove('show');
                     alert('Erro: ' + data.erro);
-                    if (typeof registrarEvento === 'function') {
-                        registrarEvento('gerar_erro', {
-                            erro: data.erro,
-                            duracaoMs: Math.round(performance.now() - inicioMs),
-                        });
-                    }
+                    if (typeof registrarEvento === 'function') registrarEvento('gerar_erro', { erro: data.erro, duracaoMs: Math.round(performance.now() - inicioMs) });
                     return;
                 }
                 exibirResultado(data);
-                // Persiste no Firestore para a fase de testes multi-orgao
+                document.getElementById('resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
                 if (typeof salvarGeracao === 'function') {
                     var payloadOriginal = _coletarDados();
                     var docIdPromessa = salvarGeracao({
@@ -462,7 +546,7 @@
                 justificativa: document.getElementById('justificativa').value,
                 criterio: document.getElementById('criterio').value,
                 contexto_extra: [
-                    'Requisitos tecnicos: ' + document.getElementById('requisitos_tecnicos').value,
+                    'Requisitos técnicos: ' + document.getElementById('requisitos_tecnicos').value,
                     'KPIs: ' + document.getElementById('kpis').value,
                     'Pagamento: ' + document.getElementById('pagamento').value,
                     'Garantia: ' + document.getElementById('garantia').value,
@@ -475,34 +559,41 @@
             var orgao = document.getElementById('orgao').value;
             var objeto = document.getElementById('objeto').value;
             if (!orgao || !objeto) {
-                alert('Preencha o orgao licitante e a descricao do objeto.');
+                alert('Preencha o órgão licitante e a descrição do objeto.');
                 return;
             }
-            if (typeof registrarEvento === 'function') {
-                registrarEvento('gerar_click', { botao: 'gerar_edital_completo' });
-            }
+            if (typeof registrarEvento === 'function') registrarEvento('gerar_click', { botao: 'gerar_edital_completo' });
             document.getElementById('loading').classList.add('show');
             document.getElementById('resultado').style.display = 'none';
-            _apiCall(_coletarDados());
+            _apiCall(Object.assign(_coletarDados(), { escopo: 'completo' }));
         }
 
         function gerarClausulas() {
             var tipo = document.getElementById('tipo_contratacao').value;
             if (!tipo) {
-                alert('Selecione o tipo de contratacao.');
+                alert('Selecione o tipo de contratação.');
                 return;
             }
-            if (typeof registrarEvento === 'function') {
-                registrarEvento('gerar_click', { botao: 'gerar_apenas_clausulas' });
-            }
+            if (typeof registrarEvento === 'function') registrarEvento('gerar_click', { botao: 'gerar_apenas_clausulas' });
             document.getElementById('loading').classList.add('show');
             document.getElementById('resultado').style.display = 'none';
-            _apiCall(_coletarDados());
+            _apiCall(Object.assign(_coletarDados(), { escopo: 'clausulas' }));
         }
 
-        function limparContainer(el) {
-            while (el.firstChild) { el.removeChild(el.firstChild); }
+        function copiarMinuta(btn) {
+            var texto = document.getElementById('minuta-completa').textContent || '';
+            if (!texto) return;
+            PubliUI.copiarTexto(texto, btn, 'Copiar minuta');
         }
+
+        function baixarMinuta() {
+            var texto = document.getElementById('minuta-completa').textContent || '';
+            if (!texto) return;
+            PubliUI.baixar('minuta-publicopilot.txt', texto);
+            if (typeof registrarEvento === 'function') registrarEvento('minuta_baixada', {});
+        }
+
+        function limparContainer(el) { while (el.firstChild) { el.removeChild(el.firstChild); } }
 
         function criarTag(texto, classe) {
             var span = document.createElement('span');
@@ -517,8 +608,14 @@
 
             var clausulas = r.clausulas || [];
             document.getElementById('stat-clausulas').textContent = clausulas.length;
-            document.getElementById('stat-similar').textContent = r.metadados && r.metadados.total_clausulas ? Math.ceil(r.metadados.total_clausulas / 2) : '--';
+            var bases = {};
+            clausulas.forEach(function(c) { if (c.fundamento_legal) bases[c.fundamento_legal] = true; });
+            document.getElementById('stat-similar').textContent = Object.keys(bases).length || '--';
+            var fontes = { deepseek: 'DeepSeek', nvidia: 'NVIDIA', template: 'Modelo padrão' };
+            var fonte = fontes[r.fonte] || '—';
+            document.getElementById('fonte-badge').textContent = fontes[r.fonte] ? 'Gerado por IA (' + fontes[r.fonte] + ')' : 'Modelo padrão (IA indisponível)';
             document.getElementById('stat-xai').textContent = clausulas.filter(function(c) { return c.xai; }).length;
+            document.getElementById('stat-fonte').textContent = fonte;
 
             var container = document.getElementById('clausulas-geradas');
             limparContainer(container);
@@ -530,13 +627,29 @@
                 titleDiv.className = 'clause-title';
                 titleDiv.textContent = c.titulo || c.tipo || '';
                 if (c.xai) { titleDiv.appendChild(criarTag('XAI', 'tag tag-xai')); }
-                titleDiv.appendChild(criarTag('Obrigatoria', 'tag tag-required'));
+                if (c.obrigatoria !== false) { titleDiv.appendChild(criarTag('Obrigatória', 'tag tag-required')); }
+                var btnCopiar = document.createElement('button');
+                btnCopiar.type = 'button';
+                btnCopiar.className = 'btn btn-outline btn-copiar no-print';
+                btnCopiar.textContent = 'Copiar';
+                btnCopiar.style.marginLeft = 'auto';
+                btnCopiar.addEventListener('click', function() {
+                    PubliUI.copiarTexto(c.texto || '', btnCopiar, 'Copiar');
+                });
+                titleDiv.appendChild(btnCopiar);
                 div.appendChild(titleDiv);
 
                 var textDiv = document.createElement('div');
                 textDiv.className = 'clause-text';
                 textDiv.textContent = c.texto || '';
                 div.appendChild(textDiv);
+
+                if (c.fundamento_legal) {
+                    var fundDiv = document.createElement('div');
+                    fundDiv.className = 'clause-fundamento';
+                    fundDiv.textContent = 'Base legal: ' + c.fundamento_legal;
+                    div.appendChild(fundDiv);
+                }
 
                 if (c.xai && c.explicacao) {
                     var xaiDiv = document.createElement('div');
@@ -553,6 +666,20 @@
             });
 
             document.getElementById('minuta-completa').textContent = r.minuta || '';
+
+            var atencao = document.getElementById('editais-similares');
+            limparContainer(atencao);
+            var pontos = r.pontos_atencao || [];
+            if (pontos.length === 0) {
+                var vazio = document.createElement('li');
+                vazio.textContent = 'Revise os placeholders entre colchetes antes de publicar.';
+                atencao.appendChild(vazio);
+            }
+            pontos.forEach(function(p) {
+                var li = document.createElement('li');
+                li.textContent = p;
+                atencao.appendChild(li);
+            });
         }
 
         function exibirFallback() {
@@ -560,37 +687,17 @@
             document.getElementById('stat-clausulas').textContent = '--';
             document.getElementById('stat-similar').textContent = '--';
             document.getElementById('stat-xai').textContent = '--';
+            document.getElementById('stat-fonte').textContent = '--';
             var container = document.getElementById('clausulas-geradas');
             limparContainer(container);
             var msg = document.createElement('p');
             msg.style.color = 'var(--texto-sec)';
             msg.style.padding = '24px';
             msg.style.textAlign = 'center';
-            msg.textContent = 'Servico de IA temporariamente indisponivel. Tente novamente em instantes.';
+            msg.textContent = 'Serviço de IA temporariamente indisponível. Tente novamente em instantes.';
             container.appendChild(msg);
             document.getElementById('minuta-completa').textContent = '';
         }
-
-        (function() {
-            var btnToggle = document.createElement('button');
-            btnToggle.className = 'nav__toggle';
-            btnToggle.setAttribute('aria-label', 'Menu');
-            btnToggle.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" fill="currentColor"/></svg>';
-            btnToggle.style.cssText = 'display:none;background:none;border:none;cursor:pointer;padding:8px;color:var(--preto);';
-
-            var nav = document.querySelector('.pc-nav');
-            var header = document.querySelector('.pc-header .container');
-            if (nav && header) {
-                header.insertBefore(btnToggle, nav);
-                btnToggle.addEventListener('click', function() {
-                    nav.classList.toggle('nav--open');
-                });
-            }
-
-            var style = document.createElement('style');
-            style.textContent = '@media(max-width:768px){.nav__toggle{display:inline-flex!important}.pc-nav{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--surface);border:1px solid var(--borda);padding:16px;z-index:100}.pc-nav.nav--open{display:flex}.pc-header .container{position:relative}}';
-            document.head.appendChild(style);
-        })();
 
         (async function () {
             try {
@@ -612,5 +719,6 @@
             }
         })();
     </script>
+    <script src="../js/app-ui.js?v=3.4" defer></script>
 </body>
 </html>

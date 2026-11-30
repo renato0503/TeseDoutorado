@@ -1,0 +1,226 @@
+/* ============================================================
+   PubliCopilot — Estilos das paginas de modulo (Avaliacao/Geracao)
+   As paginas de modulo foram escritas para o design system anterior
+   (tokens --borda, --surface, --verde-piscina... e componentes
+   .pc-header, .card, .badge). Este arquivo mapeia esses tokens para
+   o theme.css v2.0 e define os componentes que nao existem mais la.
+   Carregar DEPOIS de theme.css.
+   ============================================================ */
+
+:root {
+    --preto: var(--color-primary-900);
+    --texto: var(--color-primary-800);
+    --texto-sec: var(--color-slate-600);
+    --texto-ter: var(--color-slate-500);
+    --surface: var(--color-white);
+    --surface-alt: var(--color-slate-50);
+    --borda: var(--color-slate-200);
+    --cinza-borda: var(--color-slate-200);
+    --verde-piscina: var(--color-teal-500);
+    --verde-piscina-escuro: var(--color-teal-700);
+    --amarelo-queimado: var(--color-accent-500);
+    --amarelo-queimado-escuro: var(--color-accent-700);
+    --alerta: var(--color-error);
+    --raio: 16px;
+    --raio-sm: 10px;
+    --sombra: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+body { background: var(--surface-alt); }
+
+/* ---------- Cabecalho ---------- */
+.pc-header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--borda);
+}
+.pc-header .container {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; min-height: 64px;
+}
+.pc-logo { display: flex; align-items: center; gap: 10px; }
+.pc-logo img { width: 36px; height: 36px; object-fit: contain; border-radius: 8px; }
+.pc-logo-text { font-size: 19px; font-weight: 800; color: var(--preto); letter-spacing: -0.4px; }
+.pc-logo-text span { color: var(--verde-piscina-escuro); }
+.pc-nav { display: flex; gap: 24px; }
+.pc-nav a { font-size: 14px; font-weight: 600; color: var(--texto-sec); }
+.pc-nav a:hover { color: var(--verde-piscina-escuro); }
+
+/* ---------- Badge ---------- */
+.badge {
+    display: inline-flex; align-items: center; white-space: nowrap;
+    padding: 6px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase;
+    background: var(--color-accent-50); color: var(--amarelo-queimado-escuro);
+}
+.badge.green { background: var(--color-teal-50); color: var(--verde-piscina-escuro); }
+
+/* ---------- Cartoes ---------- */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--sombra);
+}
+.card-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 17px; font-weight: 700; color: var(--preto);
+    margin-bottom: 18px;
+}
+.card-title svg { flex-shrink: 0; }
+
+/* ---------- Formularios ---------- */
+.page label {
+    display: block; margin-bottom: 6px;
+    font-size: 13px; font-weight: 600; color: var(--texto);
+}
+.page input[type="text"],
+.page input[type="number"],
+.page input[type="email"],
+.page input:not([type]),
+.page select,
+.page textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--texto);
+    font-size: 14px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.page textarea { background: var(--surface-alt); }
+.page input:focus, .page select:focus, .page textarea:focus {
+    outline: none;
+    border-color: var(--verde-piscina);
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
+}
+
+/* ---------- Botoes (nomenclatura antiga btn-*) ---------- */
+.btn-primary, .btn-secondary, .btn-outline {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 22px; border-radius: 10px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.btn-primary { background: var(--color-accent-600); color: #fff; }
+.btn-primary:hover { background: var(--color-accent-700); box-shadow: 0 6px 16px rgba(180, 83, 9, 0.25); }
+.btn-secondary { background: var(--color-teal-700); color: #fff; }
+.btn-secondary:hover { background: var(--color-teal-600); }
+.btn-outline { background: var(--surface); color: var(--preto); border: 1px solid var(--color-slate-300); }
+.btn-outline:hover { border-color: var(--verde-piscina); color: var(--verde-piscina-escuro); }
+.btn-primary:disabled, .btn-secondary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ---------- Abas (Geracao) ---------- */
+.tab-container { margin-bottom: 16px; }
+.tab-content > div + div,
+.tab-content > div > div { margin-bottom: 4px; }
+
+/* ---------- Lista de funcionalidades ---------- */
+.feature-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.feature-item {
+    display: flex; align-items: center; gap: 9px; padding: 12px;
+    background: var(--surface-alt); border: 1px solid var(--borda); border-radius: 10px;
+    font-size: 13px; color: var(--texto-sec);
+}
+.feature-item svg { width: 18px; height: 18px; fill: var(--verde-piscina-escuro); flex-shrink: 0; }
+
+/* ---------- Tabelas ---------- */
+.page table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.page th {
+    text-align: left; padding: 10px 12px;
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+    color: var(--texto-ter); background: var(--surface-alt); border-bottom: 1px solid var(--borda);
+}
+.page td { padding: 10px 12px; border-bottom: 1px solid var(--borda); color: var(--texto); }
+.page tr:last-child td { border-bottom: none; }
+.status-ok { font-size: 12px; font-weight: 700; color: #047857; }
+.status-ok::before {
+    content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px;
+    border-radius: 50%; background: var(--color-success); vertical-align: middle;
+}
+
+/* ---------- Carregando ---------- */
+.spinner {
+    width: 40px; height: 40px; margin: 0 auto 14px;
+    border: 4px solid var(--borda); border-top-color: var(--verde-piscina);
+    border-radius: 50%;
+    animation: pc-spin 0.8s linear infinite;
+}
+@keyframes pc-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 768px) {
+    .pc-nav { gap: 14px; }
+    .pc-nav a { font-size: 13px; }
+    .page-head { flex-direction: column; align-items: flex-start; }
+    .page-head h1 { font-size: 22px !important; }
+    .card { padding: 18px; }
+}
+@media (max-width: 480px) {
+    .pc-nav { display: none; }
+}
+
+/* ---------- Resumo em linguagem simples (Avaliacao) ---------- */
+.resumo-leigo .result-content {
+    white-space: pre-wrap;
+    font-size: 14.5px; line-height: 1.7; color: var(--texto);
+    background: var(--color-teal-50);
+    border-color: rgba(20, 184, 166, 0.35);
+    border-left: 4px solid var(--verde-piscina);
+}
+.resumo-leigo .result-content.carregando { color: var(--texto-ter); font-style: italic; }
+
+/* ---------- Geracao: tags, base legal, pontos de atencao ---------- */
+.tag {
+    display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase;
+}
+.tag-xai { background: var(--color-teal-50); color: var(--verde-piscina-escuro); }
+.tag-required { background: var(--color-accent-50); color: var(--amarelo-queimado-escuro); }
+.clause-fundamento {
+    margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--color-primary-700);
+}
+.fonte-badge {
+    margin-left: auto; font-size: 11px; font-weight: 600; color: var(--texto-ter);
+    background: var(--surface); border: 1px solid var(--borda); border-radius: 999px; padding: 4px 10px;
+}
+.fonte-badge:empty { display: none; }
+.atencao-list { list-style: none; padding: 0; margin: 0; }
+.atencao-list li {
+    position: relative; padding: 10px 12px 10px 34px; margin-bottom: 8px;
+    background: var(--color-accent-50); border-radius: 8px; font-size: 13px; color: var(--texto);
+}
+.atencao-list li::before {
+    content: "!"; position: absolute; left: 12px; top: 10px;
+    width: 16px; height: 16px; border-radius: 50%; background: var(--amarelo-queimado);
+    color: #fff; font-size: 11px; font-weight: 800; line-height: 16px; text-align: center;
+}
+.btn-copiar { padding: 6px 12px; font-size: 12px; text-transform: none; letter-spacing: 0; }
+#minuta-completa { white-space: pre-wrap; max-height: 520px; overflow-y: auto; line-height: 1.6; }
+
+/* ---------- Avaliacao: fase do ciclo ---------- */
+.fase-stepper { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0 0 14px; flex-wrap: wrap; }
+.fase-stepper li {
+    flex: 1; min-width: 120px; display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px; border-radius: 10px; background: var(--surface-alt);
+    border: 1px solid var(--borda); color: var(--texto-ter); font-size: 12.5px; font-weight: 600;
+}
+.fase-stepper .num {
+    width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; display: inline-flex;
+    align-items: center; justify-content: center; font-size: 12px; font-weight: 800;
+    background: var(--color-slate-200); color: var(--texto-sec);
+}
+.fase-stepper li.feita { color: var(--verde-piscina-escuro); }
+.fase-stepper li.feita .num { background: var(--color-teal-50); color: var(--verde-piscina-escuro); }
+.fase-stepper li.atual { background: var(--color-teal-700); border-color: var(--color-teal-700); color: #fff; }
+.fase-stepper li.atual .num { background: #fff; color: var(--color-teal-700); }
+.fase-info { font-size: 13.5px; color: var(--texto); margin-bottom: 12px; line-height: 1.6; }
+.chk { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.chk-ok { background: rgba(16, 185, 129, 0.12); color: #047857; }
+.chk-falta { background: rgba(239, 68, 68, 0.10); color: #B91C1C; }
+.chk-rec { background: var(--color-slate-100); color: var(--texto-ter); }

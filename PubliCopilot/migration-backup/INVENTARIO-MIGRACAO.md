@@ -7,7 +7,7 @@
 
 | Item | Onde está | Como recuperar |
 |---|---|---|
-| Código fonte completo (PubliCopilot, scripts, docs) | Git local (6 commits à frente de `9da629e`) | Já em `C:\Users\Renato\Documents\Doutorado\PubliCopilot` |
+| Código fonte completo (PubliCopilot, scripts, docs) | Git local (6 commits à frente de `9da629e`) | Já em `D:\Dev\Doutorado\PubliCopilot` |
 | 10 Auth users (incluindo `gestor.renatorosa@gmail.com`) | `migration-backup/auth-users.json` | `firebase auth:import` no novo projeto (requer plan Blaze no destino) |
 | Env vars do Cloud Function (NVIDIA_API_KEY) | `migration-backup/cloud-function-env-vars.md` | Re-aplicar no `--set-env-vars` do `gcloud functions deploy` |
 | 2 commits já deployados no Hosting | Git | Re-deploy com `firebase deploy --only hosting` |
@@ -17,7 +17,7 @@
 | Item | Por quê perdeu | Solução |
 |---|---|---|
 | ML models `.pkl` (9 arquivos, ~27 MB) no `functions/models/saved/` | Bucket `gcf-sources-432118179013-us-central1` está com `AccessDenied: billing closed` | **Retreinar** via `python functions/models/train_models.py` |
-| Training data (PNCP, ~100k contratos) em `C:\Users\Renato\Documents\Doutorado\dados\processed\` | Pasta `dados/` não existe localmente | Re-extrair via `scripts/pncp_pipeline/orquestrador.py` ou da fonte original |
+| Training data (PNCP, ~100k contratos) em `D:\Dev\Doutorado\dados\processed\` | Pasta `dados/` não existe localmente | Re-extrair via `scripts/pncp_pipeline/orquestrador.py` ou da fonte original |
 | Firestore data (análises, editais, logs) | `firestore:export` precisa de bucket GCS com billing aberto | Re-criar do zero (provavelmente não tem dados críticos ainda — 10 usuários, mas sem análises/audit significativos) |
 
 ## 🔄 Passo-a-passo para o NOVO projeto

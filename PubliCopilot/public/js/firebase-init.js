@@ -226,7 +226,13 @@ async function registrarEvento(tipo, dados = {}) {
     }
     await db.collection('logs').add(payload);
   } catch (error) {
-    console.error('[registrarEvento] erro:', error, { tipo });
+    // Telemetria de visitante anonimo pode ser bloqueada pelas regras do
+    // Firestore; nao e um erro da aplicacao e nao deve poluir o console.
+    if (error && error.code === 'permission-denied') {
+      console.warn('[registrarEvento] sem permissao para registrar:', tipo);
+    } else {
+      console.error('[registrarEvento] erro:', error, { tipo });
+    }
   }
 }
 

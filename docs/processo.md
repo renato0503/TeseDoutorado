@@ -32,6 +32,35 @@
 - Formatação APA
 - Submissão aos periódicos
 
+### Fase 6: Regeneração do Ambiente e Reprodutibilidade (26/10/2026)
+- Recuperação dos modelos de ML perdidos na migração do Firebase
+- Reconstrução dos datasets PNCP a partir do DuckDB do projeto PNCP
+- Migração de todos os caminhos absolutos para relativos ao repositório
+- Blindagem do pipeline de treino (versões fixadas, manifesto de checksums)
+- Saneamento de segurança e correção de bugs de produção
+- **Detalhe:** `docs/regeneracao_2026-10-26.md` · `CHANGELOG.md`
+
+---
+
+## Regras de Reprodutibilidade (definidas em 26/10/2026)
+
+1. **Nunca usar caminho absoluto para pasta interna do repositório.**
+   Use `from repo_paths import ROOT, DATA_DIR` — o módulo na raiz do repo.
+2. **Ambiente de treino idêntico ao runtime.** Os pickles de
+   scikit-learn/shap exigem a mesma versão de biblioteca. `functions/requirements.txt`
+   fixa as versões exatas; recrie com `uv venv --python 3.11 train_venv`.
+3. **`.pkl` fora do git, mas dentro do deploy.** O `.gitignore` da raiz ignora
+   `*.pkl`; o `.gcloudignore` da função tem exceção explícita para
+   `models/saved/*.pkl`. Ao remover a exceção, os modelos deixam de subir.
+4. **Um único pipeline de datasets.** `scripts/construir_datasets_pncp.py` é a
+   fonte da verdade. Não reexecutar scripts legados que sobrescrevam
+   `pncp_target_real.csv` com outra amostragem.
+5. **Registrar os artefatos.** `models/gerar_manifest.py` grava o SHA-256 de
+   cada artefato em `manifest.json` (versionado).
+6. **Um único modelo NVIDIA ativo.** `meta/llama-3.3-70b-instruct` foi
+   descontinuado em 26/08/2026. O modelo é configurável por `NVIDIA_MODEL`;
+   verificar a disponibilidade antes de confiar na Geração por IA.
+
 ---
 
 ## Stack Tecnológico
@@ -39,13 +68,20 @@
 ### Coleta de Dados
 - Python (requests, BeautifulSoup)
 - APIs: PNCP, Portal Transparência, TCU
+- DuckDB (`D:\Dev\PNCP\data\pncp.duckdb`) — fonte canônica dos contratos
 - Jupyter Notebook para análises
 
 ### Processamento
 - spaCy / NLTK (NLP)
-- scikit-learn (ML)
+- scikit-learn 1.9.1 (ML)
+- shap 0.49.1 (explicabilidade)
 - NetworkX (grafos)
 - lifelines (análise sobrevivência)
+
+### Ambiente e Reprodutibilidade
+- `uv` — criação de ambientes Python isolados (3.11 para o runtime da Cloud Function)
+- `repo_paths.py` — âncora de caminhos do repositório
+- Git — versionamento do código; `.pkl` e `.csv` ficam fora por peso
 
 ### Análise Qualitativa
 - IRaMuTeQ (análise textual)
@@ -54,6 +90,10 @@
 ### Escrita
 - Markdown → HTML (formatação APA)
 - GitHub Pages (visualização)
+
+### Geração de IA (produto)
+- NVIDIA AI Foundation API — modelo `nvidia/nemotron-3.5-bolt-e4b` (env `NVIDIA_MODEL`)
+- Fallback automático para templates estáticos quando a API falha
 
 ---
 

@@ -5,8 +5,13 @@ Solves: file:// security origin blocking cross-directory image loading.
 import base64
 import re
 from pathlib import Path
+import sys
+from pathlib import Path
 
-ARTIGO = Path("C:/Users/Renato/Documents/Doutorado/Tese/artigos_tese/02-Artigo-Tecnologico-Copiloto/artigo_02_tecnologico.html")
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import ROOT
+
+ARTIGO = ROOT / "Tese" / "artigos_tese" / "02-Artigo-Tecnologico-Copiloto" / "artigo_02_tecnologico.html"
 html = ARTIGO.read_text(encoding="utf-8")
 
 def path_to_data_uri(fig_path: Path) -> str:
@@ -20,7 +25,7 @@ count = 0
 def fig_replacer(m):
     global count
     rel = m.group(1)
-    fig_path = Path("C:/Users/Renato/Documents/Doutorado/docs/figuras") / Path(rel).name
+    fig_path = ROOT / "docs" / "figuras" / Path(rel).name
     if not fig_path.exists():
         print(f"  ⚠️ NOT FOUND: {fig_path}")
         return m.group(0)

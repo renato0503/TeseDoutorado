@@ -1,0 +1,72 @@
+{
+  "gerado_em": "2026-11-17T14:07:11.518047",
+  "origem_datasets": "D:\\Dev\\PNCP\\data\\derivados\\doutorado",
+  "pipeline_treino": "PubliCopilot/functions/models/train_models.py",
+  "ambiente_treino": "Python 3.11.14 | numpy 2.4.6 | pandas 2.3.3 | scikit-learn 1.9.1 | shap 0.49.1",
+  "artefatos": {
+    "tfidf_vectorizer.pkl": {
+      "sha256": "344409903cfad7da9d06bfd6b7d11985d2ccda6fd7258bcbfa523e858ef4f270",
+      "bytes": 20230
+    },
+    "isolation_forest.pkl": {
+      "sha256": "9fc62bb66a13c8b339bcbcaba55525e32df4a6c715209bf2531be13a4c52f361",
+      "bytes": 783258
+    },
+    "random_forest.pkl": {
+      "sha256": "e987df3af5b28be85eace37161fde240ea31cfb6ad23e1cddc28bfe237218367",
+      "bytes": 14924601
+    },
+    "scaler.pkl": {
+      "sha256": "d09566566ba61f000d98083d20e3a943510668028e7ad994a693eed6aff4f3c3",
+      "bytes": 1176
+    },
+    "encoder_uf.pkl": {
+      "sha256": "57cde8f4c80c6af33fbee80f61bf7a12e650f51ed3f500812ae949183cbba78e",
+      "bytes": 673
+    },
+    "encoder_tipo.pkl": {
+      "sha256": "13a1dc49b88ac57ca1eeab54c23e489a955b03849c179c720635b3ce6836dee1",
+      "bytes": 745
+    },
+    "feature_columns.pkl": {
+      "sha256": "b8aec961e3ae36481cd31e37d2e6eb3dde3dc9d6665547a145d9b6c80a87795d",
+      "bytes": 566
+    },
+    "feature_labels.json": {
+      "sha256": "6a7d4f7edb23d12d41de364c37eef2a50e5a32a2c780e2bffdde311af3af13a5",
+      "bytes": 1599
+    },
+    "orgao_profile.json": {
+      "sha256": "36d9dad4148eb17d0db9326acfb697dadca83d37fa122f2cdb6154a107a2c8e0",
+      "bytes": 2172021
+    },
+    "text_risk_model.pkl": {
+      "sha256": "0f5fb8434ec77f9a21bfaf185234adf914d13d5157eb05d264392a4d71592f6d",
+      "bytes": 192541
+    },
+    "calibracao.pkl": {
+      "sha256": "c937c821c868b768793f7e5e5ca1aba89d8763b2adc673b4a09543a4534501a6",
+      "bytes": 2405
+    },
+    "shap_background.pkl": {
+      "sha256": "4b5aed2945268a1d8a0cafb15c2017cddd1174f19828dc7494aae28e444f33f1",
+      "bytes": 129215
+    },
+    "shap_values_sample.pkl": {
+      "sha256": "f46316c8b6cd20e9c40fb50608b8155e0f710d16d4d783e28ce78a19567863d6",
+      "bytes": 76963
+    },
+    "shap_feature_values.pkl": {
+      "sha256": "6e19d8aa69ac6f04b3f19571fe187d249568548777440930b36cd0311b4295b4",
+      "bytes": 78015
+    },
+    "metricas.json": {
+      "sha256": "48f9cb806869e2d4b42f8470ecb02a65f9c83bc053d043d0cb05438b20ed28da",
+      "bytes": 7043
+    },
+    "counterfactual_templates.json": {
+      "sha256": "a3a0602879c6350c6f5d8d8152809308128c7c3219091c8805c6a0073964b136",
+      "bytes": 5384
+    }
+  }
+}

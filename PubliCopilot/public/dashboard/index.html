@@ -7,13 +7,16 @@
     <link rel="icon" type="image/png" href="../publicopilot.png">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
     <link rel="stylesheet" href="../theme.css">
+    <link rel="stylesheet" href="../css/modulos-minuta.css?v=3.4">
+    <link rel="stylesheet" href="../css/app.css?v=3.4">
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
     <script src="../js/firebase-init.js"></script>
     <style>
-        body { background: #f8f9fa; }
-        .dashboard { padding: 32px 0 60px; }
+        body { background: var(--papel); }
+        .dashboard { padding: 26px 0 60px; }
+        .cabeca { border-bottom: 3px double var(--tinta); }
         .header-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
         .header-bar h1 { font-size: 24px; font-weight: 800; color: var(--preto); }
         .header-bar .sub { color: var(--texto-sec); font-size: 14px; }
@@ -70,18 +73,50 @@
     </style>
 </head>
 <body>
-    <div class="container dashboard">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="cabeca">
+        <div class="container">
+            <span>PubliCopilot · Painel administrativo</span>
+            <span>Pesquisa de Doutorado · Fucape Business School · v3.4</span>
+        </div>
+    </div>
+    <header class="pc-header">
+        <div class="container">
+            <a href="../index.html" class="pc-logo">
+                <img src="../publicopilot.png" alt="" width="32" height="32">
+                <span class="pc-logo-text">PubliCopilot</span>
+            </a>
+            <nav class="pc-nav" aria-label="Navegação dos módulos">
+                <a href="../index.html">Início</a>
+                <a href="../modulo_avaliacao/index.html">Avaliação</a>
+                <a href="../modulo_geracao/index.html">Geração</a>
+                <a href="../dashboard/index.html" class="atual">Painel</a>
+                <a href="../index.html#modelo">O modelo</a>
+            </nav>
+        </div>
+    </header>
+    <div class="subnav no-print">
+        <div class="container">
+            <a href="#secao-visao">Visão geral</a>
+            <a href="#secao-orgaos">Órgãos</a>
+            <a href="#secao-usuarios">Usuários</a>
+            <a href="#secao-analises">Análises</a>
+            <a href="#secao-editais">Editais</a>
+            <a href="#secao-logs">Logs</a>
+        </div>
+    </div>
+
+    <main class="container dashboard" id="conteudo">
         <div class="header-bar">
             <div>
                 <h1>Dashboard PubliCopilot</h1>
-                <div class="sub">Painel administrativo acadêmico · coleta de dados de uso · fase de testes multi-orgão</div>
+                <div class="sub">Painel administrativo acadêmico · coleta de dados de uso · fase de testes multi-órgão</div>
             </div>
             <div class="admin-actions">
-                <a href="../index.html" class="btn-sm">← Voltar</a>
-                <button class="btn-sm" id="btn-seed-orgaos" onclick="seedOrgaosSeFaltar()">Inicializar orgãos</button>
+                <button class="btn-sm" id="btn-seed-orgaos" onclick="seedOrgaosSeFaltar()">Inicializar órgãos</button>
                 <button class="btn-sm" onclick="atualizar()">↻ Atualizar</button>
                 <button class="export-btn" onclick="exportarCSV()">Exportar CSV</button>
-                <select id="csv-scope" style="padding:6px 8px;border-radius:8px;border:1px solid var(--borda);font-size:13px;">
+                <select id="csv-scope" style="padding:6px 8px;border-radius:0;border:1px solid var(--borda);font-size:13px;">
                     <option value="usuarios">usuários</option>
                     <option value="analises">análises</option>
                     <option value="editais">editais</option>
@@ -102,7 +137,7 @@
             <button class="btn-sm" onclick="limparFiltros()">Limpar</button>
         </div>
 
-        <div class="stats-grid" id="stats-grid">
+        <div class="stats-grid" id="secao-visao" style="scroll-margin-top: 145px;">
             <div class="stat-card clickable" data-filter="usuarios" onclick="filtrarPor('usuarios')">
                 <div class="label">Usuários</div>
                 <div class="value" id="stat-usuarios">-</div>
@@ -135,14 +170,14 @@
             </div>
         </div>
 
-        <div class="card">
-            <h3>Métricas por orgão</h3>
+        <div class="card report-section" id="secao-orgaos">
+            <h3>Métricas por órgão</h3>
             <div class="org-grid" id="org-grid">
                 <div class="msg-empty">Carregando orgãos...</div>
             </div>
         </div>
 
-        <div class="card">
+        <div class="card report-section" id="secao-usuarios">
             <h3>Usuários</h3>
             <div style="overflow-x:auto;">
                 <table>
@@ -156,7 +191,7 @@
             </div>
         </div>
 
-        <div class="card">
+        <div class="card report-section" id="secao-analises">
             <h3>Últimas Análises</h3>
             <div style="overflow-x:auto;">
                 <table>
@@ -169,7 +204,7 @@
             </div>
         </div>
 
-        <div class="card">
+        <div class="card report-section" id="secao-editais">
             <h3>Editais Gerados (Módulo 2)</h3>
             <div style="overflow-x:auto;">
                 <table>
@@ -182,7 +217,7 @@
             </div>
         </div>
 
-        <div class="card">
+        <div class="card report-section" id="secao-logs">
             <h3>Logs de Eventos (telemetria)</h3>
             <p style="font-size:12px;color:var(--texto-sec);margin-bottom:12px;">
                 Eventos coletados pelo frontend e pelo backend. Limitado às últimas 300 entradas.
@@ -200,7 +235,7 @@
     </div>
 
     <script>
-    let db;
+    // `db` e `auth_instance` sao declarados em js/firebase-init.js.
     let _cacheUsuarios = [];
     let _cacheOrgaos = [];
     let _filtroAtivo = '';
@@ -582,5 +617,6 @@
 
     init();
     </script>
+    <script src="../js/app-ui.js?v=3.4" defer></script>
 </body>
 </html>

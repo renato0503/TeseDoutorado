@@ -1,0 +1,1202 @@
+[
+ {
+  "nome": "PREFEITURA MUNICIPAL",
+  "n": 12812
+ },
+ {
+  "nome": "Unidade administrativa",
+  "n": 4763
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAUDE",
+  "n": 3764
+ },
+ {
+  "nome": "CENT.INTEND.DA MARINHA EM S.PEDRO DA ALDEIA",
+  "n": 3042
+ },
+ {
+  "nome": "Unidade Única",
+  "n": 2966
+ },
+ {
+  "nome": "Prefeitura Municipal de Lençóis Paulista",
+  "n": 2640
+ },
+ {
+  "nome": "ESC REG OPERACIONAL CARRO-PIPA/1 GR",
+  "n": 2613
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE",
+  "n": 2607
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE LAGES",
+  "n": 2356
+ },
+ {
+  "nome": "ESC REGIONAL DA OPERAÇÃO CARRO-PIPA/ 7 RM",
+  "n": 2215
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL DE MONTE ALEGRE DE MINAS - MG",
+  "n": 2184
+ },
+ {
+  "nome": "MUNICÍPIO DE CURITIBANOS",
+  "n": 2141
+ },
+ {
+  "nome": "72 BATALHAO DE INFANTARIA MOTORIZADO",
+  "n": 2138
+ },
+ {
+  "nome": "MUNICIPIO DE SIMOLANDIA",
+  "n": 2134
+ },
+ {
+  "nome": "Prefeitura Municipal de Agudos",
+  "n": 2095
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE ASSISTENCIA SOCIAL",
+  "n": 2093
+ },
+ {
+  "nome": "SECRETARIA DA SAUDE",
+  "n": 1913
+ },
+ {
+  "nome": "MUNICÍPIO DE VIDEIRA",
+  "n": 1887
+ },
+ {
+  "nome": "MUNICÍPIO DE CAÇADOR",
+  "n": 1868
+ },
+ {
+  "nome": "MUNICÍPIO DE CAMBORIÚ",
+  "n": 1841
+ },
+ {
+  "nome": "MEX-28. BATALHAO DE CACADORES/SE",
+  "n": 1805
+ },
+ {
+  "nome": "Executivo Administração Direta",
+  "n": 1799
+ },
+ {
+  "nome": "MUNICÍPIO DE CANOINHAS",
+  "n": 1722
+ },
+ {
+  "nome": "MUNICÍPIO DE FRAIBURGO",
+  "n": 1638
+ },
+ {
+  "nome": "GRUPAMENTO DE NAVIOS HIDROCEANOGRAFICOS",
+  "n": 1585
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE URUBICI",
+  "n": 1541
+ },
+ {
+  "nome": "MUNICÍPIO DE RIO DAS ANTAS",
+  "n": 1465
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE  HERVAL D'OESTE",
+  "n": 1432
+ },
+ {
+  "nome": "MUNICÍPIO DE MONTE CARLO",
+  "n": 1419
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE NOVA TRENTO",
+  "n": 1404
+ },
+ {
+  "nome": "CENTRO DE INTENDENCIA DA MARINHA NITEROI",
+  "n": 1326
+ },
+ {
+  "nome": "PREFEITURA DO MUNICIPIO DE PIRACICABA",
+  "n": 1325
+ },
+ {
+  "nome": "MUNICÍPIO DE SÃO CRISTOVÃO DO SUL",
+  "n": 1313
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DA SAUDE DO MUNICÍPIO DE JAGUARUNA",
+  "n": 1303
+ },
+ {
+  "nome": "MUNICIPIO DE RUBIATABA",
+  "n": 1278
+ },
+ {
+  "nome": "HOSPITAL ESCOLA DA UNIV. FEDERAL DE PELOTAS",
+  "n": 1247
+ },
+ {
+  "nome": "MUNICÍPIO DE CORREIA PINTO",
+  "n": 1236
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL DE BARRO ALTO",
+  "n": 1235
+ },
+ {
+  "nome": "MUNICÍPIO DE BRUSQUE",
+  "n": 1233
+ },
+ {
+  "nome": "GERAL",
+  "n": 1231
+ },
+ {
+  "nome": "EBSERH - H U PROF POLYDORO ERNANI DE S THIAGO",
+  "n": 1210
+ },
+ {
+  "nome": "ESCRITóRIO REGIONAL OPERAçãO PIPA/ 6 RM",
+  "n": 1209
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE ZORTÉA",
+  "n": 1184
+ },
+ {
+  "nome": "UNIDADE ADMINISTRATIVA",
+  "n": 1175
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE SÃO DOMINGOS",
+  "n": 1161
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL DE RIBEIRAO GRANDE - SP",
+  "n": 1152
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAUDE DE CHAPECO",
+  "n": 1138
+ },
+ {
+  "nome": "MUNICÍPIO DE OTACÍLIO COSTA",
+  "n": 1127
+ },
+ {
+  "nome": "MUNICÍPIO DE IRANI",
+  "n": 1126
+ },
+ {
+  "nome": "GRUPAMENTO DE APOIO DE SÃO JOSÉ DOS CAMPOS",
+  "n": 1109
+ },
+ {
+  "nome": "ITATINGA",
+  "n": 1108
+ },
+ {
+  "nome": "MUNICÍPIO DE IBICARÉ",
+  "n": 1090
+ },
+ {
+  "nome": "MUNICÍPIO DE NAVEGANTES",
+  "n": 1084
+ },
+ {
+  "nome": "MUNICÍPIO DE BARRA VELHA",
+  "n": 1079
+ },
+ {
+  "nome": "MUNICÍPIO DE BRAÇO DO NORTE",
+  "n": 1078
+ },
+ {
+  "nome": "MUNICÍPIO DE VARGEM BONITA",
+  "n": 1072
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE TREZE TÍLIAS",
+  "n": 1065
+ },
+ {
+  "nome": "MUNICÍPIO DE SCHROEDER",
+  "n": 1063
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL DE SÃO CARLOS",
+  "n": 1062
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL DE CAPIVARI",
+  "n": 1058
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE JARAGUÁ DO SUL",
+  "n": 1052
+ },
+ {
+  "nome": "COMANDO 1.GRUPAMENTO DE ENGENHARIA",
+  "n": 1050
+ },
+ {
+  "nome": "MUNICÍPIO DE MONDAÍ",
+  "n": 1040
+ },
+ {
+  "nome": "MUNICÍPIO DE LUZERNA",
+  "n": 1027
+ },
+ {
+  "nome": "TRIBUNAL REGIONAL DO TRABALHO DA 4A.REGIAO",
+  "n": 1022
+ },
+ {
+  "nome": "MUNICÍPIO DE PORTO BELO",
+  "n": 1021
+ },
+ {
+  "nome": "MUNICÍPIO DE PINHEIRO PRETO",
+  "n": 1011
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE SÃO JOSÉ",
+  "n": 1006
+ },
+ {
+  "nome": "FUNDAÇÃO HOSPITALAR DR JOSÉ ATHANAZIO",
+  "n": 1005
+ },
+ {
+  "nome": "MUNICÍPIO DE TANGARÁ",
+  "n": 999
+ },
+ {
+  "nome": "MUNICIPIO DE ITANHANGA",
+  "n": 997
+ },
+ {
+  "nome": "Superintendência Regional da Receita Federal do Brasil da 9ª Região Fiscal",
+  "n": 995
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE CATANDUVAS",
+  "n": 992
+ },
+ {
+  "nome": "MUNICÍPIO DE CORDILHEIRA ALTA",
+  "n": 985
+ },
+ {
+  "nome": "MUNICÍPIO DE SANTA CECÍLIA",
+  "n": 984
+ },
+ {
+  "nome": "MUNICÍPIO DE MORRO DA FUMAÇA",
+  "n": 981
+ },
+ {
+  "nome": "MUNICÍPIO DE VARGEM ",
+  "n": 979
+ },
+ {
+  "nome": "MUNICÍPIO DE LAGES",
+  "n": 976
+ },
+ {
+  "nome": "UNIVERSIDADE FEDERAL DO PARANA",
+  "n": 975
+ },
+ {
+  "nome": "MUNICÍPIO DE ÁGUA DOCE",
+  "n": 974
+ },
+ {
+  "nome": "Prefeitura Municipal de Joinville - PMJ",
+  "n": 972
+ },
+ {
+  "nome": "MUNICÍPIO DE SALTO VELOSO",
+  "n": 960
+ },
+ {
+  "nome": "MEC/UNIVERSIDADE FEDERAL DE JUIZ DE FORA",
+  "n": 959
+ },
+ {
+  "nome": "MEC-CENTRO CIENC.MAT.E DA NATUREZA DA UF/RJ",
+  "n": 956
+ },
+ {
+  "nome": "MUNICÍPIO DE PASSOS MAIA",
+  "n": 951
+ },
+ {
+  "nome": "Prefeitura Municipal de Eldorado do Sul",
+  "n": 944
+ },
+ {
+  "nome": "SECRETARIA MUNICIPAL DE EDU. CULTURA - MG",
+  "n": 941
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE XAXIM",
+  "n": 938
+ },
+ {
+  "nome": "EXECUTIVO MUNICIPAL",
+  "n": 936
+ },
+ {
+  "nome": "MUNICÍPIO DE LACERDÓPOLIS",
+  "n": 936
+ },
+ {
+  "nome": "MUNICÍPIO DE MATOS COSTA",
+  "n": 936
+ },
+ {
+  "nome": "MUNICÍPIO DE PRESIDENTE GETÚLIO",
+  "n": 922
+ },
+ {
+  "nome": "MUNÍCIPIO DE ERVAL VELHO",
+  "n": 918
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE IPUAÇU",
+  "n": 915
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL DE GUARIBA",
+  "n": 913
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE RANCHO QUEIMADO",
+  "n": 908
+ },
+ {
+  "nome": "MUNICÍPIO DE SANGÃO",
+  "n": 902
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAUDE FMS",
+  "n": 901
+ },
+ {
+  "nome": "MUNICÍPIO DE BRUNÓPOLIS",
+  "n": 901
+ },
+ {
+  "nome": "HOSPITAL DAS CLIN DA UNIV FED DE UBERLÂNDIA",
+  "n": 901
+ },
+ {
+  "nome": "CENTRO DE INTEND.DA MARINHA EM RIO GRANDE",
+  "n": 900
+ },
+ {
+  "nome": "MUNICÍPIO DE TIMBÓ",
+  "n": 899
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAUDE DE MASSARANDUBA",
+  "n": 898
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE ITUPORANGA",
+  "n": 894
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE CAMPOS NOVOS",
+  "n": 878
+ },
+ {
+  "nome": "FMS FUNDO MUNICIPAL DE SAUDE",
+  "n": 868
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE OURO VERDE",
+  "n": 868
+ },
+ {
+  "nome": "MUNICÍPIO DE PONTE ALTA DO NORTE",
+  "n": 863
+ },
+ {
+  "nome": "COMANDO 7 REGIAO MILITAR/7 DIV DE EXERCITO",
+  "n": 862
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL DE VITORIA",
+  "n": 862
+ },
+ {
+  "nome": "Prefeitura Municipal da Estância de Atibaia",
+  "n": 858
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DO MUNICÍPIO DE PALMEIRA",
+  "n": 856
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE SÃO LOURENÇO DO OESTE",
+  "n": 854
+ },
+ {
+  "nome": "GABINETE DO PREFEITO",
+  "n": 852
+ },
+ {
+  "nome": "MUNICÍPIO DE LEBON RÉGIS",
+  "n": 849
+ },
+ {
+  "nome": "MUNICÍPIO DE ANTÔNIO CARLOS",
+  "n": 848
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DO MUNICÍPIO DE BOM JESUS",
+  "n": 845
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE ABELARDO LUZ",
+  "n": 842
+ },
+ {
+  "nome": "MUNICÍPIO DE IOMERÊ",
+  "n": 840
+ },
+ {
+  "nome": "MEC-DECANATO CENTRO DE FILOS.E CIEN.HUM.UF/RJ",
+  "n": 839
+ },
+ {
+  "nome": "MUNICÍPIO DE POUSO REDONDO",
+  "n": 832
+ },
+ {
+  "nome": "PREF. MUN. DE UBERLANDIA - SEC. MUN. DE ADM.",
+  "n": 831
+ },
+ {
+  "nome": "MUNICÍPIO DE SÃO JOÃO BATISTA",
+  "n": 826
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE EDUCAÇÃO",
+  "n": 823
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE CANELINHA",
+  "n": 822
+ },
+ {
+  "nome": "BASE DE HIDROGRAFIA DA MARINHA EM NITEROI",
+  "n": 821
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE EDUCACAO - FME",
+  "n": 819
+ },
+ {
+  "nome": "MUNICÍPIO DE PAINEL",
+  "n": 818
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE JOAÇABA",
+  "n": 815
+ },
+ {
+  "nome": "MUNICIPIO DE JARAGUA",
+  "n": 814
+ },
+ {
+  "nome": "MUNICÍPIO DE ARROIO TRINTA",
+  "n": 811
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE CELSO RAMOS",
+  "n": 806
+ },
+ {
+  "nome": "Município de Espírito Santo do Pinhal",
+  "n": 803
+ },
+ {
+  "nome": "Hospital Municipal São José - HMSJ",
+  "n": 802
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE PRESIDENTE CASTELLO BR",
+  "n": 790
+ },
+ {
+  "nome": "MUNICÍPIO DE LAJEADO GRANDE",
+  "n": 785
+ },
+ {
+  "nome": "MUNICÍPIO DE ABDON BATISTA",
+  "n": 780
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL DE FORMOSA DO OESTE - PR",
+  "n": 778
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE ÁGUAS MORNAS",
+  "n": 777
+ },
+ {
+  "nome": "MUNICÍPIO DE IMBUIA",
+  "n": 774
+ },
+ {
+  "nome": "PMSP - SECRETARIA MUNICIPAL DE CULTURA/SP",
+  "n": 771
+ },
+ {
+  "nome": "MUNICÍPIO DE IBIAM",
+  "n": 757
+ },
+ {
+  "nome": "HOSPITAL UNIVERSITÁRIO DO PIAUÍ",
+  "n": 752
+ },
+ {
+  "nome": "MUNICÍPIO DE MAFRA",
+  "n": 750
+ },
+ {
+  "nome": "MUNICÍPIO DE BOTUVERÁ",
+  "n": 750
+ },
+ {
+  "nome": "MUNICÍPIO DE TREZE DE MAIO",
+  "n": 747
+ },
+ {
+  "nome": "MUNICÍPIO DE IBIRAMA",
+  "n": 744
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE RIO NEGRINHO",
+  "n": 743
+ },
+ {
+  "nome": "MUNICÍPIO DE GRAVATAL",
+  "n": 742
+ },
+ {
+  "nome": "MUNICÍPIO DE SANTA ROSA DO SUL",
+  "n": 741
+ },
+ {
+  "nome": "MUNICÍPIO DE IÇARA",
+  "n": 739
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE XANXERÊ",
+  "n": 736
+ },
+ {
+  "nome": "CENTRO LOGISTICO DO MATERIAL DA MARINHA",
+  "n": 734
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAUDE DE GASPAR",
+  "n": 730
+ },
+ {
+  "nome": "MUNICÍPIO DE TROMBUDO CENTRAL",
+  "n": 725
+ },
+ {
+  "nome": "MUNICÍPIO DE ALVORADA DO NORTE",
+  "n": 719
+ },
+ {
+  "nome": "UNIV.FED.DOS VALES DO JEQUITINHONHA E MUCURI",
+  "n": 716
+ },
+ {
+  "nome": "SECRETARIA MUNICIPAL DE EDUCAÇÃO",
+  "n": 716
+ },
+ {
+  "nome": "Prefeitura Municipal de Itu",
+  "n": 714
+ },
+ {
+  "nome": "MUNICÍPIO DE PORTO UNIÃO",
+  "n": 703
+ },
+ {
+  "nome": "MUNICÍPIO DE RIO DOS CEDROS",
+  "n": 703
+ },
+ {
+  "nome": "MUNICÍPIO DE LEOBERTO LEAL",
+  "n": 702
+ },
+ {
+  "nome": "MUNICÍPIO DE PONTE ALTA",
+  "n": 698
+ },
+ {
+  "nome": "MUNICÍPIO DE OURO",
+  "n": 696
+ },
+ {
+  "nome": "MUNICÍPIO DE ITAIÓPOLIS",
+  "n": 696
+ },
+ {
+  "nome": "MUNICÍPIO DE CALMON",
+  "n": 691
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE IPUMIRIM",
+  "n": 689
+ },
+ {
+  "nome": "Prefeitura Municipal de Nova Petrópolis",
+  "n": 689
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL DE FERNANDOPOLIS",
+  "n": 685
+ },
+ {
+  "nome": "BARRO ALTO - FUNDO MUNICIPAL DE SAUDE",
+  "n": 674
+ },
+ {
+  "nome": "MUNICÍPIO DE MAJOR GERCINO",
+  "n": 673
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAUDE DE QUILOMBO",
+  "n": 673
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE EDUCACAO",
+  "n": 672
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE EDUCAÇÃO - FME",
+  "n": 666
+ },
+ {
+  "nome": "Fundo Municipal de Saúde - FMS",
+  "n": 666
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE IMARUI",
+  "n": 663
+ },
+ {
+  "nome": "MUNICÍPIO DE LUIZ ALVES",
+  "n": 663
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE TRÊS BARRAS",
+  "n": 659
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE BIGUAÇU",
+  "n": 659
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAUDE DE GARUVA",
+  "n": 658
+ },
+ {
+  "nome": "Fundação de Cultura de Mato Grosso do Sul",
+  "n": 656
+ },
+ {
+  "nome": "FUNDACAO UNIVERSIDADE FEDERAL DE UBERLANDIA",
+  "n": 651
+ },
+ {
+  "nome": "MUNICÍPIO DE SANTA TEREZINHA",
+  "n": 651
+ },
+ {
+  "nome": "Prefeitura Municipal de Esteio",
+  "n": 648
+ },
+ {
+  "nome": "MUNICÍPIO DE SÃO VICENTE DO SUL",
+  "n": 645
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE CAPINZAL",
+  "n": 644
+ },
+ {
+  "nome": "Prefeitura Municipal de Santiago do Sul",
+  "n": 642
+ },
+ {
+  "nome": "MUNICÍPIO DE PIRATUBA",
+  "n": 640
+ },
+ {
+  "nome": "FUNDACAO OSWALDO CRUZ/RJ",
+  "n": 639
+ },
+ {
+  "nome": "FUNDO DE SAÚDE DO MUNICÍPIO DE MONTE CASTELO",
+  "n": 634
+ },
+ {
+  "nome": "MUNICÍPIO DE IPIRA",
+  "n": 631
+ },
+ {
+  "nome": "Prefeitura Municipal de Picada Cafe",
+  "n": 630
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL DE ITAGUARI ADM",
+  "n": 627
+ },
+ {
+  "nome": "HOSPITAL DAS CLINICAS DE GOIÁS",
+  "n": 625
+ },
+ {
+  "nome": "MUNICÍPIO DE RIO NEGRINHO",
+  "n": 624
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAUDE DE FORQUILHINHA",
+  "n": 622
+ },
+ {
+  "nome": "CENTRO TECNOLÓGICO DA MARINHA NO RJ",
+  "n": 621
+ },
+ {
+  "nome": "MUNICÍPIO DE SALETE",
+  "n": 618
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE BALNEÁRIO CAMBORIÚ",
+  "n": 617
+ },
+ {
+  "nome": "MUNICÍPIO DE PERITIBA",
+  "n": 613
+ },
+ {
+  "nome": "MUNICÍPIO DE LAURO MULLER",
+  "n": 613
+ },
+ {
+  "nome": "MUNICÍPIO DE GUATAMBÚ",
+  "n": 612
+ },
+ {
+  "nome": "MUNICÍPIO DE SEARA",
+  "n": 612
+ },
+ {
+  "nome": "MUNICÍPIO DE PETROLÂNDIA",
+  "n": 610
+ },
+ {
+  "nome": "MUNICÍPIO DE BALNEÁRIO PIÇARRAS",
+  "n": 609
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE SÃO BENTO DO SUL",
+  "n": 601
+ },
+ {
+  "nome": "SUPERINT.FEDERAL DE AGRIC.PECUARIA E ABASTEC.",
+  "n": 599
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAUDE DO MUNICIPIO DE PAPANDUVA",
+  "n": 598
+ },
+ {
+  "nome": "Fundo Municipal de Saude de Espirito Santo do Pinhal",
+  "n": 597
+ },
+ {
+  "nome": "MUNICÍPIO DE PAIAL",
+  "n": 595
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAUDE DE PENHA",
+  "n": 594
+ },
+ {
+  "nome": "MUNICÍPIO DE DONA EMMA",
+  "n": 590
+ },
+ {
+  "nome": "SECRETARIA DE ESTADO DE SEGURANÇA PÚBLICA",
+  "n": 588
+ },
+ {
+  "nome": "INSTIT.NAC.DE PESQ.ESPACIAIS-S.J.CAMPOS - MCT",
+  "n": 585
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL DE BAURU/SP",
+  "n": 583
+ },
+ {
+  "nome": "MUNICÍPIO DE BOM JARDIM DA SERRA",
+  "n": 581
+ },
+ {
+  "nome": "B ADM GU N/ER OP C PIPA/7ª BDA INF MTZ",
+  "n": 578
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAUDE DE GOVERNADOR CELSO RAMOS",
+  "n": 569
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAUDE DO MUNICÍPIO DE ITAPOA",
+  "n": 564
+ },
+ {
+  "nome": "MUNICÍPIO DE URUBICI",
+  "n": 560
+ },
+ {
+  "nome": "MUNICÍPIO DE ARABUTÃ",
+  "n": 559
+ },
+ {
+  "nome": "UNIVERSIDADE FEDERAL DE GOIAS-UF/GO",
+  "n": 558
+ },
+ {
+  "nome": "CAMARA MUNICIPAL",
+  "n": 555
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAUDE DE PAULO LOPES",
+  "n": 554
+ },
+ {
+  "nome": "Pref. Mun. Est. Tur. de Santa Fé do Sul",
+  "n": 553
+ },
+ {
+  "nome": "Superintendência Regional da Receita Federal do Brasil da 1ª Região Fiscal",
+  "n": 552
+ },
+ {
+  "nome": "ESCRITóRIO REG OPERAçãO CARRO PIPA/10 RM",
+  "n": 551
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL DE CAPIVARI - SP",
+  "n": 551
+ },
+ {
+  "nome": "HOSPITAL UNIVERSITARIO PROF. EDGARD SANTOS",
+  "n": 549
+ },
+ {
+  "nome": "MUNICÍPIO DE PONTE SERRADA",
+  "n": 548
+ },
+ {
+  "nome": "MUNICÍPIO DE SANTA ROSA DE LIMA",
+  "n": 547
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL ENCRUZILHADA DO SUL",
+  "n": 546
+ },
+ {
+  "nome": "MUNICÍPIO DE MAJOR VIEIRA",
+  "n": 546
+ },
+ {
+  "nome": "MUNICÍPIO DE VITOR MEIRELES",
+  "n": 546
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE FAXINAL DOS GUEDES",
+  "n": 545
+ },
+ {
+  "nome": "MUNICÍPIO DE CAMPOS NOVOS",
+  "n": 539
+ },
+ {
+  "nome": "MUNICIPIO DE ISRAELANDIA - PREFEITURA",
+  "n": 535
+ },
+ {
+  "nome": "TRIBUNAL REGIONAL DO TRABALHO DA 9A.REGIAO",
+  "n": 535
+ },
+ {
+  "nome": "BASE AEREA NAVAL DE SAO PEDRO DA ALDEIA/RJ",
+  "n": 535
+ },
+ {
+  "nome": "MUNICÍPIO DE FREI ROGÉRIO",
+  "n": 533
+ },
+ {
+  "nome": "MUNICÍPIO DE MACIEIRA",
+  "n": 532
+ },
+ {
+  "nome": "COMISSAO NACIONAL DE ENERGIA NUCLEAR",
+  "n": 531
+ },
+ {
+  "nome": "MUNICÍPIO DE NOVA ITABERABA",
+  "n": 529
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE JABORA ",
+  "n": 528
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE RIO DO SUL",
+  "n": 528
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE SÃO PEDRO DE ALCÂNTARA\t",
+  "n": 527
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL DE LIMEIRA",
+  "n": 525
+ },
+ {
+  "nome": "MUNICÍPIO DE AGROLÂNDIA",
+  "n": 525
+ },
+ {
+  "nome": "MUNICÍPIO DE ITÁ",
+  "n": 524
+ },
+ {
+  "nome": "DIVISAO DE COMPRAS",
+  "n": 521
+ },
+ {
+  "nome": "MUNICÍPIO DE ALFREDO WAGNER",
+  "n": 521
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE GUARAMIRIM",
+  "n": 519
+ },
+ {
+  "nome": "UNIVERSIDADE TECNOLOGICA FEDERAL DO PARANA",
+  "n": 512
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAUDE DE IMBITUBA",
+  "n": 509
+ },
+ {
+  "nome": "BATALHAO DE OPERACOES ESPECIAIS DE FN",
+  "n": 507
+ },
+ {
+  "nome": "MUNICÍPIO DE SÃO JOSÉ DO CERRITO",
+  "n": 507
+ },
+ {
+  "nome": "Fundo Municipal de Saúde",
+  "n": 504
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL DE ÁGUAS FRIAS",
+  "n": 504
+ },
+ {
+  "nome": "MUNICÍPIO DE JARAGUÁ DO SUL",
+  "n": 502
+ },
+ {
+  "nome": "SECRETARIA MUNICIPAL DE SAÚDE",
+  "n": 502
+ },
+ {
+  "nome": "MUNICÍPIO DE SANTO AMARO DA IMPERATRIZ",
+  "n": 496
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE ASCURRA",
+  "n": 491
+ },
+ {
+  "nome": "Prefeitura Municipal da Est. Turística de Barra Bonita",
+  "n": 488
+ },
+ {
+  "nome": "MUNICÍPIO DE RIO RUFINO",
+  "n": 487
+ },
+ {
+  "nome": "MUNICÍPIO DE SÃO BONIFÁCIO",
+  "n": 487
+ },
+ {
+  "nome": "MUNICÍPIO DE TIMBÓ GRANDE",
+  "n": 485
+ },
+ {
+  "nome": "DEFENSORIA PUBLICA DA UNIAO",
+  "n": 484
+ },
+ {
+  "nome": "PREFEITURA DO MUNICIPIO DE ARIQUEMES",
+  "n": 482
+ },
+ {
+  "nome": "MUNICÍPIO DE APIÚNA",
+  "n": 482
+ },
+ {
+  "nome": "MUNICIPIO DE CUIABA",
+  "n": 482
+ },
+ {
+  "nome": "Prefeitura",
+  "n": 481
+ },
+ {
+  "nome": "MUNICÍPIO DE COCAL DO SUL",
+  "n": 481
+ },
+ {
+  "nome": "HOSPITAL UNIVERSITÁRIO ONOFRE LOPES",
+  "n": 479
+ },
+ {
+  "nome": "MUNICÍPIO DE ARAQUARI",
+  "n": 477
+ },
+ {
+  "nome": "MUNICÍPIO DE CERRO NEGRO",
+  "n": 475
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL DE DONA INÊS/PB",
+  "n": 473
+ },
+ {
+  "nome": "HOSPITAL UNIVERSITÁRIO DE JUIZ DE FORA",
+  "n": 470
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL MOSSAMEDES",
+  "n": 470
+ },
+ {
+  "nome": "SECRETARIA DE ADMINISTRAÇÃO",
+  "n": 469
+ },
+ {
+  "nome": "FMGM",
+  "n": 468
+ },
+ {
+  "nome": "PREFEITURA MUNICIPAL DE VILA PROPICIO",
+  "n": 468
+ },
+ {
+  "nome": "MUNICÍPIO DE URUPEMA",
+  "n": 467
+ },
+ {
+  "nome": "4 BATALHAO DE ENGENHARIA DE CONSTRUCAO - MEX",
+  "n": 467
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DA SAUDE DO MUNICÍPIO DE GRÃO-PARÁ",
+  "n": 465
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE IRINEÓPOLIS - FMSI",
+  "n": 463
+ },
+ {
+  "nome": "INSTITUTO DE TECNOLOGIA EM IMUNOBIOLOGICOS",
+  "n": 462
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAUDE DE ARAQUARI",
+  "n": 460
+ },
+ {
+  "nome": "TRIBUNAL DE JUSTICA DO ESTADO DE MATO GROSSO",
+  "n": 460
+ },
+ {
+  "nome": "DEPARTAMENTO DE EDUCACAO E CULTURA EXERCITO",
+  "n": 459
+ },
+ {
+  "nome": "MUNICÍPIO DE WITMARSUM",
+  "n": 456
+ },
+ {
+  "nome": "MEC-INSTITUTO DE BIOFISICA DA UF/RJ",
+  "n": 453
+ },
+ {
+  "nome": "MUNICÍPIO DE PEDRAS GRANDES",
+  "n": 453
+ },
+ {
+  "nome": "MUNICÍPIO DE BALNEÁRIO BARRA DO SUL",
+  "n": 446
+ },
+ {
+  "nome": "[P]-FUNDAÇÃO DO PATRIMÔNIO HISTÓRICO E ARTÍSTICO D",
+  "n": 445
+ },
+ {
+  "nome": "MUNICÍPIO DE RODEIO",
+  "n": 444
+ },
+ {
+  "nome": "MUNICÍPIO DE DOUTOR PEDRINHO",
+  "n": 444
+ },
+ {
+  "nome": "ESP-UNESP-FACUL.DE ENGENHARIA-C.ILHA SOLTEIRA",
+  "n": 438
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE SAÚDE DE LINDÓIA DO SUL",
+  "n": 437
+ },
+ {
+  "nome": "MUNICÍPIO DE BOM RETIRO",
+  "n": 436
+ },
+ {
+  "nome": "FUNDO MUNICIPAL DE ASSISTÊNCIA SOCIAL",
+  "n": 431
+ }
+]

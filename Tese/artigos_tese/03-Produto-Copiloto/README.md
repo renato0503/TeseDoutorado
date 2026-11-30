@@ -1,11 +1,11 @@
-# PubliCopilot (Copiloto Algorítmico para Compras Públicas Complexas)
+﻿# PubliCopilot (Copiloto Algorítmico para Compras Públicas Complexas)
 
 [![Status](https://img.shields.io/badge/Status-Produ%C3%A7%C3%A3o-green.svg)]()
 [![Auth](https://img.shields.io/badge/Auth-Firebase_+_JWT-blue.svg)]()
 [![Model](https://img.shields.io/badge/AI-Explainable_(XAI)-purple.svg)]()
 [![ML](https://img.shields.io/badge/ML-Treinado_(PNCP)-orange.svg)]()
 [![Deploy](https://img.shields.io/badge/Deploy-Firebase_Blaze-red.svg)]()
-[![Version](https://img.shields.io/badge/Version-1.3_(19_07_2026)-yellow.svg)]()
+[![Version](https://img.shields.io/badge/Version-3.3_(30_10_2026)-yellow.svg)]()
 
 Bem-vindo ao **PubliCopilot**, o exoesqueleto cognitivo criado para apoiar pregoeiros e gestores públicos na estruturação de **Compras Complexas** (Inovação, TI, ESG).
 
@@ -15,16 +15,16 @@ Desenvolvido como produto empírico da Tese de Doutorado na Fucape Business Scho
 
 Gestores públicos sofrem com o "apagão técnico" ao tentar redigir editais de tecnologia avançada contra um mercado privado oligopolista e hiper-especializado. A insegurança jurídica leva a editais direcionados ou mal formulados, que são sumariamente punidos por Tribunais de Contas ou impugnados pelo mercado.
 
-## Status Atual (v1.3 — 19/07/2026)
+## Status Atual (v3.4 — 17/11/2026)
 
 | Componente | URL/Local | Status |
 |------------|-----------|--------|
-| Front-end (Firebase Hosting) | https://comprapublica.web.app | 🟢 Online |
+| Front-end (Firebase Hosting) | https://publicopiloto.web.app | 🟢 Online |
 | Cloud Function `analisar_minuta` | /api/analisar | 🟢 Deployada |
 | Cloud Function `set_admin_claim` | /set_admin_claim | ⚠️ Pendente deploy |
 | Firebase Authentication | login email/senha + Google | 🟢 Ativo |
 | Firestore Rules (RBAC) | isAdminByClaim / isOwner | 🟢 Ativo |
-| 11 Modelos ML (.pkl) | functions/models/saved/ | 🟢 27,35 MB |
+| 18 artefatos de ML + JSON | functions/models/saved/ | 🟢 ~18 MB |
 
 ## Como Funciona (XAI + Design Science Research)
 
@@ -32,20 +32,23 @@ Ao submeter a minuta do Edital (texto via textarea), o backend Python passa o te
 
 1. **NLP/Regex (16 padrões):** Identifica cláusulas contratuais obrigatórias (Lei 14.133/2021) → cláusulas + lacunas.
 2. **TF-IDF + Isolation Forest:** Vetoriza o objeto em 500 features e detecta anomalias contra 15.000 contratos do PNCP.
-3. **Random Forest (11 features):** Prediz risco com modelo treinado em 100.000 contratos PNCP.
+3. **Random Forest (32 features):** Prediz risco com modelo treinado em 100.000 contratos PNCP.
 4. **SHAP TreeExplainer:** Explica qual feature mais contribuiu para o score, garantindo transparência.
 5. **Contrafactuais normativos:** Recomendações de ajustes com fundamentação jurídica.
 
-**Métricas oficiais (Modelo B em produção, pós-remediação metodológica de 18/07/2026):**
-- **Acurácia:** 93,36%
-- **AUC-ROC:** 90,83%
-- **F1-Score:** 26,39% (reflete desbalanceamento de classes: 1,99% positivos)
+**Métricas oficiais (v3.4, 17/11/2026):**
+- **Acurácia (limiar 19,5%):** 97,72%
+- **AUC-ROC:** 95,59%
+- **PR-AUC:** 46,25%
+- **F1-Score:** 48,59% (precisão 47,15%; recall 50,12%; 2,15% de positivos)
+- **Brier calibrado:** 0,0148
+- **Validação temporal (AUC / F1):** 87,12% / 22,04%
 
-> Nota: A acurácia isolada é métrica enganosa em problemas com classes desbalanceadas. Um classificador trivial que sempre prediz "sem evento" obteria ~98% de acurácia. AUC-ROC e F1-Score oferecem visão complementar da qualidade discriminante.
+> Nota: A acurácia isolada é métrica enganosa em problemas com classes desbalanceadas. Um classificador trivial que sempre prediz "sem evento" obteria ~97,9% de acurácia. AUC-ROC, PR-AUC e F1 oferecem visão complementar da qualidade discriminante.
 
-## Sistema de Autenticação (v1.3)
+## Sistema de Autenticação (v3.4)
 
-O PubliCopilot v1.3 implementa **autenticação obrigatória** com Firebase Authentication:
+O PubliCopilot v3.4 implementa **autenticação obrigatória** com Firebase Authentication:
 
 ### Fluxo de Cadastro
 1. Usuário clica em **"Solicitar Acesso"** no header da landing page.
@@ -73,23 +76,20 @@ A função `_validar_token_firebase()` valida o token usando `firebase-admin` SD
 
 Para desenvolvimento local, defina `SKIP_AUTH=1` para bypassar a validação.
 
-## Planos (Freemium)
+## Modelo de acesso e uso
 
-### Versão Gratuita (Comunidade)
-- 3 análises por sessão
-- Score Geral de Risco com ML real
-- Detecção de lacunas contratuais
-- Cláusulas detectadas + recomendações
+### Uso acadêmico e institucional
+- Código-fonte aberto sob licença MIT.
+- Autenticação obrigatória e controle de acesso por papel (RBAC).
+- Análise de minutas com ML real, detecção de lacunas e explicações SHAP.
+- Documentação técnica e protocolo de avaliação com especialistas disponíveis no repositório.
 
-### Versão Premium / Consultoria Privada
-- Análises ilimitadas
-- **Sugestões de reescrita** de cláusulas problemáticas
-- Relatório de Auditoria Completo (download .txt)
-- Parecer técnico de defesa assinado
+### Uso em produção
+- A aplicação é operada em ambiente institucional, com limites de uso e trilha de auditoria.
+- A adoção por órgãos públicos é acompanhada de treinamento e de revisão humana obrigatória.
+- O artefato é um apoio à decisão: não substitui o parecer jurídico nem a autoridade do gestor.
 
-**Fale com a Consultoria Renato Rosa** e transforme sua licitação de risco em uma contratação de sucesso.
-
-## Arquitetura (v1.3 — Firebase)
+## Arquitetura (v3.4 — Firebase)
 
 ```
 PubliCopilot/
@@ -110,7 +110,7 @@ PubliCopilot/
 └── functions/                         # BACK-END
     ├── main.py                        # analisar_minuta + set_admin_claim
     ├── requirements.txt               # scikit-learn==1.9.0 + firebase-admin
-    └── models/                       # 11 modelos ML (27,35 MB)
+    └── models/                       # 18 artefatos de ML (~18 MB)
         ├── preprocessor.py            # 16 regex, lacunas, scoring
         ├── risk_engine.py             # RF + SHAP + contrafactuais
         ├── anomaly_detector.py        # TF-IDF + Isolation Forest
@@ -138,7 +138,7 @@ PubliCopilot/
 ## Como Acessar
 
 ### Produção (Firebase)
-Acesse: **https://comprapublica.web.app**
+Acesse: **https://publicopiloto.web.app**
 
 1. Clique em **"Solicitar Acesso"** ou **"Entrar"** no header.
 2. Faça login com Google ou email/senha.
@@ -168,11 +168,11 @@ cd PubliCopilot/functions
 python -m pytest ../tests/test_models.py -v
 ```
 
-## Modelos Treinados (11 arquivos .pkl)
+## Modelos Treinados (9 arquivos .pkl + 2 JSON)
 
 | Modelo | Tamanho | Função |
 |--------|---------|--------|
-| `random_forest.pkl` | 11,9 MB | Predição de risco (11 features, 100 árvores) |
+| `random_forest.pkl` | 14,3 MB | Predição de risco (32 features, 120 árvores) |
 | `shap_explainer.pkl` | 15,3 MB | Explicabilidade SHAP |
 | `isolation_forest.pkl` | 761 KB | Detecção de anomalias (100 árvores) |
 | `scaler.pkl` | 0,9 KB | Normalização de features |
@@ -184,14 +184,14 @@ python -m pytest ../tests/test_models.py -v
 | `counterfactual_templates.json` | 2 KB | Templates de contrafactuais |
 | `metricas.json` | 3 KB | Métricas do modelo em produção |
 
-**Total:** 27,35 MB (após limpeza de 4 arquivos duplicados em 19/07/2026).
+**Total:** ~18 MB (modelo calibrado; o `shap_explainer.pkl` é construído no runtime).
 
 ## Como o Admin é Configurado
 
-1. Abra o Firebase Console: https://console.firebase.google.com/project/publicopilot-aa662/authentication/users
+1. Abra o Firebase Console: https://console.firebase.google.com/project/publicopiloto/authentication/users
 2. Crie o usuário `gestor.renatorosa@gmail.com` ou use um já existente.
 3. Copie o **UID** (no exemplo: `0RezM8WDtqVp4Od3TMYNMKESPye2`).
-4. Abra https://comprapublica.web.app e faça login com o admin.
+4. Abra https://publicopiloto.web.app e faça login com o admin.
 5. Abra o Console do navegador (F12) e execute:
    ```javascript
    await setAdminClaim('0RezM8WDtqVp4Od3TMYNMKESPye2', true, 'SuaSenhaSecreta')
@@ -204,16 +204,16 @@ python -m pytest ../tests/test_models.py -v
 ```bash
 # Front-end
 cd PubliCopilot
-firebase deploy --only hosting --project publicopilot-aa662
+firebase deploy --only hosting --project publicopiloto
 
 # Backend (Cloud Functions)
-firebase deploy --only functions --project publicopilot-aa662
+firebase deploy --only functions --project publicopiloto
 
 # Firestore Rules
-firebase deploy --only firestore:rules --project publicopilot-aa662
+firebase deploy --only firestore:rules --project publicopiloto
 
 # Tudo
-firebase deploy --project publicopilot-aa662
+firebase deploy --project publicopiloto
 ```
 
 ## Versões do Artefato
@@ -222,7 +222,7 @@ firebase deploy --project publicopilot-aa662
 |--------|-------|-----------|--------|
 | `Copiloto/modulo_*` | Repo raiz | Protótipos HTML estáticos (referência de design) | Legado |
 | `Tese/03-Produto-Copiloto/` | Local | MVP Streamlit (referência acadêmica) | Documentação |
-| `PubliCopilot/` | Firebase | **Deploy v1.3 com auth + ML real** | 🟢 Produção |
+| `PubliCopilot/` | Firebase | **Deploy v3.4 com auth + ML real** | 🟢 Produção |
 
 ## Documentação Adicional
 

@@ -1,11 +1,11 @@
 {
-  "data_treinamento": "2026-07-18T12:28:33.679900",
+  "data_treinamento": "2026-10-26T14:58:59.149700",
   "target_tipo": "observavel_ex_post",
   "registros_total": 100000,
   "target_distribuicao": {
-    "positivos": 1990,
-    "negativos": 98010,
-    "pct_positivos": 1.99
+    "positivos": 2479,
+    "negativos": 97521,
+    "pct_positivos": 2.48
   },
   "modelo_A_sem_vigencia": {
     "features": [
@@ -19,20 +19,70 @@
       "if_is_anomaly",
       "interacao_if_valor"
     ],
-    "acuracia": 0.918,
-    "auc_roc": 0.8893,
-    "f1_score": 0.2344,
+    "acuracia": 0.9167,
+    "auc_roc": 0.9126,
+    "f1_score": 0.2851,
     "feature_importance_gini": {
-      "objeto_palavras": 0.1133,
-      "complexidade_lexica": 0.0849,
-      "score_tecnico": 0.0025,
-      "valor_log": 0.1764,
-      "uf_encoded": 0.1845,
-      "tipo_encoded": 0.1823,
-      "if_anomaly_score": 0.0999,
-      "if_is_anomaly": 0.0043,
-      "interacao_if_valor": 0.152
+      "objeto_palavras": 0.1022,
+      "complexidade_lexica": 0.0983,
+      "score_tecnico": 0.0027,
+      "valor_log": 0.1615,
+      "uf_encoded": 0.1975,
+      "tipo_encoded": 0.1748,
+      "if_anomaly_score": 0.1027,
+      "if_is_anomaly": 0.0031,
+      "interacao_if_valor": 0.1573
     }
+  },
+  "baselines_comparativos": {
+    "nota": "Todos os modelos avaliados no MESMO split (20% de teste, seed 42).",
+    "modelos": [
+      {
+        "modelo": "RF Integrado (11 vars)",
+        "descricao": "Random Forest com vigencia e interacoes do Isolation Forest",
+        "auc_roc": 0.9309,
+        "acuracia": 0.9262,
+        "precisao": 0.2033,
+        "recall": 0.6774,
+        "f1_score": 0.3127
+      },
+      {
+        "modelo": "RF sem IF (9 vars)",
+        "descricao": "Random Forest sem as features de anomalia textual",
+        "auc_roc": 0.9126,
+        "acuracia": 0.9167,
+        "precisao": 0.1811,
+        "recall": 0.6694,
+        "f1_score": 0.2851
+      },
+      {
+        "modelo": "Arvore Decisao",
+        "descricao": "Arvore de decisao com profundidade maxima 20",
+        "auc_roc": 0.7951,
+        "acuracia": 0.9079,
+        "precisao": 0.1621,
+        "recall": 0.6512,
+        "f1_score": 0.2595
+      },
+      {
+        "modelo": "Regressao Logistica",
+        "descricao": "Regressao logistica com pesos de classe balanceados",
+        "auc_roc": 0.8035,
+        "acuracia": 0.7192,
+        "precisao": 0.0657,
+        "recall": 0.7802,
+        "f1_score": 0.1211
+      },
+      {
+        "modelo": "Dummy (majoritario)",
+        "descricao": "Classificador que sempre prediz a classe majoritaria",
+        "auc_roc": 0.5,
+        "acuracia": 0.9752,
+        "precisao": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      }
+    ]
   },
   "modelo_B_com_vigencia": {
     "features": [
@@ -48,34 +98,34 @@
       "interacao_if_valor",
       "interacao_if_vigencia"
     ],
-    "acuracia": 0.9336,
-    "auc_roc": 0.9083,
-    "f1_score": 0.2639,
+    "acuracia": 0.9262,
+    "auc_roc": 0.9309,
+    "f1_score": 0.3127,
     "feature_importance_gini": {
-      "objeto_palavras": 0.0912,
-      "complexidade_lexica": 0.0652,
+      "objeto_palavras": 0.066,
+      "complexidade_lexica": 0.0735,
       "score_tecnico": 0.0017,
-      "valor_log": 0.1475,
-      "uf_encoded": 0.1375,
-      "tipo_encoded": 0.1462,
-      "vigencia_log": 0.1096,
-      "if_anomaly_score": 0.0657,
-      "if_is_anomaly": 0.0032,
-      "interacao_if_valor": 0.1214,
-      "interacao_if_vigencia": 0.1107
+      "valor_log": 0.1212,
+      "uf_encoded": 0.1511,
+      "tipo_encoded": 0.1328,
+      "vigencia_log": 0.1167,
+      "if_anomaly_score": 0.0737,
+      "if_is_anomaly": 0.0022,
+      "interacao_if_valor": 0.1215,
+      "interacao_if_vigencia": 0.1396
     },
     "feature_importance_shap": {
-      "objeto_palavras": 6.33,
-      "complexidade_lexica": 4.36,
-      "score_tecnico": 0.27,
-      "valor_log": 11.31,
-      "uf_encoded": 20.91,
-      "tipo_encoded": 20.77,
-      "vigencia_log": 14.4,
-      "if_anomaly_score": 4.33,
-      "if_is_anomaly": 0.45,
-      "interacao_if_valor": 6.89,
-      "interacao_if_vigencia": 9.98
+      "objeto_palavras": 5.81,
+      "complexidade_lexica": 4.34,
+      "score_tecnico": 0.35,
+      "valor_log": 7.72,
+      "uf_encoded": 22.47,
+      "tipo_encoded": 22.15,
+      "vigencia_log": 14.36,
+      "if_anomaly_score": 5.86,
+      "if_is_anomaly": 0.77,
+      "interacao_if_valor": 6.44,
+      "interacao_if_vigencia": 9.72
     }
   }
 }

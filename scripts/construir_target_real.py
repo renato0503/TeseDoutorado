@@ -17,17 +17,21 @@ Saida:
   dados/processed/pncp_target_real.csv  (~100k linhas amostradas)
   dados/processed/target_distribution.json
 """
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import DATA_DIR, DATA_RAW_DIR
 
 import pandas as pd
 import numpy as np
-from pathlib import Path
 from datetime import datetime
 import json
 
 RANDOM_SEED = 42
 SAMPLE_SIZE = 100000
-RAW_DIR = Path(r"C:\Users\Renato\Documents\Doutorado\dados\pncp_raw\contratos")
-OUT_DIR = Path(r"C:\Users\Renato\Documents\Doutorado\dados\processed")
+RAW_DIR = DATA_RAW_DIR / "contratos"
+OUT_DIR = DATA_DIR
 OUT_DIR.mkdir(exist_ok=True)
 
 print("=" * 60)

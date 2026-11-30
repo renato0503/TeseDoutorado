@@ -23,7 +23,7 @@
 
   <rect width="800" height="500" fill="url(#bg-grad)"/>
 
-  <text x="400" y="35" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">Métricas do Modelo B em Produção (v1.3)</text>
+  <text x="400" y="35" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">Métricas do Modelo B em Produção (v3.3)</text>
   <text x="400" y="55" text-anchor="middle" font-size="11" fill="#94a3b8">Random Forest + SHAP · 11 features · 100.000 contratos PNCP · Validação 5-Fold</text>
 
   <!-- KPI Cards -->
@@ -32,16 +32,16 @@
     <g transform="translate(0, 0)">
       <rect width="220" height="140" rx="12" fill="url(#card-grad)" stroke="#10b981" stroke-width="2" filter="url(#glow)"/>
       <text x="110" y="30" text-anchor="middle" font-size="10" font-weight="600" fill="#10b981">ACURÁCIA</text>
-      <text x="110" y="70" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">93,36%</text>
+      <text x="110" y="70" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">92,62%</text>
       <text x="110" y="105" text-anchor="middle" font-size="9" fill="#94a3b8">Reportada com ressalva</text>
-      <text x="110" y="120" text-anchor="middle" font-size="9" fill="#94a3b8">(desbalanceamento 1,99%)</text>
+      <text x="110" y="120" text-anchor="middle" font-size="9" fill="#94a3b8">(desbalanceamento 2,48%)</text>
     </g>
 
     <!-- AUC-ROC -->
     <g transform="translate(240, 0)">
       <rect width="220" height="140" rx="12" fill="url(#card-grad)" stroke="#3b82f6" stroke-width="2" filter="url(#glow)"/>
       <text x="110" y="30" text-anchor="middle" font-size="10" font-weight="600" fill="#3b82f6">AUC-ROC</text>
-      <text x="110" y="70" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">90,83%</text>
+      <text x="110" y="70" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">93,10%</text>
       <text x="110" y="105" text-anchor="middle" font-size="9" fill="#94a3b8">Poder discriminante</text>
       <text x="110" y="120" text-anchor="middle" font-size="9" fill="#94a3b8">do modelo</text>
     </g>
@@ -50,9 +50,9 @@
     <g transform="translate(480, 0)">
       <rect width="220" height="140" rx="12" fill="url(#card-grad)" stroke="#f59e0b" stroke-width="2" filter="url(#glow)"/>
       <text x="110" y="30" text-anchor="middle" font-size="10" font-weight="600" fill="#f59e0b">F1-SCORE</text>
-      <text x="110" y="70" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">26,39%</text>
+      <text x="110" y="70" text-anchor="middle" font-size="36" font-weight="800" fill="#fff">31,27%</text>
       <text x="110" y="105" text-anchor="middle" font-size="9" fill="#94a3b8">Reflete desbalanceamento</text>
-      <text x="110" y="120" text-anchor="middle" font-size="9" fill="#94a3b8">(1,99% positivos)</text>
+      <text x="110" y="120" text-anchor="middle" font-size="9" fill="#94a3b8">(2,48% positivos)</text>
     </g>
   </g>
 
@@ -67,7 +67,7 @@
       <rect x="0" y="0" width="700" height="30" fill="#334155" rx="4"/>
       <text x="80" y="20" text-anchor="middle" font-weight="700">Métrica</text>
       <text x="200" y="20" text-anchor="middle" font-weight="700">v1.0 (Data Leakage)</text>
-      <text x="380" y="20" text-anchor="middle" font-weight="700">v1.3 (Produção)</text>
+      <text x="380" y="20" text-anchor="middle" font-weight="700">v3.3 (Produção)</text>
       <text x="540" y="20" text-anchor="middle" font-weight="700">Status</text>
     </g>
 
@@ -75,21 +75,21 @@
     <g transform="translate(40, 95)" font-size="10">
       <text x="80" y="0" text-anchor="middle" fill="#e2e8f0">Acurácia</text>
       <text x="200" y="0" text-anchor="middle" fill="#f87171">98,27%</text>
-      <text x="380" y="0" text-anchor="middle" fill="#34d399">93,36%</text>
+      <text x="380" y="0" text-anchor="middle" fill="#34d399">92,62%</text>
       <text x="540" y="0" text-anchor="middle" fill="#f59e0b">⚠️ Corrigida</text>
     </g>
 
     <g transform="translate(40, 125)" font-size="10">
       <text x="80" y="0" text-anchor="middle" fill="#e2e8f0">AUC-ROC</text>
       <text x="200" y="0" text-anchor="middle" fill="#f87171">98,97%</text>
-      <text x="380" y="0" text-anchor="middle" fill="#34d399">90,83%</text>
+      <text x="380" y="0" text-anchor="middle" fill="#34d399">93,10%</text>
       <text x="540" y="0" text-anchor="middle" fill="#f59e0b">⚠️ Corrigida</text>
     </g>
 
     <g transform="translate(40, 155)" font-size="10">
       <text x="80" y="0" text-anchor="middle" fill="#e2e8f0">F1-Score</text>
       <text x="200" y="0" text-anchor="middle" fill="#f87171">95,22%</text>
-      <text x="380" y="0" text-anchor="middle" fill="#34d399">26,39%</text>
+      <text x="380" y="0" text-anchor="middle" fill="#34d399">31,27%</text>
       <text x="540" y="0" text-anchor="middle" fill="#10b981">✅ Realista</text>
     </g>
 
@@ -107,5 +107,5 @@
     <text x="120" y="0" font-size="9" fill="#94a3b8">Latência mediana ~1,5s (warm) | P95 ~2,0s | Modelos: 11 .pkl (27,35 MB) | Features TF-IDF: 500 | Treino: 100k PNCP (censitário 2021-2024) | CV 5-Fold executado 10/07/2026</text>
   </g>
 
-  <text x="400" y="495" text-anchor="middle" font-size="10" fill="#64748b" font-style="italic">Fonte: PubliCopilot v1.3 · Métricas oficiais após remediação data leakage (18/07/2026)</text>
+  <text x="400" y="495" text-anchor="middle" font-size="10" fill="#64748b" font-style="italic">Fonte: PubliCopilot v3.3 · Métricas oficiais após remediação data leakage (18/07/2026)</text>
 </svg>

@@ -74,5 +74,5 @@
     <text x="120" y="48" font-size="10" fill="#64748b">Total de lacunas: 5 | Percentual de cobertura: 78% | Recomendações: 2 cláusulas críticas</text>
   </g>
 
-  <text x="400" y="435" text-anchor="middle" font-size="10" fill="#64748b" font-style="italic">Fonte: PubliCopilot v1.3 · Análise automática baseada em regras e ML</text>
+  <text x="400" y="435" text-anchor="middle" font-size="10" fill="#64748b" font-style="italic">Fonte: PubliCopilot v3.3 · Análise automática baseada em regras e ML</text>
 </svg>

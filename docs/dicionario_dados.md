@@ -286,7 +286,7 @@ Este documento consolida o mapeamento completo das necessidades de dados para os
 | **How** | API Semantic Scholar/OpenAlex + export .bib + VOSviewer |
 | **How much** | Estimativa: 200-500 artigos (após filtro PRISMA) |
 
-**Features necessárias:** `titulo`, `abstract`, `autores`, `ano`, `citacoes`, `keywords`, `期刊`, `tipo_estudo`
+**Features necessárias:** `titulo`, `abstract`, `autores`, `ano`, `citacoes`, `keywords`, `periodico`, `tipo_estudo`
 
 ---
 

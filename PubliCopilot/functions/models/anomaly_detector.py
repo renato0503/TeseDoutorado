@@ -15,6 +15,7 @@ References:
 
 import logging
 import numpy as np
+from models.feature_utils import extrair_objeto
 from models.model_loader import get_vectorizer, get_isolation_forest, modelos_disponiveis
 
 logger = logging.getLogger(__name__)
@@ -32,30 +33,12 @@ def _carregar():
 
 
 def _extrair_objeto(texto):
-    """Extrai a secao do objeto do texto completo do edital.
+    """Compatibilidade: delega para o extrator compartilhado.
 
-    Sprint 5: Corrige o domain mismatch — o TF-IDF foi treinado em objetos
-    de contratos (media de 15-30 palavras), nao em textos completos de editais.
-    Esta funcao isola o trecho relevante antes de passar ao vetorizador.
-
-    Args:
-        texto: Texto completo da minuta ou edital.
-
-    Returns:
-        String com o trecho do objeto (primeiras 500 palavras se nao encontrar).
+    O extrator vive em models.feature_utils para que treino e inferencia
+    usem exatamente o mesmo recorte do objeto.
     """
-    import re
-    texto_lower = texto.lower()
-    padrao = r"(?:do\s+objeto|objeto\s*:|objeto\s*da|objeto\s*do)(.*?)(?:da\s+fundamenta|do\s+prazo|da\s+vigencia|da\s+habilita|dos\s+criterios|das\s+condicoes|$)"
-    match = re.search(padrao, texto_lower, re.DOTALL)
-    if match:
-        objeto = match.group(1).strip()
-        if len(objeto.split()) >= 3:
-            return objeto[:3000]
-    palavras = texto.split()
-    if len(palavras) > 500:
-        return " ".join(palavras[:500])
-    return texto
+    return extrair_objeto(texto)
 
 
 def detectar_anomalia(texto):

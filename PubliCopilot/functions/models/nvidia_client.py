@@ -1,10 +1,15 @@
 import json
 import os
+import re
 import requests
 
 NVIDIA_API_KEY = os.environ.get("NVIDIA_API_KEY", "")
 NVIDIA_API_URL = "https://integrate.api.nvidia.com/v1/chat/completions"
-MODEL = "meta/llama-3.3-70b-instruct"
+# Modelo configuravel. O padrao anterior (meta/llama-3.3-70b-instruct) foi
+# descontinuado pela NVIDIA em 26/08/2026 e passa a responder HTTP 410.
+NVIDIA_MODEL = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-bolt-e4b")
+MODEL = NVIDIA_MODEL
+REQUEST_TIMEOUT = int(os.environ.get("NVIDIA_TIMEOUT", "180"))
 
 SYSTEM_PROMPT = """Voce e um assistente especializado em contratacao publica brasileira, com expertise na Lei 14.133/2021 (Nova Lei de Licitacoes), Lei Complementar 182/2021 (Marco Legal das Startups), Lei 13.709/2018 (LGPD) e na Teoria dos Custos de Transacao (Williamson, 1985).
 
@@ -35,11 +40,12 @@ def _chamar_nvidia(mensagens, temperatura=0.2, max_tokens=4096):
         "top_p": 0.95,
     }
     try:
-        resp = requests.post(NVIDIA_API_URL, headers=headers, json=payload, timeout=120)
+        resp = requests.post(NVIDIA_API_URL, headers=headers, json=payload, timeout=REQUEST_TIMEOUT)
         resp.raise_for_status()
         data = resp.json()
         return data["choices"][0]["message"]["content"]
-    except Exception:
+    except Exception as e:
+        print(f"[nvidia_client] falha ao chamar {MODEL}: {type(e).__name__}: {e}", flush=True)
         return None
 
 
@@ -114,9 +120,51 @@ Responda EXATAMENTE neste formato JSON:
 
 
 def _extrair_json(texto):
-    try:
-        inicio = texto.index("{")
-        fim = texto.rindex("}") + 1
-        return json.loads(texto[inicio:fim])
-    except (ValueError, json.JSONDecodeError):
+    """Extrai o objeto JSON da resposta do modelo.
+
+    Modelos de chat frequentemente Involucram o JSON em cercas de markdown
+    (```json ... ```) ou o precedem com texto explicativo. A extracao aqui
+    remove as cercas, isola o bloco JSON e, em ultimo caso, faz o
+    balanceamento de chaves para recuperar um objeto truncado.
+    """
+    if not texto:
         return None
+    limpo = texto.strip()
+
+    # remove cercas de markdown
+    limpo = re.sub(r"^```(?:json)?\s*", "", limpo, flags=re.IGNORECASE)
+    limpo = re.sub(r"\s*```$", "", limpo)
+
+    try:
+        return json.loads(limpo)
+    except (ValueError, json.JSONDecodeError):
+        pass
+
+    inicio = limpo.find("{")
+    fim = limpo.rfind("}")
+    if inicio != -1 and fim > inicio:
+        trecho = limpo[inicio:fim + 1]
+        try:
+            return json.loads(trecho)
+        except (ValueError, json.JSONDecodeError):
+            pass
+        # balanceamento de chaves
+        pilha = []
+        for i, ch in enumerate(trecho):
+            if ch == "{":
+                pilha.append("}")
+            elif ch == "}":
+                if pilha:
+                    pilha.pop()
+                if not pilha:
+                    try:
+                        return json.loads(trecho[:i + 1])
+                    except (ValueError, json.JSONDecodeError):
+                        break
+        # resposta truncada: fecha as chaves abertas e tenta de novo
+        if pilha:
+            try:
+                return json.loads(trecho + "".join(reversed(pilha)))
+            except (ValueError, json.JSONDecodeError):
+                pass
+    return None

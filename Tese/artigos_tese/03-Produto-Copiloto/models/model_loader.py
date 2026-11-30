@@ -59,19 +59,19 @@ def get_isolation_forest():
 def get_random_forest():
     """Retorna o RandomForestClassifier treinado (100 arvores, 11 features, 100k contratos).
 
-    Metricas: acuracia 93.36%, AUC-ROC 90.83%, F1 26.39%.
+    Metricas: acuracia 92.62%, AUC-ROC 93.10%, F1 31.27%.
     """
     return _carregar_pickle("random_forest.pkl")
 
 
 def get_label_encoder_uf():
     """Retorna o LabelEncoder para UF do fornecedor/orgao."""
-    return _carregar_pickle("label_encoder_uf.pkl")
+    return _carregar_pickle("encoder_uf.pkl") or _carregar_pickle("label_encoder_uf.pkl")
 
 
 def get_label_encoder_tipo():
     """Retorna o LabelEncoder para tipo de contrato."""
-    return _carregar_pickle("label_encoder_tipo.pkl")
+    return _carregar_pickle("encoder_tipo.pkl") or _carregar_pickle("label_encoder_tipo.pkl")
 
 
 def get_feature_columns():

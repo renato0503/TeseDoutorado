@@ -1,0 +1,367 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>TCLE — Avaliação do PubliCopilot com especialistas da SESP/MT</title>
+    <base href="./">
+    <link rel="stylesheet" href="../../css/style_academico.css">
+    <style>
+        body { line-height: 1.6; }
+        .paper-page {
+            max-width: 800px;
+            margin: 20px auto;
+            background: #fff;
+            padding: 2.5cm 2.2cm;
+            box-shadow: 0 2px 12px rgba(0,0,0,.08);
+        }
+        @media print {
+            body { background: #fff; }
+            .paper-page { box-shadow: none; margin: 0; max-width: none; padding: 0; }
+            .no-print { display: none !important; }
+            .page-break { page-break-before: always; }
+        }
+        h1.paper-title { font-size: 14pt; line-height: 1.4; margin: 0 0 0.3cm 0; }
+        .subtitle { text-align: center; font-size: 11pt; font-style: italic; margin: 0 0 1cm 0; }
+        .doc-meta { width: 100%; font-size: 10pt; margin-bottom: 0.8cm; }
+        .doc-meta td { border: none; padding: 2px 6px 2px 0; text-align: left; font-size: 10pt; line-height: 1.4; }
+        .doc-meta td.label { font-weight: bold; width: 32%; }
+        h2 { font-size: 12pt; margin: 0.9cm 0 0.3cm 0; }
+        h3 { font-size: 11pt; margin: 0.6cm 0 0.2cm 0; text-transform: none; }
+        p, li, td, th { text-align: justify; }
+        p { text-indent: 1.27cm; margin: 0 0 0.35cm 0; line-height: 1.6; }
+        p.no-indent { text-indent: 0; }
+        ul, ol { margin: 0.3cm 0 0.4cm 0.9cm; padding-left: 0.6cm; }
+        li { margin-bottom: 0.2cm; line-height: 1.6; }
+        .highlight {
+            background: #f7f9fb;
+            border-left: 4px solid #1a1a2e;
+            padding: 10px 14px;
+            margin: 0.4cm 0 0.5cm 0;
+            font-size: 11pt;
+        }
+        .highlight p { text-indent: 0; margin-bottom: 0.2cm; }
+        .highlight p:last-child { margin-bottom: 0; }
+        .consent-item { display: flex; gap: 10px; margin-bottom: 0.35cm; align-items: flex-start; }
+        .consent-item .box {
+            width: 14px; height: 14px; border: 1.5px solid #333; flex: 0 0 14px;
+            margin-top: 4px; background: #fff;
+        }
+        .consent-item span { flex: 1; }
+        table { font-size: 10.5pt; }
+        td, th { text-align: left; }
+        .sig-block { margin-top: 1.4cm; page-break-inside: avoid; page-break-before: always; }
+        .sig-line { border-top: 1px solid #000; width: 320px; margin: 0 auto 0.2cm auto; padding-top: 0.25cm; text-align: center; font-size: 10pt; }
+        .sig-table { width: 100%; border-collapse: collapse; margin-top: 1.2cm; }
+        .sig-table td { border: none; padding: 0 0.4cm; vertical-align: top; }
+        .footer-note { margin-top: 1.2cm; padding-top: 0.4cm; border-top: 0.5px solid #ccc; font-size: 9.5pt; color: #555; }
+        .annex-title { page-break-before: always; }
+        .no-print .btn-print {
+            background: #1a1a2e; color: #fff; border: none; padding: 10px 18px;
+            border-radius: 6px; cursor: pointer; font-size: 13px; font-family: inherit;
+        }
+        .no-print { margin: 20px auto; max-width: 800px; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="no-print">
+    <button onclick="window.print()" class="btn-print">Imprimir / Salvar PDF</button>
+</div>
+
+<div class="paper-page">
+
+    <h1 class="paper-title">TERMO DE CONSENTIMENTO LIVRE E ESCLARECIDO</h1>
+    <p class="subtitle">Avaliação do Copiloto Algorítmico (PubliCopilot) por especialistas em compras públicas — parceria de pesquisa entre a Fucape Business School e a Secretaria de Estado de Segurança Pública de Mato Grosso (SESP/MT)</p>
+
+    <table class="doc-meta" data-widths="5.5,10.5">
+        <tr>
+            <td class="label">Pesquisador responsável:</td>
+            <td>Renato de Oliveira Rosa</td>
+        </tr>
+        <tr>
+            <td class="label">Instituição de pesquisa:</td>
+            <td>Fucape Business School — Programa de Doutorado Profissional em Ciências Contábeis e Administração</td>
+        </tr>
+        <tr>
+            <td class="label">Orientador:</td>
+            <td>Prof. Dr. Olavo Venturim Caldas</td>
+        </tr>
+        <tr>
+            <td class="label">Instituição parceira:</td>
+            <td>Secretaria de Estado de Segurança Pública de Mato Grosso (SESP/MT)</td>
+        </tr>
+        <tr>
+            <td class="label">Contato do pesquisador:</td>
+            <td>gestor.renatorosa@gmail.com</td>
+        </tr>
+        <tr>
+            <td class="label">Data e local de assinatura:</td>
+            <td>_____ de ____________________ de 2026, em ______________________________ / MT</td>
+        </tr>
+        <tr>
+            <td class="label">Versão do documento:</td>
+            <td>1.0 — 09/11/2026</td>
+        </tr>
+    </table>
+
+    <div class="highlight">
+        <p><strong>Você está sendo convidado(a) a participar de uma pesquisa acadêmica.</strong> Este documento explica, em linguagem clara, o que a pesquisa envolve, quais dados serão coletados, como serão tratados, quais são os riscos e os benefícios e como você pode exercer seus direitos. Sua participação é <strong>voluntária</strong> e você pode desistir a qualquer momento, sem qualquer penalidade ou prejuízo. Leia com atenção antes de assinar.</p>
+    </div>
+
+    <h2>1. Identificação da pesquisa</h2>
+    <p>Esta pesquisa integra o projeto de doutorado intitulado <strong>“Copiloto Algorítmico para Compras Públicas Complexas: um artefato de apoio à decisão para redução de assimetrias na contratação de inovação e sustentabilidade”</strong>, desenvolvido no Programa de Doutorado Profissional em Ciências Contábeis e Administração da Fucape Business School, sob a orientação do Prof. Dr. Olavo Venturim Caldas.</p>
+    <p>A pesquisa segue o paradigma de <strong>Design Science Research (DSR)</strong> (Peffers et al., 2007), que consiste na construção de um artefato tecnológico e em sua avaliação sistemática junto a usuários reais. O artefato, denominado <strong>PubliCopilot</strong>, é uma aplicação web que auxilia o agente de contratação na elaboração de editais de compras públicas complexas — de inovação, de tecnologia da informação e de sustentabilidade — por meio da detecção de lacunas contratuais, da estimativa de risco e da explicabilidade algorítmica (XAI).</p>
+    <p>O modelo preditivo que sustenta o artefato foi treinado com <strong>100.000 contratos públicos do Portal Nacional de Contratações Públicas (PNCP)</strong> e apresenta acurácia registrada de 97,72% (limiar de 19,5%) e AUC-ROC de 95,59%. A ferramenta é explicável: apresenta os fatores que mais influenciaram cada estimativa (valores SHAP) e oferece recomendações fundamentadas na Lei nº 14.133/2021 (Lei de Licitações e Contratos Administrativos), na Lei Complementar nº 182/2021 (Marco Legal das Startups) e na Lei nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais — LGPD).</p>
+
+    <h2>2. Por que a participação da SESP/MT é importante</h2>
+    <p>Uma das conclusões do diagnóstico empírico da tese (primeiro entregável, com base na análise de 100.000 contratos do PNCP) é que o desempenho das contratações complexas não se explica apenas pela complexidade do objeto, mas também por fatores estruturais que afetam a <strong>capacidade de formulação técnica</strong> das unidades compradoras — em especial a composição das equipes, o volume de contratações e a rotatividade dos servidores. A Secretaria de Estado de Segurança Pública de Mato Grosso reúne características especialmente relevantes para esse debate: realiza compras de grande complexidade em áreas sensíveis (equipamentos de segurança, sistemas de informação, serviços de inteligência, itens de infraestrutura e de sustentabilidade).</p>
+    <p>A participação de especialistas da SESP/MT permite que a avaliação do artefato incida sobre <strong>cenários reais de decisão do Estado de Mato Grosso</strong>, e não apenas sobre hipóteses teóricas. O retorno dos resultados à instituição é um dos produtos da parceria, na forma de relatório técnico de avaliação entregue à SESP/MT ao final da pesquisa.</p>
+
+    <h2>3. Objetivos da participação</h2>
+    <ul>
+        <li>Submeter o PubliCopilot a uso assistido por servidores da SESP/MT em tarefas realistas de elaboração e revisão de minutas de editais.</li>
+        <li>Coletar a percepção de especialistas quanto à <strong>utilidade, à usabilidade, à confiança, à explicabilidade e à intenção de uso</strong> do artefato, conforme o Modelo de Aceitação de Tecnologia (<em>Technology Acceptance Model</em> — TAM) e o protocolo de avaliação da pesquisa.</li>
+        <li>Registrar observações qualitativas sobre lacunas contratuais e pontos de dificuldade que o modelo automatizado ainda não contempla.</li>
+        <li>Produzir evidências de uso que sustentem o capítulo de avaliação do terceiro entregável da tese (documentação técnica do produto).</li>
+    </ul>
+
+    <h2>4. O que você fará, se participar</h2>
+    <p>A participação consiste em uma <strong>sessão única</strong>, com duração total estimada de <strong>40 minutos</strong>, realizada presencialmente ou por videoconferência, em data a ser agendada em comum acordo com a SESP/MT. A sessão tem quatro etapas:</p>
+    <ul>
+        <li><strong>(a) Apresentação (5 min).</strong> Explicação do contexto da pesquisa, do objetivo do PubliCopilot e do formato da avaliação. Reforça-se que não há resposta certa ou errada.</li>
+        <li><strong>(b) Sessão guiada (20 min).</strong> Você executa cinco tarefas no PubliCopilot (inserção de uma minuta de exemplo; alteração do valor estimado; alteração da vigência prevista; envio de uma minuta própria, se houver; interpretação das explicações contrafactuais apresentadas), enquanto o pesquisador observa e registra comentários espontâneos, hesitações e dúvidas. O pesquisador <strong>não</strong> interfere no sistema durante a execução, salvo para esclarecer o funcionamento da ferramenta.</li>
+        <li><strong>(c) Questionário (10 min).</strong> Preenchimento de 15 afirmações em escala Likert de 1 a 5, distribuídas em cinco dimensões (utilidade, usabilidade, confiança, explicabilidade e intenção de uso), além de cinco questões abertas sobre pontos fortes, pontos fracos, funcionalidades ausentes e riscos legais ou éticos identificados.</li>
+        <li><strong>(d) Encerramento (5 min).</strong> Conversa final sobre a experiência, com registro de observações adicionais.</li>
+    </ul>
+    <p><strong>Registro em áudio.</strong> As notas de campo e as respostas ao questionário são registradas por escrito pelo pesquisador. A gravação em áudio da sessão é <strong>opcional</strong> e depende de autorização específica, dada por meio do item de consentimento próprio da Seção 11. Caso você não autorize a gravação, o pesquisador registrará as observações apenas por escrito. Quando autorizada, a gravação destina-se exclusivamente à transcrição e à análise qualitativa, e será destruída ao final dessa etapa.</p>
+    <p><strong>Remuneração.</strong> Não há qualquer forma de pagamento, remuneração ou vantagem em razão da participação, que é inteiramente voluntária.</p>
+
+    <h2>5. Riscos</h2>
+    <p>Os riscos desta pesquisa são de natureza psicossocial e profissional; não há risco físico, químico ou biológico. Os riscos identificados e as respectivas medidas de mitigação são os seguintes:</p>
+    <table data-widths="4.2,5.0,6.8">
+        <caption>Tabela 1 — Riscos e medidas de mitigação</caption>
+        <thead>
+            <tr>
+                <th>Risco</th>
+                <th>Natureza</th>
+                <th>Mitigação</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="left">Exposição institucional indevida</td>
+                <td class="left">Que observações sobre o desempenho de uma unidade ou de um processo sejam atribuídas nominalmente a servidores.</td>
+                <td class="left">Codificação pseudonimizada de todos os participantes (códigos P01, P02…), privacidade de cada participante em relação aos demais e compromisso formal de não divulgar conteúdo individual na SESP/MT sem autorização prévia do participante.</td>
+            </tr>
+            <tr>
+                <td class="left">Constrangimento ou desconforto com a autoavaliação</td>
+                <td class="left">Que a situação de avaliação provoque desconforto ao participante, por expor percepções sobre o próprio desempenho ou sobre a unidade de trabalho.</td>
+                <td class="left">Adoção de protocolo de avaliação sem gabarito; explicitação, na abertura da sessão, de que o objeto da pesquisa é a <em>ferramenta</em>, e não o desempenho individual; e possibilidade de encerrar a participação em qualquer momento, sem justificativa.</td>
+            </tr>
+            <tr>
+                <td class="left">Pressão hierárquica para participar</td>
+                <td class="left">Que o servidor se sinta pressionado a participar por estar subordinado à chefia da unidade.</td>
+                <td class="left">Recrutamento por convite individual e nominal; declaração expressa, neste termo, de que a participação ou a recusa não terá qualquer efeito sobre a avaliação funcional, a progressão, a rotina de trabalho ou a relação com a chefia; e possibilidade de participação anônima, sem identificação no instrumento de coleta.</td>
+            </tr>
+            <tr>
+                <td class="left">Uso indevido de documentos internos</td>
+                <td class="left">Que minutas institucionais submetidas à análise sejam posteriormente divulgadas ou atribuídas ao servidor que as forneceu.</td>
+                <td class="left">Este termo cobre a participação na avaliação; o envio de minutas institucionais é objeto de <strong>autorização específica e separada</strong>, com anonimização prévia do conteúdo e cláusula de destinação restrita à pesquisa.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>6. Benefícios</h2>
+    <p>Não há benefício financeiro, promocional ou de natureza remuneratória decorrente da participação. Os benefícios esperados são indiretos, de natureza técnica e institucional: (i) contribuição para a validação de um artefato de apoio à decisão em compras públicas complexas, com efeitos potenciais de redução da assimetria informacional e da demora decisória; (ii) acesso ao relatório técnico de avaliação do PubliCopilot, com devolutiva ao servidor, contendo achados sobre padrões de risco recorrentes em editais do próprio órgão; e (iii) contribuição para a qualificação do servidor nas áreas de compras públicas e de governança algorítmica.</p>
+
+    <h2>7. Confidencialidade, sigilo e anonimização</h2>
+    <p>Todas as informações coletadas serão tratadas sob sigilo. Especificamente:</p>
+    <ul>
+        <li><strong>Identificação dos participantes.</strong> Os dados de identificação (nome, cargo, unidade e e-mail institucional) constam <strong>exclusivamente</strong> da folha de assinatura deste termo e de uma lista de controle mantida separadamente do conjunto de dados de análise. Essa lista fica sob a guarda exclusiva do pesquisador responsável, em meio físico e/ou repositório de acesso restrito, e <strong>não</strong> será digitalizada, compartilhada em nuvem nem integrada à base de dados analítica.</li>
+        <li><strong>Base de análise.</strong> As respostas ao questionário, as notas de campo e as transcrições são registradas sob códigos pseudonimizados (P01, P02, P03…), vinculados apenas ao perfil do avaliador (pregoeiro ou agente de contratação, auditor, advogado, fornecedor, pesquisador). Os resultados serão publicados apenas por códigos e por perfis agregados.</li>
+        <li><strong>Menções institucionais.</strong> Resultados que permitam inferir a identidade de uma unidade da SESP/MT (por exemplo, número de editais analisados, características de processos internos ou falhas observadas) serão apresentados de forma agregada ou omitidos. <strong>A menção ao nome da SESP/MT em relatórios, artigos, teses, apresentações ou entrevistas somente ocorrerá mediante autorização expressa e por escrito da instituição, formalizada em documento apartado deste termo.</strong></li>
+        <li><strong>Divulgação dos resultados.</strong> O relatório técnico de avaliação será entregue à SESP/MT e a cada participante antes de qualquer divulgação externa, para que o conteúdo possa ser revisado quanto a informações confidenciais ou sensíveis.</li>
+    </ul>
+
+    <h2>8. Proteção de dados pessoais (Lei nº 13.709/2018 — LGPD)</h2>
+    <p>O tratamento dos dados pessoais neste estudo observa a Lei nº 13.709/2018 (LGPD), em especial os princípios da finalidade, da adequação, da necessidade, da transparência, da segurança, da prevenção, da não discriminação e da responsabilização (art. 6º), bem como os direitos do titular (art. 18).</p>
+    <table data-widths="3.0,4.6,3.6,4.8">
+        <caption>Tabela 2 — Tratamento de dados pessoais e fundamentação</caption>
+        <thead>
+            <tr>
+                <th>Categoria de dado</th>
+                <th>Conteúdo</th>
+                <th>Base legal</th>
+                <th>Finalidade e prazo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="left">Dados de identificação</td>
+                <td class="left">Nome, cargo, unidade de lotação e e-mail institucional</td>
+                <td class="left">Consentimento (art. 7º, I)</td>
+                <td class="left">Contato para agendamento e devolutiva. Retenção de 5 anos após a defesa, com eliminação posterior.</td>
+            </tr>
+            <tr>
+                <td class="left">Dados da pesquisa</td>
+                <td class="left">Respostas em escala Likert, respostas abertas, notas de campo e gravações (se autorizadas)</td>
+                <td class="left">Consentimento (art. 7º, I)</td>
+                <td class="left">Análise da avaliação do artefato. Retenção de 5 anos após a defesa; a versão anonimizada (por códigos) será preservada por prazo indeterminado, para fins de reprodutibilidade científica, na forma do art. 12 da LGPD.</td>
+            </tr>
+            <tr>
+                <td class="left">Registros técnicos da plataforma</td>
+                <td class="left">Data e hora da análise, duração, endereço IP e identificação do navegador, gerados automaticamente pelo PubliCopilot em sua base operacional (Firestore, serviço em nuvem do Google Firebase)</td>
+                <td class="left">Legítimo interesse (art. 7º, IX)</td>
+                <td class="left">Auditoria, segurança e métricas de uso. <strong>Esses registros são gerados pela plataforma independentemente deste termo e podem ser excluídos pela equipe técnica da aplicação a qualquer momento.</strong></td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="highlight">
+        <p><strong>Contato para proteção de dados.</strong> O pesquisador responsável é o contato primário para qualquer questão relativa ao tratamento de dados desta pesquisa. Você pode, a qualquer momento, solicitar: confirmação da existência de tratamento; acesso aos seus dados; correção de dados incompletos, inexatos ou desatualizados; anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade; portabilidade; informação sobre compartilhamentos; revogação do consentimento; e eliminação dos dados tratados com base no consentimento (art. 18, II e III, da LGPD). As solicitações devem ser encaminhadas ao endereço eletrônico do pesquisador.</p>
+    </div>
+
+    <h2>9. Voluntariedade, consentimento e direito de desistência</h2>
+    <ul>
+        <li>A participação é <strong>inteiramente voluntária</strong>. A recusa não acarreta qualquer penalidade, prejuízo ou diferença de tratamento, nem vantagem ou desfavor em relação à sua função, à sua avaliação de desempenho ou à sua relação com a chefia, com a SESP/MT ou com a Fucape.</li>
+        <li>É garantido a você o <strong>direito de desistir</strong> da participação a qualquer momento, sem necessidade de justificativa e sem qualquer prejuízo, inclusive de forma verbal, por escrito ou por mensagem eletrônica ao pesquisador. A desistência pode ser manifestada antes, durante ou depois da sessão.</li>
+        <li>Em caso de desistência, os dados já coletados serão <strong>eliminados</strong> do conjunto analítico, salvo se, no momento da desistência, você autorizar expressamente que sejam mantidos de forma anonimizada. A eliminação será confirmada por escrito ao participante.</li>
+        <li>O consentimento é <strong>revogável</strong> a qualquer tempo, na forma do art. 8º, § 5º, da Lei nº 13.709/2018, sem necessidade de justificativa.</li>
+        <li>Os dados coletados serão mantidos por <strong>5 (cinco) anos</strong> contados da data de defesa da tese e, decorrido esse prazo, serão eliminados, exceto os dados anonimizados que venham a integrar publicações e o repositório de dados da pesquisa.</li>
+        <li>Este termo será assinado em <strong>duas vias de igual teor</strong>: uma permanece com você e a outra com o pesquisador responsável.</li>
+    </ul>
+
+    <h2>10. Ausência de conflito de interesse</h2>
+    <p>O pesquisador responsável declara não possuir vínculo, remuneração, participação societária, contrato de consultoria ou qualquer espécie de interesse financeiro direto na empresa desenvolvedora do PubliCopilot, nem em fornecedores do segmento de tecnologia aplicada ao setor público que tenham relação direta com a SESP/MT. O PubliCopilot é um artefato acadêmico de código aberto, disponibilizado gratuitamente, e sua avaliação não está condicionada à obtenção de qualquer resultado favorável ao sistema.</p>
+
+    <h2>11. Declaração de consentimento</h2>
+    <p>Declaro que fui informado(a), de maneira clara e compreensível, sobre a natureza da pesquisa, os objetivos, os procedimentos a que serei submetido(a), os riscos e os benefícios, a forma de tratamento dos dados pessoais e as garantias de sigilo, confidencialidade, anonimização e voluntariedade. Li o presente termo em sua íntegra, tive oportunidade de esclarecer dúvidas e, portanto, manifesto meu consentimento livre e esclarecido.</p>
+
+    <p class="no-indent"><strong>Itens de consentimento — assinale a alternativa aplicável a cada item:</strong></p>
+
+    <div class="consent-item">
+        <div class="box"></div>
+        <span><strong>Item 1 (obrigatório).</strong> Autorizo a minha participação na sessão guiada, no preenchimento do questionário e no registro de observações pelo pesquisador, com uso <strong>anônimo</strong> dos meus dados nos resultados da pesquisa. <em>(Este é o consentimento mínimo para a participação; sua recusa impede a participação na avaliação.)</em></span>
+    </div>
+    <div class="consent-item">
+        <div class="box"></div>
+        <span><strong>Item 2 (opcional).</strong> Autorizo a <strong>gravação em áudio</strong> da sessão, para fins de transcrição e análise qualitativa, com destruição do arquivo após essa etapa. <em>(A recusa não prejudica a participação.)</em></span>
+    </div>
+    <div class="consent-item">
+        <div class="box"></div>
+        <span><strong>Item 3 (opcional).</strong> Autorizo o <strong>envio de minutas de editais</strong> de minha autoria ou de minha unidade ao PubliCopilot, para fins de validação da ferramenta, com anonimização prévia do conteúdo e uso restrito ao âmbito desta pesquisa. <em>(A recusa não prejudica a participação.)</em></span>
+    </div>
+    <div class="consent-item">
+        <div class="box"></div>
+        <span><strong>Item 4 (opcional).</strong> Autorizo a identificação do meu nome e da minha unidade de lotação nas publicações da pesquisa. <em>(Padrão: não autorizado. A não autorização implica participação totalmente anônima.)</em></span>
+    </div>
+    <div class="consent-item">
+        <div class="box"></div>
+        <span><strong>Item 5 (opcional).</strong> Autorizo a <strong>entrega do relatório técnico de avaliação à SESP/MT</strong>, em versão agregada e sem identificação de participantes ou de unidades específicas. <em>(Padrão: autorizado, salvo manifestação em contrário.)</em></span>
+    </div>
+    <div class="consent-item">
+        <div class="box"></div>
+        <span><strong>Item 6 (opcional).</strong> Autorizo a <strong>realização de uma segunda sessão de uso assistido</strong>, em data posterior, para verificar a incorporação das recomendações do relatório e a evolução da percepção de uso. <em>(A recusa não prejudica a participação.)</em></span>
+    </div>
+
+    <div class="sig-block">
+        <p class="no-indent" style="text-align:center; margin-bottom:0.2cm;">_______________________________________________<br>
+        <strong>Renato de Oliveira Rosa</strong><br>
+        Pesquisador responsável — Fucape Business School</p>
+        <p class="no-indent" style="text-align:center; font-size:10pt;">Data: ____&nbsp;/&nbsp;____&nbsp;/&nbsp;2026 &nbsp;&nbsp;&nbsp; Local: __________________________</p>
+        <p class="no-indent" style="text-align:center; font-size:10pt;">gestor.renatorosa@gmail.com</p>
+
+        <table class="sig-table" data-widths="8.0,8.0">
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="sig-line">Participante da pesquisa</div>
+                        <p class="no-indent" style="text-align:center; font-size:10pt;">Nome: __________________________</p>
+                        <p class="no-indent" style="text-align:center; font-size:10pt;">Cargo / Unidade: __________________</p>
+                        <p class="no-indent" style="text-align:center; font-size:10pt;">Data: ____&nbsp;/&nbsp;____&nbsp;/&nbsp;2026</p>
+                    </td>
+                    <td>
+                        <div class="sig-line">Testemunha / Representante institucional</div>
+                        <p class="no-indent" style="text-align:center; font-size:10pt;">Nome: __________________________</p>
+                        <p class="no-indent" style="text-align:center; font-size:10pt;">Cargo: __________________________</p>
+                        <p class="no-indent" style="text-align:center; font-size:10pt;">Data: ____&nbsp;/&nbsp;____&nbsp;/&nbsp;2026</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer-note">
+        <p class="no-indent"><strong>Sobre a aprovação ética.</strong> Este protocolo de pesquisa e o presente Termo de Consentimento Livre e Esclarecido serão submetidos ao Comitê de Ética em Pesquisa (CEP) da Fucape Business School, nos termos das Resoluções CNS nº 466/2012 e nº 510/2016. A coleta de dados somente será iniciada após a formalização da aprovação ética, e o número do protocolo será informado aos participantes e à instituição parceira antes do início das sessões.</p>
+        <p class="no-indent"><strong>Contato para questões éticas.</strong> Pesquisador responsável: Renato de Oliveira Rosa — gestor.renatorosa@gmail.com. Instituição: Fucape Business School — Av. Fernando Ferrari, 1358, Boa Vista, Vitória/ES, CEP 29075-505.</p>
+    </div>
+
+    <!-- ===================== ANEXO I ===================== -->
+    <div class="annex-title">
+        <h2>Anexo I — Questionário de avaliação (TAM)</h2>
+        <p>Atribua notas de 1 (discordo totalmente) a 5 (concordo totalmente). O questionário é anônimo e será codificado pelo pesquisador.</p>
+
+        <h3>Parte I — Perfil do avaliador (preenchimento opcional)</h3>
+        <table data-widths="5.0,11.0">
+            <tbody>
+                <tr><td class="left">Categoria de participação</td><td class="left">( ) Pregoeiro ou agente de contratação &nbsp; ( ) Auditor de controle &nbsp; ( ) Advogado em licitações &nbsp; ( ) Fornecedor ou GovTech &nbsp; ( ) Pesquisador</td></tr>
+                <tr><td class="left">Anos de experiência em compras públicas</td><td class="left">_______ anos</td></tr>
+                <tr><td class="left">Familiaridade com inteligência artificial e aprendizado de máquina</td><td class="left">(1) (2) (3) (4) (5)</td></tr>
+                <tr><td class="left">Já utilizou ferramenta de inteligência artificial generativa para elaborar minutas?</td><td class="left">( ) Sim &nbsp; ( ) Não</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Parte II — Escala Likert</h3>
+        <table data-widths="2.6,6.4,1.4,1.4,1.4,1.4,1.4">
+            <thead>
+                <tr><th>Item</th><th class="left">Afirmação</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+            </thead>
+            <tbody>
+                <tr><td colspan="7" class="left" style="background:#f5f5f5; font-weight:bold;">Utilidade percebida</td></tr>
+                <tr><td>U1</td><td class="left">O PubliCopilot me ajudaria a identificar riscos em editais antes da publicação.</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td>U2</td><td class="left">As recomendações geradas são aplicáveis e podem ser usadas para corrigir a minuta.</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td>U3</td><td class="left">O PubliCopilot reduziria o tempo que gasto revisando minutas de editais.</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td colspan="7" class="left" style="background:#f5f5f5; font-weight:bold;">Usabilidade</td></tr>
+                <tr><td>US1</td><td class="left">A interface é intuitiva e fácil de usar.</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td>US2</td><td class="left">Compreendi rapidamente o significado de cada métrica apresentada.</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td>US3</td><td class="left">O fluxo de trabalho (colar o texto, analisar e ler os resultados) é eficiente.</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td colspan="7" class="left" style="background:#f5f5f5; font-weight:bold;">Confiança</td></tr>
+                <tr><td>C1</td><td class="left">Confio que as estimativas do PubliCopilot se baseiam em dados reais do PNCP.</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td>C2</td><td class="left">A acurácia de 97,72% e a AUC-ROC de 95,59% do modelo aumentam minha confiança na ferramenta.</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td>C3</td><td class="left">Saber que a taxa de eventos adversos é de apenas 2,15% — e que, por isso, o modelo tende a gerar falsos positivos — aumenta minha confiança na ferramenta.</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td colspan="7" class="left" style="background:#f5f5f5; font-weight:bold;">Explicabilidade</td></tr>
+                <tr><td>E1</td><td class="left">As explicações contrafactuais me ajudam a compreender <strong>por que</strong> o risco calculado é alto ou baixo.</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td>E2</td><td class="left">Consigo relacionar as variáveis indicadas pelo modelo (vigência, valor e complexidade textual) com características reais da minha minuta.</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td>E3</td><td class="left">Prefiro receber explicações contrafactuais a receber apenas um número de risco.</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td colspan="7" class="left" style="background:#f5f5f5; font-weight:bold;">Intenção de uso</td></tr>
+                <tr><td>I1</td><td class="left">Eu usaria o PubliCopilot no meu trabalho se ele estivesse disponível na minha unidade.</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td>I2</td><td class="left">Eu recomendaria o PubliCopilot a colegas da área de compras públicas.</td><td></td><td></td><td></td><td></td><td></td></tr>
+                <tr><td>I3</td><td class="left">Considero justo o modelo de acesso que limita o número de análises gratuitas.</td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+        </table>
+
+        <h3>Parte III — Questões abertas</h3>
+        <ol>
+            <li>Qual aspecto do PubliCopilot você considerou <strong>mais útil</strong>? Por quê?</li>
+            <li>Qual aspecto você considerou <strong>menos útil</strong> ou confuso? Por quê?</li>
+            <li>Que funcionalidade você gostaria que existisse e não encontrou?</li>
+            <li>Você identifica algum <strong>risco legal ou ético</strong> no uso de uma ferramenta como esta em compras públicas?</li>
+            <li>Há alguma cláusula ou risco contratual recorrente em sua unidade que a ferramenta não contemplou e que deveria ser considerada?</li>
+            <li>Comentários adicionais e sugestões de melhoria:</li>
+        </ol>
+
+        <h3>Parte IV — Dados da sessão (preenchimento pelo pesquisador)</h3>
+        <table data-widths="5.5,10.5">
+            <tbody>
+                <tr><td class="left">Código do participante</td><td class="left">P______</td></tr>
+                <tr><td class="left">Perfil</td><td class="left">_______________________</td></tr>
+                <tr><td class="left">Data e hora da sessão</td><td class="left">____/____/2026, ____:____</td></tr>
+                <tr><td class="left">Modalidade</td><td class="left">( ) presencial &nbsp; ( ) videoconferência</td></tr>
+                <tr><td class="left">Gravação em áudio autorizada</td><td class="left">( ) sim &nbsp; ( ) não</td></tr>
+                <tr><td class="left">Minuta própria enviada</td><td class="left">( ) sim (Item 3 autorizado) &nbsp; ( ) não</td></tr>
+                <tr><td class="left">Tarefas concluídas / observações do pesquisador</td><td class="left" style="height:3cm"></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>

@@ -6,12 +6,18 @@ Limpeza final dos artigos e reconstrucao da tese.
 4. Reconstroi tese_draft.html com artigos limpos + renumeracao completa
 """
 import re, sys
-sys.path.insert(0, r"C:\Users\Renato\Documents\Doutorado\scripts")
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import ROOT
+
+sys.path.insert(0, str(ROOT / "scripts"))
 from reacentuar_artigo import MAPA_ACENTOS
 
-ART01 = r"C:\Users\Renato\Documents\Doutorado\Tese\artigos_tese\01-Artigo-Cientifico-Diagnostico\artigo_01_diagnostico.html"
-ART02 = r"C:\Users\Renato\Documents\Doutorado\Tese\artigos_tese\02-Artigo-Tecnologico-Copiloto\artigo_02_tecnologico.html"
-THESIS = r"C:\Users\Renato\Documents\Doutorado\Tese\tese_draft.html"
+ART01 = ROOT / "Tese" / "artigos_tese" / "01-Artigo-Cientifico-Diagnostico" / "artigo_01_diagnostico.html"
+ART02 = ROOT / "Tese" / "artigos_tese" / "02-Artigo-Tecnologico-Copiloto" / "artigo_02_tecnologico.html"
+THESIS = ROOT / "Tese" / "tese_draft.html"
 
 def clean_article(path):
     with open(path, "r", encoding="utf-8") as f:

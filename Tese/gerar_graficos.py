@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import ROOT
+
 # -*- coding: utf-8 -*-
 """
 Gera 10 arquivos SVG (5 gráficos + 5 figuras) para a tese de doutorado
@@ -17,7 +23,7 @@ import matplotlib.lines as mlines
 from matplotlib.colors import LinearSegmentedColormap
 import networkx as nx
 
-OUTPUT_DIR = r"C:\Users\Renato\Documents\Doutorado\Tese\imagens"
+OUTPUT_DIR = ROOT / "Tese" / "imagens"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 # ── Global style ──────────────────────────────────────────────────────────────

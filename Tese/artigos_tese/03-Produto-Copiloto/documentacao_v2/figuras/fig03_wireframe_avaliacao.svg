@@ -23,7 +23,7 @@
     <circle cx="20" cy="20" r="6" fill="#ef4444"/>
     <circle cx="38" cy="20" r="6" fill="#f59e0b"/>
     <circle cx="56" cy="20" r="6" fill="#10b981"/>
-    <text x="560" y="25" text-anchor="middle" font-size="12" font-weight="500" fill="#cbd5e1" font-family="monospace">https://comprapublica.web.app/modulo_avaliacao/</text>
+    <text x="560" y="25" text-anchor="middle" font-size="12" font-weight="500" fill="#cbd5e1" font-family="monospace">https://publicopiloto.web.app/modulo_avaliacao/</text>
 
     <!-- Top bar: Title + User info -->
     <g transform="translate(30, 60)">
@@ -142,18 +142,18 @@
         <rect width="210" height="160" rx="8" fill="#fff" stroke="#e2e8f0" stroke-width="1"/>
         <text x="15" y="22" font-size="10" font-weight="700" fill="#64748b">MÉTRICAS DO MODELO</text>
         <text x="15" y="40" font-size="9" fill="#64748b">Acurácia:</text>
-        <text x="195" y="40" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">93,36%</text>
+        <text x="195" y="40" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">92,62%</text>
         <text x="15" y="58" font-size="9" fill="#64748b">AUC-ROC:</text>
-        <text x="195" y="58" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">90,83%</text>
+        <text x="195" y="58" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">93,10%</text>
         <text x="15" y="76" font-size="9" fill="#64748b">F1-Score:</text>
-        <text x="195" y="76" text-anchor="end" font-size="11" font-weight="700" fill="#b45309">26,39%*</text>
+        <text x="195" y="76" text-anchor="end" font-size="11" font-weight="700" fill="#b45309">31,27%*</text>
         <text x="15" y="100" font-size="8" fill="#94a3b8">* F1 baixo reflete desbalanceamento</text>
-        <text x="15" y="112" font-size="8" fill="#94a3b8">  (1,99% positivos). Verificar</text>
+        <text x="15" y="112" font-size="8" fill="#94a3b8">  (2,48% positivos). Verificar</text>
         <text x="15" y="124" font-size="8" fill="#94a3b8">  AUC-ROC para discriminação real.</text>
         <text x="15" y="148" font-size="9" fill="#0d9488">✓ Modelo treinado (PNCP)</text>
       </g>
     </g>
   </g>
 
-  <text x="600" y="685" text-anchor="middle" font-size="10" fill="#64748b" font-style="italic">Fonte: Elaboração própria · https://comprapublica.web.app/modulo_avaliacao/ · Auth Firebase + JWT Bearer</text>
+  <text x="600" y="685" text-anchor="middle" font-size="10" fill="#64748b" font-style="italic">Fonte: Elaboração própria · https://publicopiloto.web.app/modulo_avaliacao/ · Auth Firebase + JWT Bearer</text>
 </svg>

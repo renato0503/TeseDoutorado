@@ -14,9 +14,14 @@ import numpy as np
 from pathlib import Path
 from collections import defaultdict
 from datetime import datetime
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import DATA_DIR
 
 # Paths
-DADOS_DIR = Path(r"C:\Users\Renato\Documents\Doutorado\dados")
+DADOS_DIR = DATA_DIR
 PNCP_RAW = DADOS_DIR / "pncp_raw" / "contratos"
 OUTPUT_DIR = DADOS_DIR / "processed"
 OUTPUT_DIR.mkdir(exist_ok=True)

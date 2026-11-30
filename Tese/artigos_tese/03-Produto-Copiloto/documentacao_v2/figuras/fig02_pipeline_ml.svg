@@ -86,7 +86,7 @@
   <g transform="translate(380, 245)">
     <rect width="440" height="50" rx="8" fill="#fff" stroke="#0f172a" stroke-width="2"/>
     <text x="220" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Saída: JSON com score, lacunas, SHAP, contrafactuais</text>
-    <text x="220" y="40" text-anchor="middle" font-size="10" fill="#64748b">modelo_treinado=true · metricas_treino (Acc 93,36% / AUC 90,83% / F1 26,39%)</text>
+    <text x="220" y="40" text-anchor="middle" font-size="10" fill="#64748b">modelo_treinado=true · metricas_treino (Acc 92,62% / AUC 93,10% / F1 31,27%)</text>
   </g>
 
   <line x1="1250" y1="160" x2="1250" y2="270" stroke="#0d9488" stroke-width="2" stroke-dasharray="4,4" marker-end="url(#arrow2)"/>

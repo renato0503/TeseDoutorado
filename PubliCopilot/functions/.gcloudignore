@@ -15,7 +15,21 @@
 
 node_modules
 venv
+train_venv
 __pycache__
 *.pyc
 
 #!include:.gitignore
+
+# EXCECOES: os modelos de ML sao essenciais em runtime e precisam ser
+# enviados para a Cloud Function. O .gitignore da raiz ignora "*.pkl"
+# (repositorio leve), mas o upload da funcao DEVE conter os pickles.
+# Regra: a ultima correspondencia vence -> as negacoes abaixo prevalecem.
+!models/saved/*.pkl
+!models/saved/metricas.json
+!models/saved/feature_labels.json
+!models/saved/orgao_profile.json
+!models/saved/manifest.json
+!models/saved/counterfactual_templates.json
+!models/saved/models_keep.txt
+tests/

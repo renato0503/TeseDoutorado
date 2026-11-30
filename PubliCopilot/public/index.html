@@ -17,8 +17,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 
-    <link rel="stylesheet" href="css/landing.css">
-    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/landing.css?v=3.4">
+    <link rel="stylesheet" href="css/auth.css?v=3.4">
 
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -31,11 +31,12 @@
     <script src="js/admin-seed.js"></script>
 </head>
 <body>
+    <a class="skip-link" href="#titulo">Pular para o conteúdo</a>
     <!-- Cabeça corrida, como num processo -->
     <div class="cabeca">
         <div class="container">
             <span>PubliCopilot · Copiloto algorítmico para compras públicas</span>
-            <span>Pesquisa de Doutorado · Fucape Business School · v3.2</span>
+            <span>Pesquisa de Doutorado · Fucape Business School · v3.4</span>
         </div>
     </div>
 
@@ -46,16 +47,21 @@
                 <b>PubliCopilot</b>
             </a>
 
-            <ul class="nav__links">
+            <ul class="nav__links" id="nav-links">
                 <li><a href="#modelo">O modelo</a></li>
                 <li><a href="#modulos">Módulos</a></li>
                 <li><a href="#explicacao">Explicação</a></li>
                 <li><a href="#metodo">Método</a></li>
+                <li><a href="dashboard/index.html">Painel</a></li>
+                <li class="nav__mobile-login"><a href="#" id="nav-mobile-login">Entrar</a></li>
             </ul>
 
             <div class="nav__acoes">
                 <button class="nav__entrar" id="btn-login" type="button">Entrar</button>
                 <button class="btn btn--primario" id="btn-signup" type="button">Solicitar acesso</button>
+                <button class="nav__toggle-mobile" id="nav-toggle-mobile" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+                </button>
 
                 <!-- Menu do usuário (auth.js mostra quando há login) -->
                 <div id="user-menu" class="user-menu" style="display:none;">
@@ -80,7 +86,7 @@
                     <h1 id="titulo">Um segundo leitor para a <em class="destaque">minuta</em> do edital.</h1>
                     <p class="capa__lead">
                         O PubliCopilot lê a minuta de edital ou de contrato, estima o risco de
-                        <span class="grifo">aditivo acima de 25%, rescisão ou suspensão</span> com um modelo
+                        <span class="grifo">aditivo de valor ou múltiplas retificações</span> com um modelo
                         treinado em contratos do PNCP, aponta as cláusulas que faltam pela Lei 14.133/2021
                         e mostra por que chegou a cada resultado.
                     </p>
@@ -139,17 +145,18 @@
                         <h2 id="modelo-titulo">Treinado no histórico <em class="destaque">real</em> das contratações.</h2>
                     </div>
                     <p class="secao__intro">
-                        Um Random Forest com detecção de anomalia (Isolation Forest), treinado com contratos
+                        Um Random Forest com 32 features, incluindo o perfil histórico do órgão, o risco
+                        textual do objeto e a detecção de anomalia (Isolation Forest), treinado com contratos
                         do Portal Nacional de Contratações Públicas. O alvo é o evento adverso <em>ex-post</em>:
-                        aditivo acima de 25%, rescisão ou suspensão.
+                        aditivo de valor acima de 10% acumulado ou múltiplas retificações.
                     </p>
                 </div>
 
                 <div class="numeros reveal">
-                    <div><b>611.896</b><span>contratos do PNCP na base, deduplicados</span></div>
-                    <div><b>100.000</b><span>contratos na amostra de treino</span></div>
-                    <div><b>2,48%</b><span>com evento adverso: a classe é rara</span></div>
-                    <div><b>93,1%</b><span>AUC-ROC no conjunto de teste</span></div>
+                    <div><b>614.281</b><span>contratos do PNCP na base, deduplicados</span></div>
+                    <div><b>32</b><span>features: texto, órgão, valor, vigência e anomalia</span></div>
+                    <div><b>2,15%</b><span>com evento adverso: a classe é rara</span></div>
+                    <div><b>95,6%</b><span>AUC-ROC no conjunto de teste</span></div>
                 </div>
 
                 <div class="metricas">
@@ -160,25 +167,26 @@
                                 <tr><th scope="col">Modelo</th><th scope="col">Precisão</th><th scope="col">Recall</th><th scope="col">F1</th><th scope="col">AUC-ROC</th></tr>
                             </thead>
                             <tbody>
-                                <tr class="nosso"><td>Random Forest + Isolation Forest (11 var.)</td><td>20,33%</td><td>67,74%</td><td>31,27%</td><td>93,09%</td></tr>
-                                <tr><td>Random Forest sem IF (9 var.)</td><td>18,11%</td><td>66,94%</td><td>28,51%</td><td>91,26%</td></tr>
-                                <tr><td>Árvore de decisão</td><td>16,21%</td><td>65,12%</td><td>25,95%</td><td>79,51%</td></tr>
-                                <tr><td>Regressão logística</td><td>6,57%</td><td>78,02%</td><td>12,11%</td><td>80,35%</td></tr>
+                                <tr class="nosso"><td>Random Forest v3.4 (32 var., calibrado)</td><td>47,15%</td><td>50,12%</td><td>48,59%</td><td>95,59%</td></tr>
+                                <tr><td>Random Forest (11 var., alvo corrigido)</td><td>27,88%</td><td>44,06%</td><td>34,15%</td><td>90,99%</td></tr>
+                                <tr><td>Regressão logística (32 var.)</td><td>30,70%</td><td>54,31%</td><td>39,23%</td><td>93,95%</td></tr>
+                                <tr><td>Dummy (classe majoritária)</td><td>0,00%</td><td>0,00%</td><td>0,00%</td><td>50,00%</td></tr>
                             </tbody>
                         </table>
-                        <p class="quadro__fonte">Fonte: PNCP, contratos de 2021 a 2024. Validação cruzada em 5 partes: 92,58% de acurácia (± 0,32).</p>
+                        <p class="quadro__fonte">Fonte: PNCP, contratos de 2021 a 2026. Holdout de 20.000 contratos; limiar operacional de 19,5%, escolhido por F1 out-of-fold. Validação temporal (treino até 2023, teste 2024-2026): AUC 87,1% e F1 22,0%.</p>
                     </figure>
 
                     <aside class="ressalva reveal">
                         <span class="rotulo">Ressalva de leitura</span>
                         <p>
-                            A acurácia (92,62%) engana quando o evento é raro: um classificador que sempre
-                            responde "sem risco" acertaria 97,52%. Por isso o modelo é avaliado pela AUC-ROC
-                            e pelo recall. Ele encontra dois em cada três contratos que terminaram em evento
-                            adverso, ao custo de alarmes falsos, que o servidor confere.
+                            A acurácia (97,72%) engana quando o evento é raro: um classificador que sempre
+                            responde "sem risco" acertaria 97,86%. Por isso o modelo é avaliado pela AUC-ROC,
+                            pelo PR-AUC e pelo F1. Ele identifica cerca de metade dos contratos que
+                            terminaram em evento adverso, ao custo de alarmes falsos, que o servidor confere.
                         </p>
                         <p>
-                            O F1 de 31% é o esperado para esse desbalanceamento, e é reportado como está.
+                            A probabilidade é calibrada (isotônica) e o limiar de 19,5% foi escolhido por
+                            F1 out-of-fold — não pelo 0,5 padrão. O Brier cai de 0,0241 para 0,0148.
                         </p>
                     </aside>
                 </div>
@@ -205,9 +213,10 @@
                         <h3>Avaliação de minutas</h3>
                         <p>Lê o edital ou o contrato e devolve o risco, as lacunas e a explicação.</p>
                         <ul class="itens">
-                            <li>Score de risco de evento adverso, com a contribuição de cada variável (SHAP)</li>
+                            <li>Risco calibrado de evento adverso, com a contribuição assinada de cada fator (SHAP)</li>
+                            <li>Perfil histórico do órgão: taxa de eventos e valor médio dos contratos</li>
                             <li>16 padrões de cláusula da Lei 14.133/2021 e as lacunas, com prioridade</li>
-                            <li>Detecção de texto atípico frente aos objetos do PNCP (Isolation Forest)</li>
+                            <li>Risco textual do objeto (TF-IDF + regressão) e termos que puxaram o risco</li>
                             <li>Contrafactuais: o que mudaria na minuta para reduzir o risco</li>
                             <li>"Entenda o resultado", em linguagem simples</li>
                         </ul>
@@ -417,6 +426,32 @@
                 window.addEventListener('scroll', () => {
                     nav.classList.toggle('is-scrolled', window.pageYOffset > 10);
                 }, { passive: true });
+            }
+
+            // Menu mobile
+            const btnMobile = document.getElementById('nav-toggle-mobile');
+            const links = document.getElementById('nav-links');
+            if (btnMobile && links) {
+                const fechar = () => {
+                    links.classList.remove('aberto');
+                    btnMobile.setAttribute('aria-expanded', 'false');
+                };
+                btnMobile.addEventListener('click', () => {
+                    const aberto = links.classList.toggle('aberto');
+                    btnMobile.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+                });
+                links.querySelectorAll('a').forEach(a => a.addEventListener('click', fechar));
+                const mobileLogin = document.getElementById('nav-mobile-login');
+                if (mobileLogin) {
+                    mobileLogin.addEventListener('click', (ev) => {
+                        ev.preventDefault();
+                        fechar();
+                        if (typeof PubliAuth !== 'undefined') PubliAuth.abrirLogin('login');
+                    });
+                }
+                document.addEventListener('click', (ev) => {
+                    if (!links.contains(ev.target) && !btnMobile.contains(ev.target)) fechar();
+                });
             }
 
             // Login e cadastro

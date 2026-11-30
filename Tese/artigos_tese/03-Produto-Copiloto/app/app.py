@@ -113,9 +113,9 @@ st.info(
 
 col1, col2, col3, col4 = st.columns(4)
 with col1:
-    st.markdown('<div class="metric-card"><div class="metric-value">572.045</div><div class="metric-label">Contratos PNCP</div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="metric-card"><div class="metric-value">611.896</div><div class="metric-label">Contratos PNCP</div></div>', unsafe_allow_html=True)
 with col2:
-    st.markdown('<div class="metric-card"><div class="metric-value">5.687</div><div class="metric-label">Compras Complexas</div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="metric-card"><div class="metric-value">7.901</div><div class="metric-label">Compras Complexas</div></div>', unsafe_allow_html=True)
 with col3:
     acc = f"{metricas.get('acuracia', 0) * 100:.2f}%"
     st.markdown(f'<div class="metric-card"><div class="metric-value">{acc}</div><div class="metric-label">Acuracia RF (Treinado)</div></div>', unsafe_allow_html=True)

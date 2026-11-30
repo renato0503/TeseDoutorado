@@ -19,15 +19,21 @@
 ## Estrutura de Diretórios
 
 ```
-Doutorado/
+Doutorado/                        # raiz em D:\Dev\Doutorado
+├── repo_paths.py                 # âncora de caminhos (ROOT, DATA_DIR, ...)
+├── CHANGELOG.md                  # registro cronológico das versões
 ├── Tese/
-│   └── tese_draft.html          # Draft da tese em formato multipaper
+│   ├── tese_draft.html           # Draft da tese em formato multipaper
+│   └── artigos_tese/
+│       ├── 01-Artigo-Cientifico-Diagnostico/
+│       ├── 02-Artigo-Tecnologico-Copiloto/
+│       └── 03-Produto-Copiloto/  # Entregável 3 (MVP Streamlit)
 │
 ├── Artigos/
 │   ├── 01-Opacidade-Institucional/
 │   ├── 02-Auditoria-Continua/
 │   ├── 03-Predicao-Fracasso/
-│   ├── 04-Apagao-Canetas/
+│   ├── 04-Agapao-Canetas/
 │   ├── 05-Redes-Fornecimento/
 │   ├── 06-Sobrevivencia-Contratos/
 │   ├── 07-Governanca-Algoritmica/
@@ -42,18 +48,39 @@ Doutorado/
 │   ├── 16-Caixa-Preta-XAI/
 │   └── 17-DSR-Contabilidade/
 │
+├── PubliCopilot/                 # produto em produção (Firebase)
+│   ├── public/                   # front-end (Hosting)
+│   ├── functions/                # Cloud Function + modelos de ML
+│   ├── firestore.rules
+│   └── firebase.json
+│
 ├── css/
 │   └── style_academico.css      # CSS unificado APA
 │
 ├── docs/
+│   ├── context.md                # contexto geral do projeto
+│   ├── documentacao.md           # este documento
+│   ├── regeneracao_2026-10-26.md # registro da recuperação do ambiente
 │   ├── Direcionamento.md        # Documento de direcionamento
 │   ├── escrita.md               # Guia de escrita APA
 │   ├── regras_tabelas.md       # Regras de tabelas APA
 │   ├── pesquisa.md              # Guia de pesquisa e APIs
+│   ├── monitor_dados.md         # Status dos dados
+│   ├── checklist_seguranca.md   # Checklist pré-deploy
 │   └── processo.md              # Padrões de engenharia
 │
-└── Base_de_Dados_e_APIs/         # Dados e scripts
+├── scripts/                      # pipeline de dados e scripts de análise
+│   ├── construir_datasets_pncp.py  # pipeline canônico (fonte DuckDB)
+│   ├── train_all_models.py         # treino oficial dos modelos da Tese
+│   └── ...
+│
+└── Base_de_Dados_e_APIs/         # Dados brutos e scripts de extração
 ```
+
+> ⚠️ **Caminhos:** todos os scripts usam caminhos relativos ao repositório via
+> `repo_paths.py`. Não hardcode `C:\...` nem `D:\...` para pastas internas —
+> use `from repo_paths import ROOT, DATA_DIR`. Detalhes em
+> `docs/regeneracao_2026-10-26.md`.
 
 ---
 
@@ -184,5 +211,5 @@ function exportarHTML() {
 
 ---
 
-*Última atualização: Maio 2026*
+*Última atualização: 26 de Outubro de 2026*
 *Padrão: APA 7ª Edição*

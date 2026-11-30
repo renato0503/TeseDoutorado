@@ -1,162 +1,105 @@
-# RESUMO EXECUTIVO — APRESENTAÇÃO AO ORIENTADOR
-**Renato de Oliveira Rosa | Fucape Business School | 03 de Julho de 2026**
+# Resumo Executivo para o Orientador
+
+**Renato de Oliveira Rosa | Fucape Business School | 30 de Novembro de 2026**
 
 ---
 
-## TEMA
-**Copiloto Algorítmico para Compras Públicas Complexas**: Um Artefato de Apoio à Decisão para Redução de Assimetrias na Contratação de Inovação e Sustentabilidade.
+## Tema
+
+**Copiloto Algorítmico para Compras Públicas Complexas:** um artefato de apoio à decisão para redução de assimetrias na contratação de inovação e sustentabilidade.
+
+**Metodologia:** Design Science Research (DSR).
 
 ---
 
-## PROBLEMA DE PESQUISA
-Como desenvolver um copiloto algorítmico que avalie riscos e gere editais para compras públicas complexas, reduzindo assimetrias informacionais e apoiando gestores na contração de inovação e sustentabilidade?
+## Problema de Pesquisa
+
+Como desenvolver e avaliar um copiloto algorítmico que apoie gestores na avaliação de riscos e na elaboração de editais de compras públicas complexas, reduzindo assimetrias informacionais e preservando transparência e accountability?
 
 ---
 
-## BASE DE DADOS
+## Base de Dados (v3.4)
+
 | Métrica | Valor |
-|---------|-------|
-| Contratos PNCP | 572.045 |
-| Fornecedores | 119.558 |
-| Órgãos públicos | 6.567 |
-| UFs | 27 |
-| Valor Total | R$ 491,9 bilhões |
-| Período | Set/2021 - Ago/2024 |
+|---|---|
+| Contratos PNCP | **614.281** (2021-2025) |
+| Compras complexas (NLP) | **8.059** (1,31%) |
+| Fornecedores / órgãos complexos | 4.354 / 2.968 |
+| Amostra | 100.000 |
+| Amostra inferencial (vigência ≥ 30) | 73.354 (1.187 complexas) |
 
 ---
 
-## PRINCIPAIS ACHADOS QUANTITATIVOS
+## Principais Resultados
 
-| Artigo | Achado | Métrica |
-|--------|--------|---------|
-| 01 | Complexidade Textual | R² = 0,862 |
-| 02 | Detecção Anomalias | 629 contratos |
-| 03 | Predição Fracasso | 78,24% acurácia |
-| 04 | Apagão das Canetas | +8,8 dias por sanção TCU |
-| 05 | Redes Fornecimento | Gini = 0,907 (87% em 3 empresas) |
-| 06 | Sobrevivência | 62% redução risco com IA |
-| 07 | Governança | 88,74% redução tempo (R$ 334,8M economizados) |
-| 08 | XAI Tribunais | 94,88% acurácia, SHAP |
-| 18 | Compliance | AUC = 1,0 |
+### Artigo 1 — Diagnóstico empírico
 
----
+| Achado | Métrica |
+|---|---|
+| Efeito da compra complexa | **OR = 1,509** [1,191; 1,912] |
+| Vigência (exposição cumulativa) | OR = 1,468 [1,388; 1,552] |
+| Valor | OR = 1,309 [1,288; 1,330] |
+| Interação com orçamento do órgão | **OR = 0,538** (p = 0,014) |
+| Efeito médio nos tratados (IPTW) | **+1,67 pp** [0,34; 3,10] |
+| Concentração de fornecedores | **Gini = 0,982** (top 10 = 65,5%) |
+| Taxa de eventos adversos | 7,08% (complexas) vs. 2,73% (normais) |
 
-## PRINCIPAIS ACHADOS QUALITATIVOS
+**Interpretação:** o fracasso em compras complexas decorre de fatores estruturais — assimetria informacional, concentração de mercado, racionalidade limitada e weak buyer problem —, e não apenas de omissão comportamental do gestor. O efeito é atenuado em órgãos de maior capacidade orçamentária.
 
-| Artigo | Achado | Métrica |
-|--------|--------|---------|
-| 09 | Jurisprudência do Medo | ACD Fairclough — nominalização punitiva |
-| 10 | Uso Retórico | χ² = 91,25 (p < 10⁻²¹) |
-| 11 | Voz do Mercado | χ² = 25,65 (p < 10⁻⁷) |
-| 12 | Evolução Legislação | χ² = 216,14 (p < 0,001) |
-| 13 | Dor das GovTechs | ILRF = 60%, IRTI = 88% |
-| 14 | Discurso Custo Brasil | χ² = 18,47 (p = 0,005) |
-| 15 | IA na Mídia | χ² = 108,45 (p < 0,001) — polarização |
+### Artigo 2 — Artigo tecnológico (v3.4)
 
----
+| Métrica | Valor |
+|---|---|
+| Features | 32 |
+| AUC-ROC | **95,59%** |
+| PR-AUC | 46,25% |
+| F1 / precisão / recall | **48,59% / 47,15% / 50,12%** |
+| Brier calibrado | 0,0148 |
+| Limiar operacional | 19,5% |
+| Validação temporal | AUC 87,12%; F1 22,04% |
 
-## O ARTEFATO: PUPLICOPILOT
+**Contribuição:** cinco princípios de design para XAI no setor público (ancoragem normativa, acoplamento IF-RF, explicabilidade em camadas, contrafactuais jurídicos e auditoria preservando propriedade intelectual).
 
-### Módulo de Avaliação
-- NLP para classificação de cláusulas
-- NER — Entidades Nomeadas
-- Detecção de lacunas contratuais
-- Relatório de conformidade legal
-- Recomendações com XAI
+### Produto — PubliCopilot v3.4
 
-### Módulo de Geração
-- RAG com base PNCP (19.640 editais)
-- Similaridade semântica
-- Geração de minutas completas
-- Justificativas XAI detalhadas
-- Conformidade Lei 14.133
-
-### URL: https://comprapublica.web.app
+Aplicação web em produção (Firebase Hosting + Cloud Functions + Firestore + Auth), com avaliação de minutas (16 regex + ML + SHAP), geração de editais (DeepSeek/NVIDIA/templates) e dashboard administrativo.
 
 ---
 
-## PROGRESSO
+## Tese Integrada
 
-| Categoria | Total | Concluídas | Restantes |
-|-----------|-------|-------------|-----------|
-| Tese | 5 | 3 | 2 |
-| Artigos | 25 | 25 | 0 |
-| **TOTAL** | **30** | **28** | **2** |
-
-**Progresso: 93%**
+- `Tese/tese_draft.html` e `Tese/tese_draft.pdf` (112 páginas).
+- Os três artigos completos como capítulos (3, 4 e 5).
+- 91 referências consolidadas, com DOI.
+- Listas de figuras e tabelas e sumário com paginação.
 
 ---
 
-## PENDÊNCIAS
+## Contribuições
 
-### Tese
-- (Todas as revisões de texto e APA foram concluídas)
-
-### Validação
-- Delphi: Painel com 10 gestores
+- **Teóricas:** evidência empírica de fatores estruturais; efeito moderador da capacidade institucional; princípios de design para XAI pública.
+- **Metodológicas:** ciclo DSR completo; modelo logístico sequencial com erros-padrão clusterizados e IPTW; protocolo de avaliação com especialistas.
+- **Práticas:** PubliCopilot em produção; código aberto; documentação técnica.
 
 ---
 
-## PUBLICAÇÕES (25 ARTIGOS)
+## Pendências
 
-### Quantitativos (9)
-01. Complexidade Textual
-02. Detecção Anomalias
-03. Predição Fracasso
-04. Apagão das Canetas
-05. Redes Fornecimento
-06. Sobrevivência Kaplan-Meier
-07. Governança Algorítmica
-08. XAI Tribunais TCE
-18. Compliance Algorítmico
-
-### Qualitativos (9)
-09. Jurisprudência do Medo
-10. Uso Retórico Inovação
-11. Voz do Mercado
-12. Evolução Legislação
-13. Dor das GovTechs
-14. Discurso Custo Brasil
-15. IA na Mídia
-
-### Revisões (2)
-16. Revisão XAI (52 artigos)
-17. DSR Contabilidade (42 artigos)
-
-### Suplementares (4)
-19. GovTechs/Valor
-20. Risco Crédito
-21. Reação Mercado
-22. Estrutura Capital
-23. Mapeamento Governança
-24. Eficiência Cross-Country
-25. IA Offline
+1. Aprovação no CEP da Fucape e execução do Delphi enxuto (5-6 especialistas) com a SESP/MT.
+2. Validação NLP (anotação manual de 400 contratos).
+3. Rotação de chaves e senhas de teste.
+4. Submissão ao CTDG-SI 2027 (ficha de submissão, carta do orientador e comprovante de defesa).
 
 ---
 
-## FUNDAMENTAÇÃO TEÓRICA
+## CTDG-SI 2027
 
-- **Economia dos Custos de Transação** (Coase, Williamson)
-- **Estado Empreendedor** (Mazzucato)
-- **Governança Algorítmica** (Danaher, Koenig, Gritsenko)
-- **XAI** (Doshi-Velez, Arrieta, Floridi)
-- **Design Science Research** (Hevner, Peffers, Gregor)
-
----
-
-## PRÓXIMOS PASSOS
-
-1. Padronizar numeração de tabelas (T4)
-2. Leitura final de verniz (T5)
-3. Deploy Firebase: `firebase deploy --only hosting`
-4. Validação Delphi com 10 gestores
-5. Compilação final da tese
+- **Evento:** IX Concurso de Teses, Dissertações e Trabalhos de Graduação em SI (SBSI 2027).
+- **Categoria:** Tese de Doutorado.
+- **Submissão:** 29/01/2027, via JEMS3.
+- **Documentos:** texto completo da tese, comprovante de defesa, ficha de submissão (até 3 páginas) e carta do orientador com assinatura digital.
 
 ---
 
-## CONTATO
-
-- **Pesquisador:** Renato de Oliveira Rosa
-- **E-mail:** gestor.renatorosa@gmail.com
-- **Repositorio:** github.com/renato0503/TeseDoutorado
-- **Plataforma:** comprapublica.web.app
+**Contato:** gestor.renatorosa@gmail.com
+**Repositório:** github.com/renato0503/TeseDoutorado

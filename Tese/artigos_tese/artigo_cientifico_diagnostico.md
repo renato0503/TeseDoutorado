@@ -1,7 +1,7 @@
-# ARTIGO CIENTÍFICO 1: O Diagnóstico Empírico das Compras Complexas
+﻿# ARTIGO CIENTÍFICO 1: O Diagnóstico Empírico das Compras Complexas
 
 **TÍTULO PROVISÓRIO:** 
-Determinantes do Sucesso e Fracasso em Compras Públicas Complexas: Uma Análise Censitária das Entidades Governamentais no Brasil.
+Determinantes do Sucesso e Fracasso em Compras Públicas Complexas: Uma Análise Empírica em Larga Escala das Entidades Governamentais no Brasil.
 
 **OBJETIVO CENTRAL:** 
 Mapear o universo de compras complexas no Portal Nacional de Contratações Públicas (PNCP), diferenciar seus resultados em relação às compras comuns (normais) e identificar as características determinantes (covariáveis) das Unidades Compradoras que explicam a probabilidade de sucesso ou fracasso nessas contratações.
@@ -23,9 +23,9 @@ Mapear o universo de compras complexas no Portal Nacional de Contratações Púb
 ## 3. METODOLOGIA
 - **3.1. Abordagem de Dados:** Estudo quantitativo, observacional e transversal em larga escala.
 - **3.2. População e Amostra:** 
-  - *Fonte Primária:* PNCP (572.045 contratos de set/2021 a ago/2024).
-  - *Amostra:* aleatória de 100.000 contratos para a análise inferencial; após filtro de vigência ≥ 30 dias, amostra final de 73.201 contratos (19.245 complexos, 26,3%).
-  - *Identificação de complexas:* dicionário semântico de 16 termos de inovação e sustentabilidade, que identificou 5.687 compras complexas na população (0,99%).
+  - *Fonte Primária:* PNCP (614.281 contratos de 2021 a 2025).
+  - *Amostra:* aleatória de 100.000 contratos para a análise inferencial; após filtro de vigência ≥ 30 dias, amostra final de 73.354 contratos (1.187 complexos, 1,62%).
+  - *Identificação de complexas:* dicionário semântico de 16 termos de inovação e sustentabilidade, que identificou 8.059 compras complexas na população (1,31%).
 - **3.3. Fontes de Dados Secundários (Determinantes da Unidade Compradora):** 
   - Integração com bases externas (ex: IBGE, Siconfi, RAIS, Tesouro) para buscar variáveis independentes:
     - *X1:* Porte do órgão (receita/orçamento).
@@ -33,7 +33,7 @@ Mapear o universo de compras complexas no Portal Nacional de Contratações Púb
     - *X3:* Setor/Esfera (Federal vs Estadual/Municipal).
 - **3.4. Variável Dependente (O Modelo de Sucesso/Fracasso):**
   - *Y:* Sucesso (Execução no prazo/sem aditivos graves) vs Fracasso (Rescisão antecipada, impugnação, atraso severo).
-  - *Modelagem (Reaproveitada do Art. 03, 04, 07):* Regressão logística / Random Forest e modelos de sobrevida (Cox).
+  - *Modelagem (Reaproveitada do Art. 03, 04, 07):* Regressão logística sequencial, erros-padrão clusterizados e ponderação por propensity score (IPTW).
 
 ## 4. RESULTADOS (ESTRUTURA ESPERADA)
 - **4.1. Panorama Geral (Estatística Descritiva):** Quem são as entidades que fazem compras complexas? Qual a diferença percentual da taxa de fracasso em comparação com as compras normais?

@@ -5,16 +5,20 @@ Coleta capital social, CNAE e porte dos CNPJs das compras complexas.
 
 Uso: python scripts/enriquecer_fornecedores_artigo01.py
 """
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import DATA_DIR, ROOT
 
 import pandas as pd
 import json
 import time
 import requests
-from pathlib import Path
 
 RANDOM_SEED = 42
-ARTIGO_DIR = Path(r"C:\Users\Renato\Documents\Doutorado\Tese\artigos_tese\01-Artigo-Cientifico-Diagnostico\dados")
-DADOS_DIR = Path(r"C:\Users\Renato\Documents\Doutorado\dados\processed")
+ARTIGO_DIR = ROOT / "Tese" / "artigos_tese" / "01-Artigo-Cientifico-Diagnostico" / "dados"
+DADOS_DIR = DATA_DIR
 
 print("=" * 60)
 print("ENRIQUECIMENTO DE FORNECEDORES — ARTIGO 01")

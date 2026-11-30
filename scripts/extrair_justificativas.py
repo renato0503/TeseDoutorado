@@ -1,9 +1,14 @@
 import pandas as pd
 import numpy as np
 import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "repo_paths.py").is_file())))
+from repo_paths import DATA_DIR, ROOT
 
 # Carregar dados PNCP
-df = pd.read_csv(r'C:\Users\Renato\Documents\Doutorado\dados\processed\pncp_contratos_full.csv')
+df = pd.read_csv(DATA_DIR / "pncp_contratos_full.csv")
 print('Total contratos:', len(df))
 
 # Palavras-chave de tecnologia/inovação
@@ -43,7 +48,7 @@ print('Distribuição por modalidade:')
 print(dataset_justificativas['modalidade'].value_counts())
 
 # Criar diretório se não existir
-output_dir = r'C:\Users\Renato\Documents\Doutorado\Base_de_Dados_e_APIs\Raw_Data\Artigos_Quanti\10_Retorica'
+output_dir = ROOT / "Base_de_Dados_e_APIs" / "Raw_Data" / "Artigos_Quanti" / "10_Retorica"
 os.makedirs(output_dir, exist_ok=True)
 
 # Salvar CSV

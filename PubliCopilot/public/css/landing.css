@@ -291,3 +291,70 @@ em.destaque { font-style: italic; font-weight: 400; color: var(--petroleo); }
   .rodape__grade { grid-template-columns: 1fr; }
   .rodape__base { flex-direction: column; }
 }
+
+/* ---------- navegação mobile e acessibilidade (v3.4) ---------- */
+.nav__inner { position: relative; }
+.nav__toggle-mobile {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--filete);
+    background: var(--folha);
+    color: var(--tinta);
+    cursor: pointer;
+}
+.nav__toggle-mobile svg { width: 22px; height: 22px; fill: currentColor; }
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 999;
+    background: var(--tinta);
+    color: var(--papel);
+    padding: 10px 16px;
+    font: 600 13px var(--sans);
+    text-decoration: none;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+:focus-visible { outline: 3px solid var(--petroleo); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+    .nav__toggle-mobile { display: inline-flex; }
+    .nav__links {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 18px;
+        background: var(--papel);
+        border: 1px solid var(--filete);
+        box-shadow: 0 16px 30px rgba(21, 33, 46, .12);
+        z-index: 120;
+    }
+    .nav__links.aberto { display: flex; }
+    .nav__links li { width: 100%; }
+    .nav__links a {
+        display: block;
+        padding: 11px 0;
+        border-bottom: 1px dashed var(--filete);
+        font-size: 15px;
+    }
+    .nav__links li:last-child a { border-bottom: 0; }
+    .nav__acoes { gap: 6px; }
+}
+
+/* login no menu mobile */
+.nav__mobile-login { display: none; }
+@media (max-width: 760px) {
+    .nav__acoes .nav__entrar { display: none; }
+    .nav__mobile-login { display: block; }
+    .nav__acoes .btn--primario { padding: 8px 10px; font-size: 12px; }
+    .nav__inner { gap: 8px; }
+    .nav__brand, .nav__marca { min-width: 0; }
+    .nav__marca b { font-size: 18px; }
+}
