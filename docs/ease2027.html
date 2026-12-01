@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Problems in AI-Assisted Software Development — EASE 2027 draft</title>
+<style>
+  :root {
+    --ink: #111;
+    --muted: #555;
+    --rule: #000;
+    --paper: #fff;
+    --desk: #e6e6e6;
+    --todo-bg: #fff6e5;
+    --todo-line: #c2751a;
+    --accent: #8a1c1c;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: var(--desk);
+    color: var(--ink);
+    font-family: "Times New Roman", Times, Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- screen toolbar (never printed) ---------- */
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: #1f2328;
+    color: #f4f4f4;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    font-size: 12px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, .25);
+  }
+
+  .toolbar .brand { font-weight: 600; letter-spacing: .02em; }
+  .toolbar .meta { color: #b9c0c7; }
+  .toolbar .spacer { flex: 1 1 auto; }
+
+  .toolbar button {
+    font: inherit;
+    color: #f4f4f4;
+    background: #343a41;
+    border: 1px solid #4a525b;
+    border-radius: 6px;
+    padding: 5px 10px;
+    cursor: pointer;
+  }
+
+  .toolbar button:hover { background: #414951; }
+  .toolbar button.active { background: var(--accent); border-color: var(--accent); }
+
+  /* ---------- the paper ---------- */
+
+  .paper {
+    width: 8.5in;
+    min-height: 11in;
+    margin: 22px auto 60px;
+    padding: 0.72in 0.7in 0.72in;
+    background: var(--paper);
+    box-shadow: 0 2px 18px rgba(0, 0, 0, .18);
+  }
+
+  .acm-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #bbb;
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+    color: var(--muted);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    font-size: 7.5pt;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+
+  .titleblock { text-align: center; margin-bottom: 12px; }
+
+  h1.title {
+    margin: 0 0 8px;
+    font-size: 19pt;
+    line-height: 1.18;
+    font-weight: 700;
+    letter-spacing: -.005em;
+  }
+
+  .authors {
+    font-size: 10pt;
+    line-height: 1.35;
+    color: #222;
+  }
+
+  .authors .anon {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 1px dashed #999;
+    border-radius: 4px;
+    color: var(--muted);
+    font-size: 9pt;
+    letter-spacing: .04em;
+  }
+
+  .abstract {
+    margin: 14px 0 10px;
+    padding: 0 0.25in;
+    font-size: 9pt;
+    line-height: 1.25;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .abstract h2 {
+    margin: 0 0 4px;
+    font-size: 9pt;
+    font-weight: 700;
+    text-align: center;
+    text-transform: none;
+  }
+
+  .meta-blocks {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 0 18px;
+    margin: 10px 0 14px;
+    padding-top: 8px;
+    border-top: 1px solid #ccc;
+    font-size: 8pt;
+    line-height: 1.28;
+  }
+
+  .meta-blocks h2 {
+    margin: 0 0 3px;
+    font-size: 8pt;
+    font-weight: 700;
+  }
+
+  .meta-blocks p { margin: 0 0 3px; }
+
+  .meta-blocks ul { margin: 0; padding-left: 14px; }
+  .meta-blocks li { margin: 0 0 1px; }
+
+  /* ---------- two-column body ---------- */
+
+  .columns {
+    column-count: 2;
+    column-gap: 0.24in;
+    font-size: 9.2pt;
+    line-height: 1.24;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .columns p {
+    margin: 0 0 4.5pt;
+    text-indent: 0.17in;
+    orphans: 2;
+    widows: 2;
+  }
+
+  .columns p.first,
+  .columns p.noindent { text-indent: 0; }
+
+  .columns h2 {
+    margin: 12pt 0 4pt;
+    font-size: 10pt;
+    line-height: 1.15;
+    font-weight: 700;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns h3 {
+    margin: 8pt 0 3pt;
+    font-size: 9.2pt;
+    font-style: italic;
+    font-weight: 700;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .columns ul, .columns ol { margin: 2pt 0 5pt; padding-left: 14pt; }
+  .columns li { margin: 0 0 2pt; }
+
+  .columns .lead { font-weight: 700; }
+
+  .columns blockquote {
+    margin: 5pt 0 6pt;
+    padding-left: 9pt;
+    border-left: 2px solid #ccc;
+    color: #333;
+    font-size: 9pt;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6pt 0 8pt;
+    font-size: 7.9pt;
+    line-height: 1.2;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 7.9pt;
+    line-height: 1.25;
+    margin-bottom: 3pt;
+    color: #222;
+  }
+
+  caption .tnum { font-weight: 700; }
+
+  thead th {
+    border-top: 1.2px solid var(--rule);
+    border-bottom: .8px solid var(--rule);
+    padding: 3px 3px;
+    text-align: left;
+    vertical-align: bottom;
+    font-weight: 700;
+  }
+
+  tbody td {
+    padding: 2.4px 3px;
+    vertical-align: top;
+    border-bottom: .4px solid #ddd;
+  }
+
+  tbody tr:last-child td { border-bottom: 1.2px solid var(--rule); }
+
+  td.num, th.num { text-align: right; }
+  tr.total td { font-weight: 700; border-top: .8px solid var(--rule); }
+
+  .figure {
+    margin: 8pt 0;
+    padding: 12pt 8pt;
+    border: 1px dashed #aaa;
+    color: var(--muted);
+    font-size: 8pt;
+    text-align: center;
+    break-inside: avoid;
+  }
+
+  .todo {
+    background: var(--todo-bg);
+    border-left: 2px solid var(--todo-line);
+    padding: 0 3px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    font-size: 7.8pt;
+    letter-spacing: -.01em;
+  }
+
+  .todo::before { content: "TODO "; font-weight: 700; color: var(--todo-line); }
+
+  body.hide-notes .todo { display: none; }
+
+  .draftbox {
+    margin: 8pt 0 10pt;
+    padding: 7pt 8pt;
+    background: #f6f8fa;
+    border: 1px solid #d0d7de;
+    border-left: 3px solid var(--accent);
+    font-size: 8.2pt;
+    line-height: 1.28;
+    break-inside: avoid;
+  }
+
+  .draftbox h2 { margin: 0 0 3pt; font-size: 8.6pt; }
+  .draftbox p { margin: 0 0 3pt; text-indent: 0; }
+  .draftbox ul { margin: 2pt 0 0; padding-left: 13pt; }
+
+  body.hide-notes .draftbox { display: none; }
+
+  .refs {
+    column-count: 2;
+    column-gap: 0.24in;
+    font-size: 7.8pt;
+    line-height: 1.2;
+    text-align: left;
+  }
+
+  .refs ol { margin: 0; padding-left: 16pt; }
+  .refs li { margin: 0 0 4pt; break-inside: avoid; }
+  .refs .note { color: var(--muted); }
+
+  .section-rule {
+    margin: 10pt 0 0;
+    border: 0;
+    border-top: 1.2px solid var(--rule);
+  }
+
+  .footnote {
+    font-size: 7.6pt;
+    line-height: 1.2;
+    color: #333;
+  }
+
+  /* ---------- print ---------- */
+
+  @page { size: letter; margin: 0.75in 0.7in; }
+
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none !important; }
+    .paper {
+      width: auto;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+    .todo, .draftbox { display: none !important; }
+    .columns, .refs { column-count: 2; }
+    a { color: inherit; text-decoration: none; }
+  }
+
+  @media screen and (max-width: 9.2in) {
+    .paper { width: auto; margin: 12px; padding: 24px 18px; }
+    .columns, .refs { column-count: 1; }
+    .meta-blocks { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar" role="toolbar" aria-label="Draft controls">
+  <span class="brand">Paper 1 · EASE 2027 draft</span>
+  <span class="meta">v0.3 · 2026-12-01 · 3,629/3,629 passages assigned (100%) · 51 provisional categories</span>
+  <span class="spacer"></span>
+  <button id="btn-notes" type="button" class="active">Draft notes: on</button>
+  <button id="btn-print" type="button">Print / Save as PDF</button>
+</div>
+
+<main class="paper">
+
+  <div class="acm-head">
+    <span>Manuscript submitted to ACM</span>
+    <span>EASE 2027 · Research track · Double-anonymous</span>
+  </div>
+
+  <div class="titleblock">
+    <h1 class="title">Open Problems in AI-Assisted Software Development:<br>An AI-Assisted Bibliometric Review</h1>
+    <div class="authors">
+      <span class="anon">Anonymous submission — EASE 2027</span>
+    </div>
+  </div>
+
+  <section class="abstract">
+    <h2>Abstract</h2>
+    <p>Software engineering now builds with AI assistants, and the research literature has grown faster than any map of what it still cannot do. We present a bibliometric review of the open problems that the AI-assisted software development literature states in its own voice. From a discovery base of 38,417 records (2021&#8211;2026), we froze a screening frame of 30,959 unique papers with a usable abstract and drew a stratified random sample of 790 papers, of which 404 were eligible for professional AI-assisted software development. We read 388 full texts and extracted 3,629 problem passages with a frozen codebook that separates problems of the field from limits of a single study; 2,087 of the passages state an open problem in the authors&#8217; voice or from the paper&#8217;s own data, and 372 of the 388 papers state at least one. A separate census of the 90 most cited eligible papers (30 per period) yields 940 problem passages. <span class="todo">one or two sentences with the frozen categories and the prevalence they produce.</span> The review contributes a sampling-based design for estimating how often each problem is stated, a codebook that keeps the prevalence interpretable, and a protocol and artifact set that other reviews can reuse.</p>
+  </section>
+
+  <div class="meta-blocks">
+    <div>
+      <h2>CCS Concepts</h2>
+      <ul>
+        <li>&#8226; Software and its engineering &#8594; Software creation and management.</li>
+        <li>&#8226; General and reference &#8594; Surveys and overviews.</li>
+        <li>&#8226; Computing methodologies &#8594; Artificial intelligence &#8594; Natural language processing.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Keywords</h2>
+      <p>AI-assisted software development; open problems; bibliometric review; research agenda; large language models; sampling.</p>
+      <p class="footnote">Anonymous Author(s). 2027. Open Problems in AI-Assisted Software Development: An AI-Assisted Bibliometric Review. In <i>Proceedings of the 31st International Conference on Evaluation and Assessment in Software Engineering (EASE 2027)</i>, June 15&#8211;18, 2027, Hanoi, Vietnam. ACM, New York, NY, USA.</p>
+    </div>
+  </div>
+
+  <div class="columns">
+
+    <h2>1&nbsp;&nbsp;Introduction</h2>
+
+    <p class="first">Code generation moved from research prototype to daily practice in a few years. Large language models now complete code inside the editor, answer questions about a repository, write tests, repair builds and, increasingly, act through agents that edit files and run commands. The research followed the practice: our discovery base alone collects <b>38,417 records</b> published between 2021 and 2026 across 33 search themes, from code completion to governance. Volume, however, is not a map. Knowing that thousands of papers exist does not tell us what the field believes remains unsolved.</p>
+
+    <p>Surveys of AI-assisted software engineering map techniques, benchmarks and application areas. Research-agenda and vision papers state problems from the position of their authors. Both are useful and neither estimates how widely a problem is stated. That estimate matters. A problem named by two in five papers and a problem named by one in fifty call for different agendas, and the difference is invisible in a narrative review that quotes the most memorable papers. It is also invisible in a bibliometric map built from citations, because citation counts measure attention to a paper, not the reach of a claim inside the papers.</p>
+
+    <p>This paper treats each statement of a problem of the field as data. We sample eligible papers at random, read them in full, extract the passages in which they state that something is open, unsolved or holding the practice back, anchor every passage to its page, and group the passages into categories. Prevalence is then the share of eligible papers stating at least one problem in a category, estimated with the sample weights. The design separates three questions that are usually conflated: what a paper says (extraction), what the category is (coding), and whether the problem is real (outside the scope of a review).</p>
+
+    <p>We ask four questions. <b>RQ1</b>: which open problems does the literature state, and how prevalent is each? <b>RQ2</b>: how does the map vary by period, topic, AI paradigm and the presence of human participants? <b>RQ3</b>: what do the most cited papers emphasise, compared with the random sample? <b>RQ4</b>: which problems are stated rarely enough that a sample of this size cannot bound their prevalence, and what does that imply for the research agenda?</p>
+
+    <p>The contributions are: (i) a sampling-based design for estimating problem prevalence from full texts, with a codebook that keeps the unit of analysis stable; (ii) an empirical map of the problems the literature states, with intervals and a sensitivity analysis; (iii) a comparison between the random sample and a census of the most cited eligible papers; and (iv) a protocol, the extraction records and the code that make the result auditable and extensible.</p>
+
+    <p>The review is AI-assisted and says so. Language-model agents read the full texts and record the passages under a codebook that the authors approved and froze; scripts check every quote against its page; independent persona models recode a random subset blind to the proposed categories, and we report model&#8211;model agreement. The model does extraction, which is reporting. Choosing what counts as a category, and deciding what the map means, remain with the authors. The AI-use disclosure in §3.8 records the models and the stages, and the authors take responsibility for the content.</p>
+
+    <h2>2&nbsp;&nbsp;Background and Related Work</h2>
+
+    <h3>2.1&nbsp;&nbsp;Secondary studies in software engineering</h3>
+
+    <p>Systematic literature reviews and systematic mapping studies are the field&#8217;s established instruments for organising evidence [1, 2]. Their guidelines fix the protocol before the search, report the selection flow and separate description from synthesis [3, 4]. Reporting standards such as PRISMA and its scoping extension make the flow auditable [5, 6]. Snowballing complements database search when the literature is scattered across venues [3]. These instruments are built for questions of the form &#8220;what does the evidence say about X&#8221;, where each primary study contributes a result. Our question is different: we do not pool effects, we count how often a statement appears, and the unit is a problem passage rather than a study outcome. The protocol borrows the discipline of the guidelines (a frozen frame, a documented selection flow, a fixed coding scheme) and adapts the reporting to a prevalence estimand.</p>
+
+    <h3>2.2&nbsp;&nbsp;Bibliometric reviews</h3>
+
+    <p>Bibliometric reviews describe a field through its publications: counts by year, venue and country, co-authorship, citation and co-word maps [7&#8211;9]. They are strong at structure and weak at content, because a citation or a keyword does not say what a paper maintains. Our design keeps the bibliometric frame, which is what makes the sample and the strata possible, and moves the content analysis to the full text. The discovery base behind this paper was built for that purpose: it combines Semantic Scholar and arXiv, enriches records with institutions, references and embeddings, and codes a large hand-annotated sample. The review uses the base as a sampling frame, not as evidence.</p>
+
+    <h3>2.3&nbsp;&nbsp;Research on AI-assisted software development</h3>
+
+    <p>The literature we review is itself young and heterogeneous. Systematic reviews of large language models for software engineering organise the techniques and tasks, and list open problems as a closing section [10, 11]. Empirical studies measure productivity [12, 20], usability, trust and security [13&#8211;16] in controlled or observational settings. Each of these strands names problems; none estimates how widely the field states them. The distinction is the same one that separates a survey&#8217;s &#8220;future work&#8221; paragraph from a measurement of the field&#8217;s future-work paragraphs.</p>
+
+    <h3>2.4&nbsp;&nbsp;Automating the review</h3>
+
+    <p>Automation in evidence synthesis has concentrated on retrieval and screening, where recall and precision can be measured against human decisions [17&#8211;19]. Extraction and coding are harder: the output is text, the categories are interpretive, and errors are silent. Language models change the cost of both, and the risk. Our response is to bound the model&#8217;s role: extraction is reporting under a frozen codebook, every quote is checked by script, and the coding scheme is proposed by the model but approved and frozen by the authors before any count. The agreement study measures the two together, because an extraction error and a coding error are not separable at a cost the study can pay.</p>
+
+    <h3>2.5&nbsp;&nbsp;Positioning</h3>
+
+    <p>This review sits between the systematic map and the research agenda. It does not judge whether a stated problem is real, important or solved; it measures how often the literature says it is open, with what scope and in which part of the field. That is a descriptive claim about research attention, and we treat it as such throughout.</p>
+
+    <h2>3&nbsp;&nbsp;Method</h2>
+
+    <h3>3.1&nbsp;&nbsp;Design and estimands</h3>
+
+    <p>The population is papers whose object is AI applied to <b>professional software development</b>. Education papers count only when they study a behavioural construct; papers about software engineering <i>for</i> AI (benchmarks of models, infrastructure for training) are out. The unit of analysis is the paper. Inside a paper, the unit of extraction is a <b>problem passage</b>: a passage that presents a limitation of the current state, whether the technology, the practice or the research, as unsolved, open or holding something back.</p>
+
+    <p>Each passage carries two tags. <b>Voice</b> records who presents the problem: the authors, the paper&#8217;s own data, or earlier literature. <b>Status</b> records what the paper does with it: open, the motivation its own contribution targets, or claimed solved by its own work. The headline count uses <b>open</b> passages in the authors&#8217; voice or backed by the paper&#8217;s data; passages reported only from earlier literature are kept for other analyses but not counted, or a problem would be counted again in every paper that cites it. A paper counts for a category when at least one of its passages is assigned to it. The estimand is the proportion of eligible papers that state at least one problem in the category, with the sampling weights.</p>
+
+    <h3>3.2&nbsp;&nbsp;Discovery base and screening frame</h3>
+
+    <p>The discovery base combines Semantic Scholar and arXiv records published between 2021 and 2026, deduplicated across sources, and enriched with institutions, countries, references, embeddings and a hand-annotated sample. It holds <b>38,417 records</b> and 137 fields at the time of writing. The base is a discovery instrument: it points to papers, it is not itself a set of evidence.</p>
+
+    <p>At sampling time, the screening frame was fixed at <b>30,959 unique records</b> with a usable abstract and a publication date in the period. Duplicate versions were merged on DOI, arXiv identifier or a normalised title of at least five words, keeping the published version and, among equals, the more cited record (24 records dropped). The frame was then frozen: the sample refers to it, and later expansion of the discovery base does not enter the frame. The sampling-time base held 32,270 records; 30,959 met the frame criteria and were frozen, and the later expansion to 38,417 records is outside the frame.</p>
+
+    <p>Four strata were sampled. <b>Core</b> holds records the base codes as relevant core papers and that are not about programming education. <b>Core-education-construct</b> holds core education papers with a behavioural keyword. <b>Core-education-other</b> holds the remaining core education papers. <b>Out-uncertain</b> holds records the base codes as outside the core but uncertain, a stratum kept because it contains technical software-engineering papers the base&#8217;s relevance model may have misclassified. Periphery records and confidently out-of-scope records were left out, and the coverage loss is reported rather than hidden: the labelled checks put eligibility in those groups at 1/23, 0/40 and 0/75 respectively.</p>
+
+    <h3>3.3&nbsp;&nbsp;Sampling and response</h3>
+
+    <p>The allocation is proportional to the estimated number of eligible papers in each stratum, which is close to a self-weighting sample: the screening fraction is <b>3.61%</b> of the estimated 11,071 eligible papers, and each stratum receives screens in proportion to its size, not to its eligibility rate. Papers screened and found ineligible are dropped, never replaced by hand-picked papers. Table 1 gives the frame size, the screens and the eligible papers per stratum.</p>
+
+    <table>
+      <caption><span class="tnum">Table 1.</span> Sampling frame, screens and eligible papers by stratum. The four strata total 21,832 of the 30,959 frame records; the remaining 9,127 (periphery and confidently out-of-scope) are excluded and their coverage loss is reported in the text.</caption>
+      <thead>
+        <tr>
+          <th>Stratum</th>
+          <th class="num">Frame N</th>
+          <th class="num">Screened</th>
+          <th class="num">Eligible</th>
+          <th class="num">Rate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Core</td><td class="num">11,177</td><td class="num">404</td><td class="num">364</td><td class="num">90.1%</td></tr>
+        <tr><td>Core, education with construct</td><td class="num">417</td><td class="num">15</td><td class="num">7</td><td class="num">46.7%</td></tr>
+        <tr><td>Core, other education</td><td class="num">1,066</td><td class="num">40</td><td class="num">12</td><td class="num">30.0%</td></tr>
+        <tr><td>Out, uncertain</td><td class="num">9,172</td><td class="num">331</td><td class="num">21</td><td class="num">6.3%</td></tr>
+        <tr class="total"><td>Total</td><td class="num">21,832</td><td class="num">790</td><td class="num">404</td><td class="num">51.1%</td></tr>
+      </tbody>
+    </table>
+
+    <p>Of the 404 eligible papers, full texts were obtained for <b>391 (96.8%)</b> and extracted for <b>388 (96.0%)</b>. Thirteen papers had no accessible full text and three were held for a second reading at the time of this draft. Nonresponse is reported within the stratum and is not replaced; the sensitivity analysis in &#167;3.7 states its effect.</p>
+
+    <h3>3.4&nbsp;&nbsp;Full-text extraction</h3>
+
+    <p>The extraction codebook was drafted with the authors, piloted on ten papers (five whose abstract the base codes as involving humans, five without) and revised after the authors read the pilot records against the papers. It was frozen at version 0.1 on 2026-11-26. The pilot measured recall, not only precision: of eighteen issues the authors raised, the re-extraction captured eleven, three in part and missed four, all single sentences buried inside a paragraph about something else. The codebook accepts that residual error and measures it in the agreement study.</p>
+
+    <p>One agent per paper reads the extracted text, records every problem passage with a verbatim quote, the physical page and a standalone restatement, and also records practices (what people, teams or organisations do with AI tools), the paper&#8217;s key claims, its topic (one of fifteen classes), the AI paradigms it studies (six classes), its contributions (six types), the benchmarks, languages and models it evaluates, the participant group and size, and whether it releases code or data. A script rejects any record whose fields break the codebook and any quote that is not verbatim on its cited page. A passage may run onto the next page and is anchored where it starts.</p>
+
+    <p>The extraction produced <b>3,629 problem passages</b> in the 388 sample papers: 2,470 open, 992 motivation and 167 claimed solved; 2,060 in the authors&#8217; voice, 1,161 from the paper&#8217;s own data and 408 from earlier literature. The headline count (open, in the authors&#8217; voice or from their data) is <b>2,087 passages</b>, and <b>372 of the 388 papers (95.9%)</b> state at least one. The median paper states eight problem passages; the densest states 68, a survey whose structure the extraction keeps. The same pass recorded <b>593 practices</b> (255 observed, 338 recommended). Table 2 summarises the yield.</p>
+
+    <table>
+      <caption><span class="tnum">Table 2.</span> Extraction yield. The sample and the influential set are read with the same codebook and reported apart, so nothing drawn with certainty can enter the prevalence.</caption>
+      <thead>
+        <tr>
+          <th></th>
+          <th class="num">Sample (388)</th>
+          <th class="num">Influential, extra (86)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Problem passages</td><td class="num">3,629</td><td class="num">940</td></tr>
+        <tr><td>&#160;&#160;open</td><td class="num">2,470</td><td class="num">688</td></tr>
+        <tr><td>&#160;&#160;motivation</td><td class="num">992</td><td class="num">212</td></tr>
+        <tr><td>&#160;&#160;claimed solved</td><td class="num">167</td><td class="num">40</td></tr>
+        <tr><td>Headline (open, authors or data)</td><td class="num">2,087</td><td class="num">&#8212;</td></tr>
+        <tr><td>Papers stating a headline problem</td><td class="num">372 (95.9%)</td><td class="num">&#8212;</td></tr>
+        <tr><td>Practices</td><td class="num">593</td><td class="num">115</td></tr>
+        <tr><td>&#160;&#160;observed</td><td class="num">255</td><td class="num">85</td></tr>
+        <tr><td>&#160;&#160;recommended</td><td class="num">338</td><td class="num">30</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.5&nbsp;&nbsp;The influential set</h3>
+
+    <p>A random sample gives a landmark paper a 3.61% chance of being drawn, so the most cited papers are read as a <b>census of the top</b>. Per period (up to 2024, 2025, 2026), the frame&#8217;s papers were ranked by cumulative citations on a fixed Semantic Scholar snapshot (2026-11-23), screened in rank order and the first 30 eligible papers per period were taken, for <b>90 papers</b>. Two versions of the same paper were merged by hand when the titles differed. Four of the 90 are already in the sample; the other 86 were gathered and extracted in a separate directory, under the same codebook. The set is reported apart from every percentage, and it answers RQ3: what the most cited papers emphasise, compared with the random sample.</p>
+
+    <h3>3.6&nbsp;&nbsp;Coding frame and clustering</h3>
+
+    <p>Grouping the extracted problems into categories is selection, not extraction, so the scheme is decided with the authors and frozen before the count. The group chose a <b>semantic clustering produced with a language model</b> rather than embeddings or density-based clustering: a problem line is a semantic unit, and lexical or embedding similarity groups wording rather than meaning. The model proposes the grouping, the authors approve it, and every passage is then assigned to exactly one category in a separate pass.</p>
+
+    <p><span class="todo">the similarity criterion (same problem across different technologies or settings), the granularity of a category, the merge rule for near-duplicates, the model and prompt, the stability check across runs, and the 60-paper blind agreement study that decides which categories survive.</span></p>
+
+    <h3>3.7&nbsp;&nbsp;Estimation, uncertainty and sensitivity</h3>
+
+    <p>Prevalence is estimated with the stratum weights <i>N/n</i>, where a paper found ineligible is dropped from its stratum&#8217;s denominator while the stratum size stays fixed. Intervals are reported for every estimate; at the realised sample size, a problem stated by 20% of eligible papers has a 95% margin of roughly &#177;4 points, and one at 10% roughly &#177;3 points, which is enough to separate the common problems and not enough to rank the rare ones. The paper reports the interval and stops there; no significance test is attached to a difference between two categories.</p>
+
+    <p>Three sensitivity analyses are planned. The first is the borderline eligibility list: 38 papers whose labels the reviewer flagged are re-estimated apart, never changing a frozen label. The second is nonresponse: the 16 eligible papers without an extracted record are reported within the stratum, and the estimate is repeated with the extreme assumption that all of them, or none, state a given category. The third is the unseen tail: problems stated by a single paper estimate how much of the field a sample of this size does not cover, using Good&#8211;Turing coverage and Chao1 richness [21, 22], and a purposive list of problems known from the vault&#8217;s debates but absent from the sample is reported separately, outside the percentages.</p>
+
+    <h3>3.8&nbsp;&nbsp;AI use and reproducibility</h3>
+
+    <p>Extraction used Claude Sonnet 5.5 agents, one per paper, under codebook 0.1; the codebook was drafted with Claude Opus 5.5 and frozen by the authors on 2026-11-26. Every quote is checked against the page by script, the extraction records are kept as data, and the prompts and model identifiers travel with them. The authors did the eligibility labelling and approved the codebook. The agreement study is model&#8211;model (D59): independent personas recode 60 papers blind to the categories, and we report κ between the extraction model and the personas; the paper claims no human validation. The clustering and the manuscript were drafted and edited with DeepSeek V4.1 Flash. The authors reviewed the records, the analysis and every section and take responsibility for the content under the ACM policy on AI-generated content. The artifact is released under the SIGSOFT Open Science Policy, anonymised at submission.</p>
+
+    <div class="draftbox">
+      <h2>Draft status — clustering pass (not for submission)</h2>
+      <p>As of 2026-12-01, the first pass has assigned <b>3,629 of 3,629</b> problem passages (100%) to <b>51 provisional categories</b>, with no assignment conflicts. The scheme is not frozen; G1 will merge the over-split categories before any prevalence is computed.</p>
+      <p>Largest provisional categories (passages): evaluation-general 300; complex-task-effectiveness 257; output-reliability 230; metric-validity 219; repo-context 169; adaptation-cost 168; data-quality-and-availability 157; test-generation-quality 151; agent-safety 140; tooling-drift 114; benchmark-representativeness 108; overreliance-learning 107.</p>
+      <p>Remaining: pass B for stability, the G1 merge pack, the frozen scheme, and the counts behind §4.4–4.6.</p>
+    </div>
+
+    <h2>4&nbsp;&nbsp;Results</h2>
+
+    <h3>4.1&nbsp;&nbsp;The sample and the extraction profile</h3>
+
+    <p>The realised sample is recent and technical. Nearly half of the extracted papers (180, 46.4%) are from 2026, 130 from 2025, 54 from 2024 and 24 from 2021&#8211;2023, which mirrors the growth of the discovery base and is a property of the field, not of the sampling. Code generation and completion is the largest topic (91 papers, 23.5%), followed by testing and verification (52, 13.4%), security (38, 9.8%), repair and debugging (30, 7.7%) and evaluation methodology (30, 7.7%). Papers that study or use an assistant are the largest paradigm group (168 papers, counting papers in more than one paradigm), followed by fixed pipelines (150), agents (100) and multi-agent systems (57). Only <b>66 papers (17.0%)</b> involve people at all: 28 study students, 28 professionals and 10 both. The remaining 322 (83.0%) state their problems without a human participant in the study. Table 3 gives the composition.</p>
+
+    <table>
+      <caption><span class="tnum">Table 3.</span> Composition of the 388 extracted sample papers. Topics are exclusive; paradigms, contributions and participants are counted from the record, and paradigms overlap.</caption>
+      <thead>
+        <tr><th>Dimension</th><th>Category</th><th class="num">Papers</th><th class="num">Share</th></tr>
+      </thead>
+      <tbody>
+        <tr><td rowspan="4">Year</td><td>2026</td><td class="num">180</td><td class="num">46.4%</td></tr>
+        <tr><td>2025</td><td class="num">130</td><td class="num">33.5%</td></tr>
+        <tr><td>2024</td><td class="num">54</td><td class="num">13.9%</td></tr>
+        <tr><td>2021&#8211;2023</td><td class="num">24</td><td class="num">6.2%</td></tr>
+        <tr><td rowspan="5">Topic (top 5)</td><td>Generation and completion</td><td class="num">91</td><td class="num">23.5%</td></tr>
+        <tr><td>Testing and verification</td><td class="num">52</td><td class="num">13.4%</td></tr>
+        <tr><td>Security</td><td class="num">38</td><td class="num">9.8%</td></tr>
+        <tr><td>Repair and debugging</td><td class="num">30</td><td class="num">7.7%</td></tr>
+        <tr><td>Evaluation methodology</td><td class="num">30</td><td class="num">7.7%</td></tr>
+        <tr><td rowspan="3">Paradigm (top 3)</td><td>Assistant</td><td class="num">168</td><td class="num">43.3%</td></tr>
+        <tr><td>Fixed LLM pipeline</td><td class="num">150</td><td class="num">38.7%</td></tr>
+        <tr><td>Agent</td><td class="num">100</td><td class="num">25.8%</td></tr>
+        <tr><td rowspan="3">Participants</td><td>None</td><td class="num">322</td><td class="num">83.0%</td></tr>
+        <tr><td>Professionals and/or students</td><td class="num">66</td><td class="num">17.0%</td></tr>
+        <tr><td>&#160;&#160;of which students</td><td class="num">28</td><td class="num">7.2%</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4.2&nbsp;&nbsp;What a stated problem looks like</h3>
+
+    <p>Almost every paper states a problem of the field. Of the 388 extracted papers, 372 state at least one open problem in the authors&#8217; voice or from their own data, and the passages are not confined to the future-work section: they sit in introductions, results interpretations, discussions and limitations, which is why the whole text is read. Two in every three passages are stated as open (2,470 of 3,629); the remainder are the motivation a paper&#8217;s own contribution targets or a problem the paper claims to have solved. Passages reported only from earlier work are 408 and stay out of the headline, so a frequently cited claim does not inflate the prevalence of the problem it reports.</p>
+
+    <p>The density matters for the reading of the map. A median of eight passages per paper means that categories have to be built at a level that absorbs a full argument, and the densest record (68 passages, a survey) shows how far a single paper can go. A paper counts once per category, however many passages it states, so the estimand is the reach of a problem across papers, not the number of times it is mentioned. The distribution is right-skewed. The median paper states eight passages (interquartile range 6&#8211;11), 39.7% of papers state ten or more and only 2.1% state two or fewer; the 95th percentile is 19 and the maximum is 68. The count therefore separates two kinds of paper: the many that state a handful of problems in passing and the few, mostly surveys and agenda papers, whose structure is itself a list of open problems. Categories built at the level of the passage absorb both without letting the densest paper dominate, because a paper counts once per category.</p>
+
+    <h3>4.3&nbsp;&nbsp;The influential set</h3>
+
+    <p>The 90 most cited eligible papers state 940 problems (688 open, 212 motivation and 40 claimed solved) and 115 practices, or 10.9 problems per paper against 9.4 in the sample. The set is not a sample and is not weighted; its role is to show what the field&#8217;s most cited work emphasises. <span class="todo">the comparison of categories between the influential set and the sample, once the frame is frozen.</span></p>
+
+    <h3>4.4&nbsp;&nbsp;The categories and their prevalence</h3>
+
+    <p><span class="todo">RQ1. The frozen category scheme, one row per category, with the weighted share of eligible papers stating it and the interval. This is the paper&#8217;s main result and is written only after the scheme is frozen.</span></p>
+
+    <h3>4.5&nbsp;&nbsp;Variation across the field</h3>
+
+    <p><span class="todo">RQ2. Prevalence by period, topic, paradigm and participant group; the 2026 share and the small number of papers with people constrain what can be said, and the text should say so.</span></p>
+
+    <h3>4.6&nbsp;&nbsp;The unseen tail</h3>
+
+    <p><span class="todo">RQ4. Good&#8211;Turing coverage and Chao1 estimate, the purposive list from the vault, and what the sample cannot bound.</span></p>
+
+    <h2>5&nbsp;&nbsp;Discussion</h2>
+
+    <p>The map measures research attention, not importance. A problem can be rare in the literature for good reasons (it is hard to measure), bad reasons (it belongs to a community that publishes elsewhere) or because the field has moved past it. A problem can be frequent because it is real, because it is easy to state, or because it is the next step a benchmark invites. The paper keeps this distinction explicit and uses prevalence to organise the agenda, not to settle it.</p>
+
+    <p>One pattern in the profile deserves the authors&#8217; reading rather than the method&#8217;s: the problems are stated overwhelmingly by papers without human participants. Only <b>66 of the 388 extracted papers (17.0%)</b> involve people at all, and the remaining 322 state their problems about trust, skill, collaboration, security and governance without observing a developer, a team or an organisation. The imbalance is not a defect of the corpus; it is a property of a young literature that has measured code more easily than work. It does, however, bound what the map can claim. A problem can be prevalent in the literature and still have little evidence about how it appears in practice, and the behavioural claims that our largest clusters report must be read as the field&#8217;s stated concerns, not as measured effects. The review therefore treats prevalence as a map of attention and points to the behavioural front as the place where the next measurements are needed.</p>
+
+    <p>The recency of the corpus is the second constraint. With 46.4% of the sample from 2026, the map is a snapshot of a field whose vocabulary and benchmarks change within a year; a category that is rare today may be the standard framing in six months. The review is designed to be rerun, and the frozen frame and records make the next snapshot comparable.</p>
+
+    <p>Read together, the measured profile and the argument that motivated the study point in one direction: the field&#8217;s centre of gravity is moving from writing code to specifying, constraining and verifying what an agent does. The largest clusters in the provisional map name context, evaluation, security and governance as the recurring limitations; each is a problem about intent, and about the knowledge a system needs to act on it, not about the syntax of a function. The review does not claim that this shift is complete, or that the categories prove it. It records that the literature states these problems more often than it states the mechanics of generation, and that the most cited papers emphasise them as well.</p>
+
+    <p>For researchers, the implication is a measurement agenda: the problems that matter most are the ones with the least human evidence. A study that pairs a stated problem with a population, a task and an outcome would do more for the field than another benchmark that saturates. For tool builders, the map points to context, verification and containment as the recurring bottlenecks, and to the evaluation of agents as the place where a gain in capability is easiest to overstate. For organisations, the governance cluster is a reminder that adoption is not only a tooling decision: review capacity, policy and the ability to audit what an agent did are part of the system the tools enter.</p>
+
+    <p>The authors&#8217; longer argument — that software engineering is moving toward an engineering of intention, with a shared knowledge layer and governed agents — is an interpretation of this map, not a result of it. The map is consistent with that argument where the literature states context, intent and oversight as open; it cannot establish the argument, and the paper keeps the two apart. The next snapshot, with the same protocol, will show whether the shift is a trend or a moment.</p>
+
+    <p><span class="todo">tighten after the frozen categories: name the two or three clusters the argument rests on, with their prevalence and intervals.</span></p>
+
+    <h2>6&nbsp;&nbsp;Threats to Validity</h2>
+
+    <p><b>Construct validity.</b> The review measures what the literature says, not what is true. The line between a problem of the field and a limitation of the study&#8217;s own design is a codebook rule, tested in the pilot; the line between a passing mention and a stated problem is another. The codebook is frozen and public, and the residual recall error measured in the pilot is accepted and reported.</p>
+
+    <p><b>Internal validity.</b> Extraction is done by language models. The pilot found no wrong captures and a recall gap on single sentences inside unrelated paragraphs; the agreement study has independent persona models recode 60 papers, and we report model&#8211;model κ, with categories with poor agreement merged or dropped before the ranking. The paper states that this is not human validation. Eligibility rests on one human labeller, with a reviewed recheck; the base&#8217;s own relevance model was not used for the final decision because it failed the pre-registered precision and recall criteria.</p>
+
+    <p><b>External validity.</b> The four sampled strata cover 21,832 of 30,959 frame records; the excluded periphery and confidently out-of-scope groups showed near-zero eligibility in the labelled checks, and the loss is reported rather than assumed away. The frame was frozen at sampling time, the discovery base has since grown, and the additions are not represented in the sample. Geography is uneven: institutions and countries are missing for a large share of the base, already declared as a bias in the base&#8217;s own report, and the review does not repair it. The 2026 share limits any claim about a stable field.</p>
+
+    <p><b>Statistical conclusion validity.</b> The realised sample bounds common problems and not rare ones. Intervals are reported without significance tests, and the unseen-tail estimate states the limits of coverage. The three sensitivity analyses (borderline labels, nonresponse, unseen tail) are part of the result, not an appendix.</p>
+
+    <h2>7&nbsp;&nbsp;Conclusion</h2>
+
+    <p>This paper asks what the AI-assisted software development literature says remains unsolved, and how widely it says it. It answers with a sampling design, a frozen codebook and an extraction of 388 full texts plus a census of the 90 most cited eligible papers, organised so that the answer is a prevalence with an interval rather than a list of quotations. <span class="todo">the two or three findings the frozen map produces, and the agenda they support.</span> The protocol and the records are released so that the next snapshot of a fast-moving field can be measured against this one.</p>
+
+    <h2>Data Availability</h2>
+
+    <p>The code is released under the MIT licence in the project&#8217;s GitHub repository. The extraction records, the codebook and the sampling files are released with the paper under a data licence (CC-BY-4.0 proposed). Because the public repository identifies the authors, the double-anonymous review points to an anonymised copy of the same bundle; the public URL and the final licence are in the camera-ready. <span class="todo">insert the anonymised artifact URL before submission.</span></p>
+
+  </div>
+
+  <hr class="section-rule">
+
+  <h2 style="font-size:10pt; margin:12pt 0 5pt;">References</h2>
+
+  <div class="refs">
+    <ol>
+      <li>Kitchenham, B. A., and Charters, S. <i>Guidelines for performing systematic literature reviews in software engineering.</i> Technical Report EBSE 2007-001, Keele University and Durham University, 2007.</li>
+      <li>Petersen, K., Feldt, R., Mujtaba, S., and Mattsson, M. Systematic mapping studies in software engineering. In <i>Proceedings of the 12th International Conference on Evaluation and Assessment in Software Engineering (EASE)</i>, 2008, 68&#8211;77.</li>
+      <li>Wohlin, C. Guidelines for snowballing in systematic literature studies and a replication in software engineering. In <i>Proceedings of the 18th International Conference on Evaluation and Assessment in Software Engineering (EASE)</i>, 2014.</li>
+      <li>Brereton, P., Kitchenham, B. A., Budgen, D., Turner, M., and Khalil, M. Lessons from applying the systematic literature review process within the software engineering domain. <i>Journal of Systems and Software</i> 80, 4 (2007), 571&#8211;583.</li>
+      <li>Page, M. J., McKenzie, J. E., Bossuyt, P. M., et al. The PRISMA 2020 statement: an updated guideline for reporting systematic reviews. <i>BMJ</i> 372 (2021), n71.</li>
+      <li>Tricco, A. C., Lillie, E., Zarin, W., et al. PRISMA extension for scoping reviews (PRISMA-ScR): checklist and explanation. <i>Annals of Internal Medicine</i> 169, 7 (2018), 467&#8211;473.</li>
+      <li>Donthu, N., Kumar, S., Mukherjee, D., Pandey, N., and Lim, W. M. How to conduct a bibliometric analysis: An overview and guidelines. <i>Journal of Business Research</i> 133 (2021), 285&#8211;296.</li>
+      <li>van Eck, N. J., and Waltman, L. Software survey: VOSviewer, a computer program for bibliometric mapping. <i>Scientometrics</i> 84, 2 (2010), 523&#8211;538.</li>
+      <li>Aria, M., and Cuccurullo, C. bibliometrix: An R-tool for comprehensive science mapping analysis. <i>Journal of Informetrics</i> 11, 4 (2017), 959&#8211;975.</li>
+      <li>Hou, X., Zhao, Y., Liu, Y., Yang, Z., Wang, K., Li, L., Luo, X., Lo, D., Grundy, J., and Wang, H. Large language models for software engineering: A systematic literature review. <i>ACM Transactions on Software Engineering and Methodology</i> 33, 8 (2024).</li>
+      <li>Fan, A., Gokkaya, B., Harman, M., Lyubarskiy, M., Sengupta, S., Yoo, S., and Zhang, J. M. Large language models for software engineering: Survey and open problems. <i>arXiv:2310.03533</i>, 2023.</li>
+      <li>Peng, S., Kalliamvakou, E., Cihon, P., and Demirer, M. The impact of AI on developer productivity: Evidence from GitHub Copilot. <i>arXiv:2302.06590</i>, 2023.</li>
+      <li>Vaithilingam, P., Zhang, T., and Glassman, E. L. Expectation vs. experience: Evaluating the usability of code generation tools powered by large language models. In <i>CHI Conference on Human Factors in Computing Systems Extended Abstracts</i>, 2022.</li>
+      <li>Perry, N., Srivastava, M., Kumar, R., and Boneh, D. Do users write more insecure code with AI assistants? In <i>Proceedings of the ACM SIGSAC Conference on Computer and Communications Security (CCS)</i>, 2023.</li>
+      <li>Mozannar, H., Bansal, G., Fourney, A., and Horvitz, E. Reading between the lines: Modeling user behavior and costs in AI-assisted programming. In <i>Proceedings of the CHI Conference on Human Factors in Computing Systems</i>, 2024.</li>
+      <li>Barke, S., James, M. B., and Polikarpova, N. Grounded Copilot: How programmers interact with code-generating models. <i>Proceedings of the ACM on Programming Languages</i> 7, OOPSLA1 (2023), 85&#8211;111.</li>
+      <li>van Dinter, R., Tekinerdogan, B., and Catal, C. Automation of systematic literature reviews: A systematic literature review. <i>Information and Software Technology</i> 136 (2021), 106589.</li>
+      <li>Marshall, I. J., and Wallace, B. C. Toward systematic review automation: a practical guide to using machine learning tools in research synthesis. <i>Systematic Reviews</i> 8 (2019), 163.</li>
+      <li>O&#8217;Mara-Eves, A., Thomas, J., McNaught, J., Miwa, M., and Ananiadou, S. Using text mining for study identification in systematic reviews: a systematic review of current approaches. <i>Systematic Reviews</i> 4 (2015), 5.</li>
+      <li>Ziegler, A., Kalliamvakou, E., Li, X. A., Rice, A., Rifkin, D., Simister, S., Sittampalam, G., and Aftandilian, E. Productivity assessment of neural code completion. In <i>Proceedings of the 6th ACM SIGPLAN International Symposium on Machine Programming (MAPS)</i>, 2022.</li>
+      <li>Good, I. J. The population frequencies of species and the estimation of population parameters. <i>Biometrika</i> 40, 3&#8211;4 (1953), 237&#8211;264.</li>
+      <li>Chao, A. Nonparametric estimation of the number of classes in a population. <i>Scandinavian Journal of Statistics</i> 11, 4 (1984), 265&#8211;270.</li>
+    </ol>
+    <p class="note"><span class="todo">add the corpus-internal citations once the categories are frozen, and check every entry against the published record before submission.</span></p>
+  </div>
+
+</main>
+
+<script>
+  (function () {
+    var btnNotes = document.getElementById('btn-notes');
+    var btnPrint = document.getElementById('btn-print');
+
+    btnNotes.addEventListener('click', function () {
+      var hidden = document.body.classList.toggle('hide-notes');
+      btnNotes.textContent = hidden ? 'Draft notes: off' : 'Draft notes: on';
+      btnNotes.classList.toggle('active', !hidden);
+    });
+
+    btnPrint.addEventListener('click', function () { window.print(); });
+  })();
+</script>
+
+</body>
+</html>
