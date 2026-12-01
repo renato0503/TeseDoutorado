@@ -309,6 +309,24 @@
     color: #333;
   }
 
+  figure.fig {
+    margin: 6pt 0 8pt;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  figure.fig img { width: 100%; height: auto; display: block; }
+
+  figure.fig figcaption {
+    font-size: 7.9pt;
+    line-height: 1.25;
+    margin-top: 3pt;
+    color: #222;
+    text-align: left;
+  }
+
+  figure.fig figcaption .tnum { font-weight: 700; }
+
   /* ---------- print ---------- */
 
   @page { size: letter; margin: 0.75in 0.7in; }
@@ -558,31 +576,26 @@
 
     <h3>4.3&nbsp;&nbsp;The influential set</h3>
 
-    <p>The 90 most cited eligible papers state 940 problems (688 open, 212 motivation and 40 claimed solved) and 115 practices, or 10.9 problems per paper against 9.4 in the sample. The set is not a sample and is not weighted, so we compare the share of papers within each set. The rank order is close &#8212; Spearman <b>0.94</b> at theme level and <b>0.82</b> at category level &#8212; and the differences are systematic rather than random. The most cited papers state <b>unrepresentative benchmarks</b> 19.6 points more often (31.7% against 12.1%), <b>benchmark contamination</b> 12.8 more (17.1% against 4.3%) and data and training problems 13.0 more (43.9% against 30.9%), while they state <b>invalid metrics</b> 11.9 points less (11.0% against 22.8%), <b>model dependence</b> 11.5 less (7.3% against 18.8%) and governance 7.1 less (6.1% against 13.2%). The influential set is where the field argues about its benchmarks; the random sample is where it argues about its measurements. Both are evaluation problems, and the difference is which evaluation the paper is positioned to criticise.</p>
+    <p>The 90 most cited eligible papers state 940 problems (688 open, 212 motivation and 40 claimed solved) and 115 practices, or 10.9 problems per paper against 9.4 in the sample. The set is not a sample and is not weighted, so we compare the share of papers within each set. The rank order is close &#8212; Spearman <b>0.94</b> at theme level and <b>0.82</b> at category level &#8212; and the differences are systematic rather than random (Figure 1). The most cited papers state <b>unrepresentative benchmarks</b> 19.6 points more often (31.7% against 12.1%), <b>benchmark contamination</b> 12.8 more (17.1% against 4.3%) and data and training problems 13.0 more (43.9% against 30.9%), while they state <b>invalid metrics</b> 11.9 points less (11.0% against 22.8%), <b>model dependence</b> 11.5 less (7.3% against 18.8%) and governance 7.1 less (6.1% against 13.2%). The influential set is where the field argues about its benchmarks; the random sample is where it argues about its measurements. Both are evaluation problems, and the difference is which evaluation the paper is positioned to criticise.</p>
+
+    <figure class="fig">
+      <img src="figs/fig_influential.svg" alt="Diverging bars: the eight largest differences in category share between the influential set and the random sample; benchmarks and contamination are stated more often in the cited set, invalid metrics and model dependence less.">
+      <figcaption><span class="tnum">Figure 1.</span> Difference in the share of papers stating each category, influential set minus random sample, for the eight largest differences. Positive values mean the cited set states the category more often. Shares are unweighted within each set (<i>n</i> = 388 and 86); the rank correlation across all categories is 0.82.</figcaption>
+    </figure>
 
     <h3>4.4&nbsp;&nbsp;The map and its prevalence</h3>
 
-    <p>Table 4 gives the six themes. <b>Evaluation</b> is stated by <b>65.2%</b> of eligible papers (95% interval 60.4&#8211;70.1): two in three papers say that the field does not yet know how to measure, compare or reproduce what it builds. <b>Capability</b> (47.2%) and <b>security and reliability</b> (46.8%) form a middle band with <b>tooling and operations</b> (40.7%), and problems of <b>data and training</b> (29.5%) and <b>practice and adoption</b> (23.3%) close the map. The ordering is the paper&#8217;s main result: what the literature states most often is not a missing capability but a missing way to evaluate.</p>
+    <p>Figure 2 gives the six themes. <b>Evaluation</b> is stated by <b>65.2%</b> of eligible papers (95% interval 60.4&#8211;70.1): two in three papers say that the field does not yet know how to measure, compare or reproduce what it builds. <b>Capability</b> (47.2%) and <b>security and reliability</b> (46.8%) form a middle band with <b>tooling and operations</b> (40.7%), and problems of <b>data and training</b> (29.5%) and <b>practice and adoption</b> (23.3%) close the map. The ordering is the paper&#8217;s main result: what the literature states most often is not a missing capability but a missing way to evaluate.</p>
+
+    <figure class="fig">
+      <img src="figs/fig_themes.svg" alt="Horizontal bars: evaluation 65.2%, capability 47.2%, security and reliability 46.8%, tooling and operations 40.7%, data and training 29.5%, practice and adoption 23.3%, with 95% intervals.">
+      <figcaption><span class="tnum">Figure 2.</span> The six themes: weighted share of eligible papers stating at least one headline problem in the theme, with 95% bootstrap intervals (2,000 draws). <i>n</i> = 388 extracted papers in 253, 184, 182, 159, 115 and 89 papers per theme, top to bottom.</figcaption>
+    </figure>
+
+    <p>Table 4 opens the themes into the fifteen most stated categories. <b>Unreliable output</b> and <b>effectiveness on complex tasks</b> tie at 28.0%: slightly more than one eligible paper in four states that generated artifacts are subtly wrong or that the tools fail once the task leaves the snippet. <b>Unstudied questions</b> (25.2%) is the single largest evaluation category, followed by <b>invalid metrics</b> (21.8%) and <b>model dependence</b> (17.9%); benchmark representativeness (11.5%), unhelpful feedback (10.5%), inadequate tests and oracles (10.2%) and prompt sensitivity (10.0%) complete the top. A paper can state several categories, so the rows are not a partition and sum past the theme totals.</p>
 
     <table>
-      <caption><span class="tnum">Table 4.</span> The six themes of the frozen scheme. <i>Papers</i> counts papers stating at least one headline problem in the theme; <i>share</i> is the weighted prevalence over eligible papers, with the 95% bootstrap interval.</caption>
-      <thead>
-        <tr><th>Theme</th><th class="num">Papers</th><th class="num">Passages</th><th class="num">Share</th><th class="num">95% CI</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Evaluation</td><td class="num">253</td><td class="num">620</td><td class="num">65.2%</td><td class="num">60.4&#8211;70.1</td></tr>
-        <tr><td>Capability</td><td class="num">184</td><td class="num">358</td><td class="num">47.2%</td><td class="num">42.3&#8211;52.1</td></tr>
-        <tr><td>Security and reliability</td><td class="num">182</td><td class="num">412</td><td class="num">46.8%</td><td class="num">41.8&#8211;51.5</td></tr>
-        <tr><td>Tooling and operations</td><td class="num">159</td><td class="num">281</td><td class="num">40.7%</td><td class="num">36.1&#8211;45.6</td></tr>
-        <tr><td>Data and training</td><td class="num">115</td><td class="num">172</td><td class="num">29.5%</td><td class="num">25.1&#8211;34.1</td></tr>
-        <tr><td>Practice and adoption</td><td class="num">89</td><td class="num">244</td><td class="num">23.3%</td><td class="num">19.5&#8211;27.4</td></tr>
-      </tbody>
-    </table>
-
-    <p>Table 5 opens the themes into the fifteen most stated categories. <b>Unreliable output</b> and <b>effectiveness on complex tasks</b> tie at 28.0%: slightly more than one eligible paper in four states that generated artifacts are subtly wrong or that the tools fail once the task leaves the snippet. <b>Unstudied questions</b> (25.2%) is the single largest evaluation category, followed by <b>invalid metrics</b> (21.8%) and <b>model dependence</b> (17.9%); benchmark representativeness (11.5%), unhelpful feedback (10.5%), inadequate tests and oracles (10.2%) and prompt sensitivity (10.0%) complete the top. A paper can state several categories, so the rows are not a partition and sum past the theme totals.</p>
-
-    <table>
-      <caption><span class="tnum">Table 5.</span> The fifteen most stated categories, with their theme. Shares are weighted prevalence over eligible papers; the interval is the 95% bootstrap interval. The complete 51-category table is in the artifact.</caption>
+      <caption><span class="tnum">Table 4.</span> The fifteen most stated categories, with their theme. Shares are weighted prevalence over eligible papers; the interval is the 95% bootstrap interval. The complete 51-category table is in the artifact.</caption>
       <thead>
         <tr><th>Category</th><th>Theme</th><th class="num">Papers</th><th class="num">Share</th><th class="num">95% CI</th></tr>
       </thead>
@@ -611,7 +624,12 @@
 
     <p>The composition of the field moves the map more than its period does. Evaluation is flat across time (65.9% of the 179 papers from 2026 against 64.9% before), while capability falls from 53.4% to 40.8% and data and training from 34.1% to 24.6%. Papers that study an <b>assistant</b> state more of almost every theme than papers that do not: evaluation 72.6% against 59.8%, security and reliability 53.6% against 42.0%, capability 52.4% against 43.8%. Papers that study <b>agents</b> state practice and adoption less often than the rest (13.7% against 27.7%) and evaluation more often (68.7% against 63.7%).</p>
 
-    <p>The sharpest cut is the presence of people. The 66 papers with participants state <b>practice and adoption</b> at <b>56.1%</b> against <b>16.2%</b> in the 321 without, and the categories they add are over-reliance (37.9%), cognitive load (22.7%) and governance (19.7%); the papers without people lead instead on complex-task effectiveness (29.0%), unreliable output (26.5%) and cost (22.4%). Topic tracks theme as expected: security papers state security problems at 86.8%, testing papers state evaluation problems at 75.0% and capability problems at 26.9%, and repair papers state capability problems at 66.7%. These are within-sample shares, not population estimates, and several cells are small; they describe where each kind of paper sits, and they do not rank the themes again.</p>
+    <p>The sharpest cut is the presence of people (Figure 3). The 66 papers with participants state <b>practice and adoption</b> at <b>56.1%</b> against <b>16.2%</b> in the 321 without, and the categories they add are over-reliance (37.9%), cognitive load (22.7%) and governance (19.7%); the papers without people lead instead on complex-task effectiveness (29.0%), unreliable output (26.5%) and cost (22.4%). Topic tracks theme as expected: security papers state security problems at 86.8%, testing papers state evaluation problems at 75.0% and capability problems at 26.9%, and repair papers state capability problems at 66.7%. These are within-sample shares, not population estimates, and several cells are small; they describe where each kind of paper sits, and they do not rank the themes again.</p>
+
+    <figure class="fig">
+      <img src="figs/fig_gap.svg" alt="Dumbbell chart: share of papers stating each theme in papers without participants (open circles) and with participants (filled circles); practice and adoption rises from 16% to 56%.">
+      <figcaption><span class="tnum">Figure 3.</span> Within-sample share of papers stating each theme, by presence of human participants. Unweighted: <i>n</i> = 321 papers without participants and 66 with. The practice gap is the only large shift between the two groups.</figcaption>
+    </figure>
 
     <h3>4.6&nbsp;&nbsp;Robustness and the unseen tail</h3>
 
@@ -619,7 +637,12 @@
 
     <p><b>Borderline eligibility.</b> The 38 papers flagged as borderline at labelling (D44) expose the sample to a larger shift: 27 of them are in the sample, all labelled eligible on a reading the reviewer also recorded as &#8220;no&#8221;. Excluding them lowers evaluation to 62.7% and moves every other theme by at most 3.0 points, again without changing the order. The frozen label is kept; the alternative is reported, not applied.</p>
 
-    <p><b>The unseen tail is a tail of problems, not of categories.</b> Forty-seven of the 51 categories appear among the 388 papers&#8217; headline passages; one category is stated by a single paper and five by two. Chao1 estimates <b>47.1 categories</b> (95% interval 44.1&#8211;55.0) against the 47 observed, and Good&#8211;Turing coverage is <b>99.7%</b>: at this sample size the scheme is saturated, and a new category is unlikely to appear. What the sample cannot bound is the prevalence of an individual rare problem. That is why the long tail is reported with counts and intervals, and why the paper makes no claim about a problem stated by a handful of papers.</p>
+    <p><b>The unseen tail is a tail of problems, not of categories.</b> Forty-seven of the 51 categories appear among the 388 papers&#8217; headline passages; one category is stated by a single paper and five by two. Chao1 estimates <b>47.1 categories</b> (95% interval 44.1&#8211;55.0) against the 47 observed (Figure 4), and Good&#8211;Turing coverage is <b>99.7%</b>: at this sample size the scheme is saturated, and a new category is unlikely to appear. What the sample cannot bound is the prevalence of an individual rare problem. That is why the long tail is reported with counts and intervals, and why the paper makes no claim about a problem stated by a handful of papers.</p>
+
+    <figure class="fig">
+      <img src="figs/fig_rarefaction.svg" alt="Rarefaction curve of categories observed as papers are read, rising to 47 at 388 papers, with a Chao1 asymptote of 47.1.">
+      <figcaption><span class="tnum">Figure 4.</span> Categories observed as papers are read, averaged over 120 random orders (band: 2.5&#8211;97.5 percentiles); the dashed line is the Chao1 estimate (47.1) and the end point the 47 categories observed.</figcaption>
+    </figure>
 
     <h2>5&nbsp;&nbsp;Discussion</h2>
 
