@@ -339,7 +339,7 @@
 
 <div class="toolbar" role="toolbar" aria-label="Draft controls">
   <span class="brand">Paper 1 · EASE 2027 draft</span>
-  <span class="meta">v0.3 · 2026-12-01 · 3,629/3,629 passages assigned (100%) · 51 provisional categories</span>
+  <span class="meta">v1.0 · 2026-12-01 · scheme frozen · 3,629/3,629 passages · 51 categories in 6 themes</span>
   <span class="spacer"></span>
   <button id="btn-notes" type="button" class="active">Draft notes: on</button>
   <button id="btn-print" type="button">Print / Save as PDF</button>
@@ -361,7 +361,7 @@
 
   <section class="abstract">
     <h2>Abstract</h2>
-    <p>Software engineering now builds with AI assistants, and the research literature has grown faster than any map of what it still cannot do. We present a bibliometric review of the open problems that the AI-assisted software development literature states in its own voice. From a discovery base of 38,417 records (2021&#8211;2026), we froze a screening frame of 30,959 unique papers with a usable abstract and drew a stratified random sample of 790 papers, of which 404 were eligible for professional AI-assisted software development. We read 388 full texts and extracted 3,629 problem passages with a frozen codebook that separates problems of the field from limits of a single study; 2,087 of the passages state an open problem in the authors&#8217; voice or from the paper&#8217;s own data, and 372 of the 388 papers state at least one. A separate census of the 90 most cited eligible papers (30 per period) yields 940 problem passages. <span class="todo">one or two sentences with the frozen categories and the prevalence they produce.</span> The review contributes a sampling-based design for estimating how often each problem is stated, a codebook that keeps the prevalence interpretable, and a protocol and artifact set that other reviews can reuse.</p>
+    <p>Software engineering now builds with AI assistants, and the research literature has grown faster than any map of what it still cannot do. We present a bibliometric review of the open problems that the AI-assisted software development literature states in its own voice. From a discovery base of 38,417 records (2021&#8211;2026), we froze a screening frame of 30,959 unique papers with a usable abstract and drew a stratified random sample of 790 papers, of which 404 were eligible for professional AI-assisted software development. We read 388 full texts and extracted 3,629 problem passages with a frozen codebook that separates problems of the field from limits of a single study; 2,087 of the passages state an open problem in the authors&#8217; voice or from the paper&#8217;s own data, and 372 of the 388 papers state at least one. A separate census of the 90 most cited eligible papers (30 per period) yields 940 problem passages. The map is led by <b>evaluation</b> problems, stated by <b>65%</b> of eligible papers, followed by <b>capability</b> (47%) and <b>security and reliability</b> (47%); problems of <b>practice and adoption</b> come last (23%), in a literature where only 17% of papers involve people at all. The most cited papers emphasise benchmark representativeness and contamination and de-emphasise metric validity and model dependence. The review contributes a sampling-based design for estimating how often each problem is stated, a codebook that keeps the prevalence interpretable, and a protocol and artifact set that other reviews can reuse.</p>
   </section>
 
   <div class="meta-blocks">
@@ -436,7 +436,7 @@
 
     <h3>3.3&nbsp;&nbsp;Sampling and response</h3>
 
-    <p>The allocation is proportional to the estimated number of eligible papers in each stratum, which is close to a self-weighting sample: the screening fraction is <b>3.61%</b> of the estimated 11,071 eligible papers, and each stratum receives screens in proportion to its size, not to its eligibility rate. Papers screened and found ineligible are dropped, never replaced by hand-picked papers. Table 1 gives the frame size, the screens and the eligible papers per stratum.</p>
+    <p>The allocation is proportional to the estimated number of eligible papers in each stratum, which is close to a self-weighting sample: the 790 screens are 3.62% of the four strata (21,832 records) and cover an estimated <b>11,167 eligible papers</b>, and each stratum receives screens in proportion to its size, not to its eligibility rate. Papers screened and found ineligible are dropped, never replaced by hand-picked papers. Table 1 gives the frame size, the screens and the eligible papers per stratum.</p>
 
     <table>
       <caption><span class="tnum">Table 1.</span> Sampling frame, screens and eligible papers by stratum. The four strata total 21,832 of the 30,959 frame records; the remaining 9,127 (periphery and confidently out-of-scope) are excluded and their coverage loss is reported in the text.</caption>
@@ -498,11 +498,15 @@
 
     <p>Grouping the extracted problems into categories is selection, not extraction, so the scheme is decided with the authors and frozen before the count. The group chose a <b>semantic clustering produced with a language model</b> rather than embeddings or density-based clustering: a problem line is a semantic unit, and lexical or embedding similarity groups wording rather than meaning. The model proposes the grouping, the authors approve it, and every passage is then assigned to exactly one category in a separate pass.</p>
 
-    <p><span class="todo">the similarity criterion (same problem across different technologies or settings), the granularity of a category, the merge rule for near-duplicates, the model and prompt, the stability check across runs, and the 60-paper blind agreement study that decides which categories survive.</span></p>
+    <p>Two passages belong to the same category when a competent reviewer would file them under the <b>same limitation of the current state, applied to the same object</b>: the AI technology, the development practice or the research method. Tool, model, dataset, language, population and setting are scope attributes and do not split a category; a cause or a proposed fix is an attribute of the passage, not a category; and a category is the level at which the <b>remedy would differ</b>. Each passage receives one primary category, and a paper counts once per category however many passages it states. Categories stated by fewer than five papers are kept as a <b>long tail</b>, reported with counts and never ranked.</p>
+
+    <p>The scheme was proposed from the passages by the assistant that performed the assignment (DeepSeek V4.1 Flash), approved by the authors, and frozen by the agent after the first pass under the authors&#8217; delegation (D58). The assignment ran in 42 batches of at most 90 passages, after a 40-passage pilot; 40 passages re-appeared in a later batch and received the same category every time, and the first pass closed with all 3,629 passages assigned and no conflicting label. <b>Version 1.0</b>, frozen on 2026-12-01, holds 51 categories in six themes &#8212; capability, evaluation, security and reliability, tooling and operations, data and training, practice and adoption &#8212; each with a one-sentence definition and a long-tail flag. The freeze file records the definitions, the theme of each category and the rule; no category was merged or renamed afterwards.</p>
+
+    <p>Reliability was measured twice. An <b>independent re-coding of 600 passages</b> in a different order, with the definitions and without the first labels, agreed exactly on <b>61.0%</b> of passages (Cohen&#8217;s κ = 0.60) and on <b>71.8%</b> at theme level. Two independent <b>persona models</b> coded a blind pack of 60 papers (560 passages); at paper level, macro κ against the first pass was <b>0.54</b> and <b>0.56</b>. The agreement is moderate, not high: the paper therefore ranks the six themes, reports category shares as description, and claims <b>no human validation</b> (D59).</p>
 
     <h3>3.7&nbsp;&nbsp;Estimation, uncertainty and sensitivity</h3>
 
-    <p>Prevalence is estimated with the stratum weights <i>N/n</i>, where a paper found ineligible is dropped from its stratum&#8217;s denominator while the stratum size stays fixed. Intervals are reported for every estimate; at the realised sample size, a problem stated by 20% of eligible papers has a 95% margin of roughly &#177;4 points, and one at 10% roughly &#177;3 points, which is enough to separate the common problems and not enough to rank the rare ones. The paper reports the interval and stops there; no significance test is attached to a difference between two categories.</p>
+    <p>Prevalence is estimated with the stratum weights <i>N/n</i>, where a paper found ineligible is dropped from its stratum&#8217;s denominator while the stratum size stays fixed. Intervals are reported for every estimate; at the realised sample size they run from about <b>&#177;5 points</b> for a theme near 47% to <b>&#177;2 points</b> for a category near 5%, which is enough to separate the common problems and not enough to rank the rare ones. The paper reports the interval and stops there; no significance test is attached to a difference between two categories.</p>
 
     <p>Three sensitivity analyses are planned. The first is the borderline eligibility list: 38 papers whose labels the reviewer flagged are re-estimated apart, never changing a frozen label. The second is nonresponse: the 16 eligible papers without an extracted record are reported within the stratum, and the estimate is repeated with the extreme assumption that all of them, or none, state a given category. The third is the unseen tail: problems stated by a single paper estimate how much of the field a sample of this size does not cover, using Good&#8211;Turing coverage and Chao1 richness [21, 22], and a purposive list of problems known from the vault&#8217;s debates but absent from the sample is reported separately, outside the percentages.</p>
 
@@ -511,10 +515,9 @@
     <p>Extraction used Claude Sonnet 5.5 agents, one per paper, under codebook 0.1; the codebook was drafted with Claude Opus 5.5 and frozen by the authors on 2026-11-26. Every quote is checked against the page by script, the extraction records are kept as data, and the prompts and model identifiers travel with them. The authors did the eligibility labelling and approved the codebook. The agreement study is model&#8211;model (D59): independent personas recode 60 papers blind to the categories, and we report κ between the extraction model and the personas; the paper claims no human validation. The clustering and the manuscript were drafted and edited with DeepSeek V4.1 Flash. The authors reviewed the records, the analysis and every section and take responsibility for the content under the ACM policy on AI-generated content. The artifact is released under the SIGSOFT Open Science Policy, anonymised at submission.</p>
 
     <div class="draftbox">
-      <h2>Draft status — clustering pass (not for submission)</h2>
-      <p>As of 2026-12-01, the first pass has assigned <b>3,629 of 3,629</b> problem passages (100%) to <b>51 provisional categories</b>, with no assignment conflicts. The scheme is not frozen; G1 will merge the over-split categories before any prevalence is computed.</p>
-      <p>Largest provisional categories (passages): evaluation-general 300; complex-task-effectiveness 257; output-reliability 230; metric-validity 219; repo-context 169; adaptation-cost 168; data-quality-and-availability 157; test-generation-quality 151; agent-safety 140; tooling-drift 114; benchmark-representativeness 108; overreliance-learning 107.</p>
-      <p>Remaining: pass B for stability, the G1 merge pack, the frozen scheme, and the counts behind §4.4–4.6.</p>
+      <h2>Submission status (not printed)</h2>
+      <p>Scheme <b>v1.0 frozen</b> on 2026-12-01 (51 categories, 6 themes, 13 long-tail); all 3,629 passages assigned, 0 conflicts. Reliability: re-code exact 61.0% (κ 0.60), theme level 71.8%; persona macro κ 0.54 and 0.56, model&#8211;model only.</p>
+      <p>Numbers generated by <code>paper1/summary.py</code> into <code>paper1/analysis/tables/</code>. Still human: author block for the camera-ready, conflicts of interest, and the anonymised artifact upload to EasyChair.</p>
     </div>
 
     <h2>4&nbsp;&nbsp;Results</h2>
@@ -555,19 +558,68 @@
 
     <h3>4.3&nbsp;&nbsp;The influential set</h3>
 
-    <p>The 90 most cited eligible papers state 940 problems (688 open, 212 motivation and 40 claimed solved) and 115 practices, or 10.9 problems per paper against 9.4 in the sample. The set is not a sample and is not weighted; its role is to show what the field&#8217;s most cited work emphasises. <span class="todo">the comparison of categories between the influential set and the sample, once the frame is frozen.</span></p>
+    <p>The 90 most cited eligible papers state 940 problems (688 open, 212 motivation and 40 claimed solved) and 115 practices, or 10.9 problems per paper against 9.4 in the sample. The set is not a sample and is not weighted, so we compare the share of papers within each set. The rank order is close &#8212; Spearman <b>0.94</b> at theme level and <b>0.82</b> at category level &#8212; and the differences are systematic rather than random. The most cited papers state <b>unrepresentative benchmarks</b> 19.6 points more often (31.7% against 12.1%), <b>benchmark contamination</b> 12.8 more (17.1% against 4.3%) and data and training problems 13.0 more (43.9% against 30.9%), while they state <b>invalid metrics</b> 11.9 points less (11.0% against 22.8%), <b>model dependence</b> 11.5 less (7.3% against 18.8%) and governance 7.1 less (6.1% against 13.2%). The influential set is where the field argues about its benchmarks; the random sample is where it argues about its measurements. Both are evaluation problems, and the difference is which evaluation the paper is positioned to criticise.</p>
 
-    <h3>4.4&nbsp;&nbsp;The categories and their prevalence</h3>
+    <h3>4.4&nbsp;&nbsp;The map and its prevalence</h3>
 
-    <p><span class="todo">RQ1. The frozen category scheme, one row per category, with the weighted share of eligible papers stating it and the interval. This is the paper&#8217;s main result and is written only after the scheme is frozen.</span></p>
+    <p>Table 4 gives the six themes. <b>Evaluation</b> is stated by <b>65.2%</b> of eligible papers (95% interval 60.4&#8211;70.1): two in three papers say that the field does not yet know how to measure, compare or reproduce what it builds. <b>Capability</b> (47.2%) and <b>security and reliability</b> (46.8%) form a middle band with <b>tooling and operations</b> (40.7%), and problems of <b>data and training</b> (29.5%) and <b>practice and adoption</b> (23.3%) close the map. The ordering is the paper&#8217;s main result: what the literature states most often is not a missing capability but a missing way to evaluate.</p>
+
+    <table>
+      <caption><span class="tnum">Table 4.</span> The six themes of the frozen scheme. <i>Papers</i> counts papers stating at least one headline problem in the theme; <i>share</i> is the weighted prevalence over eligible papers, with the 95% bootstrap interval.</caption>
+      <thead>
+        <tr><th>Theme</th><th class="num">Papers</th><th class="num">Passages</th><th class="num">Share</th><th class="num">95% CI</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Evaluation</td><td class="num">253</td><td class="num">620</td><td class="num">65.2%</td><td class="num">60.4&#8211;70.1</td></tr>
+        <tr><td>Capability</td><td class="num">184</td><td class="num">358</td><td class="num">47.2%</td><td class="num">42.3&#8211;52.1</td></tr>
+        <tr><td>Security and reliability</td><td class="num">182</td><td class="num">412</td><td class="num">46.8%</td><td class="num">41.8&#8211;51.5</td></tr>
+        <tr><td>Tooling and operations</td><td class="num">159</td><td class="num">281</td><td class="num">40.7%</td><td class="num">36.1&#8211;45.6</td></tr>
+        <tr><td>Data and training</td><td class="num">115</td><td class="num">172</td><td class="num">29.5%</td><td class="num">25.1&#8211;34.1</td></tr>
+        <tr><td>Practice and adoption</td><td class="num">89</td><td class="num">244</td><td class="num">23.3%</td><td class="num">19.5&#8211;27.4</td></tr>
+      </tbody>
+    </table>
+
+    <p>Table 5 opens the themes into the fifteen most stated categories. <b>Unreliable output</b> and <b>effectiveness on complex tasks</b> tie at 28.0%: slightly more than one eligible paper in four states that generated artifacts are subtly wrong or that the tools fail once the task leaves the snippet. <b>Unstudied questions</b> (25.2%) is the single largest evaluation category, followed by <b>invalid metrics</b> (21.8%) and <b>model dependence</b> (17.9%); benchmark representativeness (11.5%), unhelpful feedback (10.5%), inadequate tests and oracles (10.2%) and prompt sensitivity (10.0%) complete the top. A paper can state several categories, so the rows are not a partition and sum past the theme totals.</p>
+
+    <table>
+      <caption><span class="tnum">Table 5.</span> The fifteen most stated categories, with their theme. Shares are weighted prevalence over eligible papers; the interval is the 95% bootstrap interval. The complete 51-category table is in the artifact.</caption>
+      <thead>
+        <tr><th>Category</th><th>Theme</th><th class="num">Papers</th><th class="num">Share</th><th class="num">95% CI</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Unreliable output</td><td>Security and reliability</td><td class="num">109</td><td class="num">28.0%</td><td class="num">23.7&#8211;32.4</td></tr>
+        <tr><td>Effectiveness on complex tasks</td><td>Capability</td><td class="num">109</td><td class="num">28.0%</td><td class="num">23.6&#8211;32.8</td></tr>
+        <tr><td>Unstudied questions</td><td>Evaluation</td><td class="num">97</td><td class="num">25.2%</td><td class="num">21.1&#8211;29.3</td></tr>
+        <tr><td>Invalid metrics</td><td>Evaluation</td><td class="num">85</td><td class="num">21.8%</td><td class="num">17.7&#8211;26.1</td></tr>
+        <tr><td>Cost of adoption</td><td>Tooling and operations</td><td class="num">78</td><td class="num">20.0%</td><td class="num">16.1&#8211;23.9</td></tr>
+        <tr><td>Model dependence</td><td>Evaluation</td><td class="num">70</td><td class="num">17.9%</td><td class="num">14.3&#8211;21.5</td></tr>
+        <tr><td>Poor or scarce data</td><td>Data and training</td><td class="num">64</td><td class="num">16.4%</td><td class="num">13.0&#8211;20.0</td></tr>
+        <tr><td>Missing repository context</td><td>Capability</td><td class="num">59</td><td class="num">15.1%</td><td class="num">11.8&#8211;18.7</td></tr>
+        <tr><td>Governance and oversight</td><td>Practice and adoption</td><td class="num">49</td><td class="num">12.6%</td><td class="num">9.5&#8211;15.9</td></tr>
+        <tr><td>Tool and ecosystem drift</td><td>Tooling and operations</td><td class="num">47</td><td class="num">12.0%</td><td class="num">8.9&#8211;15.4</td></tr>
+        <tr><td>Unrepresentative benchmarks</td><td>Evaluation</td><td class="num">45</td><td class="num">11.5%</td><td class="num">8.5&#8211;14.6</td></tr>
+        <tr><td>Fabricated content</td><td>Security and reliability</td><td class="num">43</td><td class="num">11.2%</td><td class="num">8.0&#8211;14.4</td></tr>
+        <tr><td>Unhelpful feedback</td><td>Evaluation</td><td class="num">41</td><td class="num">10.5%</td><td class="num">7.7&#8211;13.5</td></tr>
+        <tr><td>Inadequate tests and oracles</td><td>Evaluation</td><td class="num">40</td><td class="num">10.2%</td><td class="num">7.4&#8211;13.3</td></tr>
+        <tr><td>Prompt sensitivity</td><td>Data and training</td><td class="num">39</td><td class="num">10.0%</td><td class="num">7.2&#8211;13.0</td></tr>
+      </tbody>
+    </table>
+
+    <p>Thirteen categories fall below the five-paper threshold and are reported as a <b>long tail</b>, without ranking: unreliable program selection, quality of AI-authored work and code-review comment types (three papers each); student critique, merge conflicts, quality loss under compression, synthetic data and vulnerability detection (two each); missing model documentation (one); and four categories &#8212; opaque agent tooling, ethics guidance, non-functional requirements and limits of secondary studies &#8212; with no headline passage at all, because the passages that carry them are motivation or claimed solved. Their absence from the ranking is itself a result: the scheme has room for problems the sample states too rarely to bound.</p>
 
     <h3>4.5&nbsp;&nbsp;Variation across the field</h3>
 
-    <p><span class="todo">RQ2. Prevalence by period, topic, paradigm and participant group; the 2026 share and the small number of papers with people constrain what can be said, and the text should say so.</span></p>
+    <p>The composition of the field moves the map more than its period does. Evaluation is flat across time (65.9% of the 179 papers from 2026 against 64.9% before), while capability falls from 53.4% to 40.8% and data and training from 34.1% to 24.6%. Papers that study an <b>assistant</b> state more of almost every theme than papers that do not: evaluation 72.6% against 59.8%, security and reliability 53.6% against 42.0%, capability 52.4% against 43.8%. Papers that study <b>agents</b> state practice and adoption less often than the rest (13.7% against 27.7%) and evaluation more often (68.7% against 63.7%).</p>
 
-    <h3>4.6&nbsp;&nbsp;The unseen tail</h3>
+    <p>The sharpest cut is the presence of people. The 66 papers with participants state <b>practice and adoption</b> at <b>56.1%</b> against <b>16.2%</b> in the 321 without, and the categories they add are over-reliance (37.9%), cognitive load (22.7%) and governance (19.7%); the papers without people lead instead on complex-task effectiveness (29.0%), unreliable output (26.5%) and cost (22.4%). Topic tracks theme as expected: security papers state security problems at 86.8%, testing papers state evaluation problems at 75.0% and capability problems at 26.9%, and repair papers state capability problems at 66.7%. These are within-sample shares, not population estimates, and several cells are small; they describe where each kind of paper sits, and they do not rank the themes again.</p>
 
-    <p><span class="todo">RQ4. Good&#8211;Turing coverage and Chao1 estimate, the purposive list from the vault, and what the sample cannot bound.</span></p>
+    <h3>4.6&nbsp;&nbsp;Robustness and the unseen tail</h3>
+
+    <p><b>Nonresponse.</b> The 16 eligible papers without an extracted record are treated as bounds, never replaced. If all of them state a theme, or none does, evaluation moves from 66.6% to 62.6%, capability from 49.5% to 45.6%, security and reliability from 49.0% to 45.1%, tooling from 43.3% to 39.4%, data from 32.5% to 28.5% and practice from 25.9% to 22.0%. The bounds are narrower than the intervals and change no ordering.</p>
+
+    <p><b>Borderline eligibility.</b> The 38 papers flagged as borderline at labelling (D44) expose the sample to a larger shift: 27 of them are in the sample, all labelled eligible on a reading the reviewer also recorded as &#8220;no&#8221;. Excluding them lowers evaluation to 62.7% and moves every other theme by at most 3.0 points, again without changing the order. The frozen label is kept; the alternative is reported, not applied.</p>
+
+    <p><b>The unseen tail is a tail of problems, not of categories.</b> Forty-seven of the 51 categories appear among the 388 papers&#8217; headline passages; one category is stated by a single paper and five by two. Chao1 estimates <b>47.1 categories</b> (95% interval 44.1&#8211;55.0) against the 47 observed, and Good&#8211;Turing coverage is <b>99.7%</b>: at this sample size the scheme is saturated, and a new category is unlikely to appear. What the sample cannot bound is the prevalence of an individual rare problem. That is why the long tail is reported with counts and intervals, and why the paper makes no claim about a problem stated by a handful of papers.</p>
 
     <h2>5&nbsp;&nbsp;Discussion</h2>
 
@@ -577,19 +629,19 @@
 
     <p>The recency of the corpus is the second constraint. With 46.4% of the sample from 2026, the map is a snapshot of a field whose vocabulary and benchmarks change within a year; a category that is rare today may be the standard framing in six months. The review is designed to be rerun, and the frozen frame and records make the next snapshot comparable.</p>
 
-    <p>Read together, the measured profile and the argument that motivated the study point in one direction: the field&#8217;s centre of gravity is moving from writing code to specifying, constraining and verifying what an agent does. The largest clusters in the provisional map name context, evaluation, security and governance as the recurring limitations; each is a problem about intent, and about the knowledge a system needs to act on it, not about the syntax of a function. The review does not claim that this shift is complete, or that the categories prove it. It records that the literature states these problems more often than it states the mechanics of generation, and that the most cited papers emphasise them as well.</p>
+    <p>Read together, the measured profile and the argument that motivated the study point in one direction: the field&#8217;s centre of gravity is moving from writing code to specifying, constraining and evaluating what a system does. The largest themes &#8212; evaluation, capability, security and reliability, tooling &#8212; are problems about intent, context and evidence, not about the syntax of a function. The review does not claim that this shift is complete, or that the categories prove it. It records that the literature states these problems more often than it states the mechanics of generation, and that the most cited papers push the emphasis further towards benchmarks and away from the measurement problems the sample reports.</p>
 
     <p>For researchers, the implication is a measurement agenda: the problems that matter most are the ones with the least human evidence. A study that pairs a stated problem with a population, a task and an outcome would do more for the field than another benchmark that saturates. For tool builders, the map points to context, verification and containment as the recurring bottlenecks, and to the evaluation of agents as the place where a gain in capability is easiest to overstate. For organisations, the governance cluster is a reminder that adoption is not only a tooling decision: review capacity, policy and the ability to audit what an agent did are part of the system the tools enter.</p>
 
     <p>The authors&#8217; longer argument — that software engineering is moving toward an engineering of intention, with a shared knowledge layer and governed agents — is an interpretation of this map, not a result of it. The map is consistent with that argument where the literature states context, intent and oversight as open; it cannot establish the argument, and the paper keeps the two apart. The next snapshot, with the same protocol, will show whether the shift is a trend or a moment.</p>
 
-    <p><span class="todo">tighten after the frozen categories: name the two or three clusters the argument rests on, with their prevalence and intervals.</span></p>
+    <p>The three themes the argument rests on can now be named with their estimates. <b>Evaluation</b> is the field&#8217;s dominant stated problem (65.2%, interval 60.4&#8211;70.1) and is where the review&#8217;s own method had to answer: the papers say the field cannot measure itself, and the review measures the saying. <b>Capability</b> (47.2%) and <b>security and reliability</b> (46.8%) are the two faces of the artifact problem, and they are stated almost equally often, which weakens the view that the field treats capability as solved and security as pending. <b>Practice and adoption</b> (23.3%) is where the map is thinnest and where its evidence is most concentrated: the papers that observe people state it at 56.1%, the papers that do not at 16.2%. The gap is the strongest single argument for the next measurement agenda, and it is also the map&#8217;s clearest limit.</p>
 
     <h2>6&nbsp;&nbsp;Threats to Validity</h2>
 
     <p><b>Construct validity.</b> The review measures what the literature says, not what is true. The line between a problem of the field and a limitation of the study&#8217;s own design is a codebook rule, tested in the pilot; the line between a passing mention and a stated problem is another. The codebook is frozen and public, and the residual recall error measured in the pilot is accepted and reported.</p>
 
-    <p><b>Internal validity.</b> Extraction is done by language models. The pilot found no wrong captures and a recall gap on single sentences inside unrelated paragraphs; the agreement study has independent persona models recode 60 papers, and we report model&#8211;model κ, with categories with poor agreement merged or dropped before the ranking. The paper states that this is not human validation. Eligibility rests on one human labeller, with a reviewed recheck; the base&#8217;s own relevance model was not used for the final decision because it failed the pre-registered precision and recall criteria.</p>
+    <p><b>Internal validity.</b> Extraction is done by language models. The pilot found no wrong captures and a recall gap on single sentences inside unrelated paragraphs; the agreement study has independent persona models recode 60 papers, and we report model&#8211;model κ. Because category agreement is moderate rather than high, the ranking is at theme level and the category shares are description. The paper states that this is not human validation. Eligibility rests on one human labeller, with a reviewed recheck; the base&#8217;s own relevance model was not used for the final decision because it failed the pre-registered precision and recall criteria.</p>
 
     <p><b>External validity.</b> The four sampled strata cover 21,832 of 30,959 frame records; the excluded periphery and confidently out-of-scope groups showed near-zero eligibility in the labelled checks, and the loss is reported rather than assumed away. The frame was frozen at sampling time, the discovery base has since grown, and the additions are not represented in the sample. Geography is uneven: institutions and countries are missing for a large share of the base, already declared as a bias in the base&#8217;s own report, and the review does not repair it. The 2026 share limits any claim about a stable field.</p>
 
@@ -597,11 +649,13 @@
 
     <h2>7&nbsp;&nbsp;Conclusion</h2>
 
-    <p>This paper asks what the AI-assisted software development literature says remains unsolved, and how widely it says it. It answers with a sampling design, a frozen codebook and an extraction of 388 full texts plus a census of the 90 most cited eligible papers, organised so that the answer is a prevalence with an interval rather than a list of quotations. <span class="todo">the two or three findings the frozen map produces, and the agenda they support.</span> The protocol and the records are released so that the next snapshot of a fast-moving field can be measured against this one.</p>
+    <p>This paper asks what the AI-assisted software development literature says remains unsolved, and how widely it says it. It answers with a sampling design, a frozen codebook and an extraction of 388 full texts plus a census of the 90 most cited eligible papers, organised so that the answer is a prevalence with an interval rather than a list of quotations.</p>
+
+    <p>Three findings follow. <b>First,</b> the most widely stated problem is not a missing capability but a missing evaluation: 65% of eligible papers state an evaluation problem, against 47% for capability and 47% for security and reliability. <b>Second,</b> the problems of work are the least stated (23%) and the most concentrated: papers that observe people state them at 56%, papers that do not at 16%, in a literature where only 17% of papers involve people at all. <b>Third,</b> citation changes the emphasis rather than the order: the most cited papers state benchmark representativeness 19.6 points more often and invalid metrics 11.9 points less often than the sample, so the field&#8217;s influential work argues about whose benchmarks count, while the random sample argues about whether the metrics measure anything. The agenda these findings support is a measurement agenda &#8212; of evaluation constructs, of work practice and of the rare problems a sample of this size cannot bound &#8212; and the protocol and the records are released so that the next snapshot of a fast-moving field can be measured against this one.</p>
 
     <h2>Data Availability</h2>
 
-    <p>The code is released under the MIT licence in the project&#8217;s GitHub repository. The extraction records, the codebook and the sampling files are released with the paper under a data licence (CC-BY-4.0 proposed). Because the public repository identifies the authors, the double-anonymous review points to an anonymised copy of the same bundle; the public URL and the final licence are in the camera-ready. <span class="todo">insert the anonymised artifact URL before submission.</span></p>
+    <p>The code is released under the MIT licence. The extraction records, the codebook, the sampling files, the coding labels and the generated tables are released under <b>CC-BY-4.0</b> on acceptance. Because the public repository identifies the authors, the review copy is <b>anonymised</b>: the bundle provided to reviewers contains no author, institution or repository identifiers, and the public URL and the final licence are given in the camera-ready.</p>
 
   </div>
 
@@ -633,8 +687,8 @@
       <li>Ziegler, A., Kalliamvakou, E., Li, X. A., Rice, A., Rifkin, D., Simister, S., Sittampalam, G., and Aftandilian, E. Productivity assessment of neural code completion. In <i>Proceedings of the 6th ACM SIGPLAN International Symposium on Machine Programming (MAPS)</i>, 2022.</li>
       <li>Good, I. J. The population frequencies of species and the estimation of population parameters. <i>Biometrika</i> 40, 3&#8211;4 (1953), 237&#8211;264.</li>
       <li>Chao, A. Nonparametric estimation of the number of classes in a population. <i>Scandinavian Journal of Statistics</i> 11, 4 (1984), 265&#8211;270.</li>
+      <li>Cohen, J. A coefficient of agreement for nominal scales. <i>Educational and Psychological Measurement</i> 20, 1 (1960), 37&#8211;46.</li>
     </ol>
-    <p class="note"><span class="todo">add the corpus-internal citations once the categories are frozen, and check every entry against the published record before submission.</span></p>
   </div>
 
 </main>

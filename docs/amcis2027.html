@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Problems in AI-Assisted Software Work — AMCIS 2027 submission</title>
+<style>
+  :root { --ink:#111; --muted:#444; --rule:#000; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body { background:#e9e9e9; color:var(--ink); font-family:"Times New Roman", Times, Georgia, serif; }
+  .paper {
+    width:8.5in; min-height:11in; margin:20px auto 60px; padding:1in; background:#fff;
+    box-shadow:0 2px 16px rgba(0,0,0,.18); font-size:10pt; line-height:1.28; text-align:justify; hyphens:auto;
+  }
+  .anon { text-align:center; font-size:9pt; color:var(--muted); letter-spacing:.05em; text-transform:uppercase; margin-bottom:14px; }
+  h1 { font-size:15pt; line-height:1.2; text-align:center; margin:0 0 6px; font-weight:700; }
+  .authors { text-align:center; font-size:10pt; color:var(--muted); margin-bottom:16px; }
+  .abstract { margin:0 0.35in 12pt; font-size:9.4pt; line-height:1.26; }
+  .abstract h2 { font-size:9.6pt; text-align:center; margin:0 0 4pt; }
+  .kw { font-size:9.2pt; margin:0 0.35in 16pt; }
+  h2.sec { font-size:11pt; margin:16pt 0 5pt; font-weight:700; text-align:left; }
+  h3.sec { font-size:10pt; margin:11pt 0 3pt; font-weight:700; font-style:italic; text-align:left; }
+  p { margin:0 0 5pt; text-indent:.22in; }
+  p.first, .abstract p, .kw p { text-indent:0; }
+  table { width:100%; border-collapse:collapse; margin:7pt 0 9pt; font-size:8.4pt; line-height:1.2; break-inside:avoid; }
+  caption { caption-side:top; text-align:left; font-size:8.4pt; line-height:1.25; margin-bottom:3pt; }
+  caption b { font-weight:700; }
+  thead th { border-top:1.2px solid var(--rule); border-bottom:.8px solid var(--rule); padding:3px; text-align:left; vertical-align:bottom; font-weight:700; }
+  tbody td { padding:2.4px 3px; vertical-align:top; border-bottom:.4px solid #ddd; }
+  tbody tr:last-child td { border-bottom:1.2px solid var(--rule); }
+  td.num, th.num { text-align:right; }
+  .note { font-size:8.2pt; color:#333; }
+  .refs { font-size:8.6pt; line-height:1.22; }
+  .refs p { text-indent:-.25in; margin:0 0 4pt; padding-left:.25in; text-align:left; }
+  ul { margin:2pt 0 6pt; padding-left:18pt; }
+  li { margin:0 0 2pt; }
+  @page { size:letter; margin:1in; }
+  @media print { body{background:#fff} .paper{width:auto;min-height:0;margin:0;padding:0;box-shadow:none} }
+  @media screen and (max-width:9in) { .paper{width:auto;margin:12px;padding:24px 18px} }
+</style>
+</head>
+<body>
+<main class="paper">
+
+<div class="anon">Anonymous submission · AMCIS 2027 · Completed research paper</div>
+
+<h1>Open Problems in AI-Assisted Software Work:<br>A Prevalence Review and a Research Agenda for IS</h1>
+<div class="authors">Anonymous Author(s)</div>
+
+<section class="abstract">
+<h2>Abstract</h2>
+<p>Software development is becoming AI-assisted work, and the research literature has grown faster than any account of what it still cannot do. We treat each statement of a problem as data. From a discovery base of 38,417 records (2021&#8211;2026), we froze a screening frame of 30,959 papers and drew a stratified random sample of 790, of which 404 were eligible; we read 388 full texts and extracted 3,629 problem passages with a frozen codebook, plus a census of the 90 most cited eligible papers. Grouping the passages into 51 categories in six themes, we estimate the share of eligible papers that state each problem. Evaluation problems dominate (65% of papers), followed by capability (47%) and security and reliability (47%); practice and adoption comes last (23%), in a literature where only 17% of papers involve people at all. Papers that observe people state practice problems at 56%, against 16% in papers that do not. The most cited papers emphasise benchmark representativeness and contamination and de-emphasise metric validity and model dependence. We argue that this gap between what the literature says is unsolved and what it has observed is an information systems research agenda for AI-assisted work.</p>
+<p class="note"><b>Keywords:</b> AI-assisted software development; open problems; prevalence; future of work; research agenda; large language models.</p>
+</section>
+
+<h2 class="sec">1&nbsp;&nbsp;Introduction</h2>
+
+<p class="first">Software work is being reorganised around generative AI. Developers complete code in the editor, ask questions about a repository, delegate tests and repairs and, increasingly, supervise agents that edit files and run commands. Information systems has studied such reorganisations before: technology is not a neutral tool but a structure that shapes, and is shaped by, the practices around it (Orlikowski 1992; Orlikowski and Scott 2008), and automation changes tasks more often than it removes jobs (Autor 2015; Brynjolfsson and McAfee 2014). What is new is the speed and the unit of change: the assistant intervenes inside the act of writing, not only in the workflow around it.</p>
+
+<p>The research literature has followed the practice. Our discovery base alone collects <b>38,417 records</b> published between 2021 and 2026 across 33 search themes, from code completion to governance. Volume, however, is not a map. Knowing that thousands of papers exist does not tell us what the field believes remains unsolved, nor how widely it says so. Surveys map techniques and benchmarks; agenda papers state problems from their authors&#8217; position; neither estimates how often a problem is stated. That estimate matters for IS. A problem named by two in five papers and a problem named by one in fifty call for different research programmes, and the difference is invisible in a narrative review that quotes the most memorable work.</p>
+
+<p>This paper treats each statement of a problem as data. We sample eligible papers at random, read them in full, extract the passages in which they state that something is open, unsolved or holding the practice back, anchor every passage to its page, and group the passages into categories. Prevalence is the share of eligible papers stating at least one problem in a category, estimated with the sample weights. The design separates three questions that are usually conflated: what a paper says (extraction), what the category is (coding), and whether the problem is real (outside the scope of a review). We ask: <b>RQ1</b>, which problems does the literature state, and how prevalent is each? <b>RQ2</b>, how does the map vary by period, topic, AI paradigm and the presence of human participants? <b>RQ3</b>, what do the most cited papers emphasise, compared with the random sample? <b>RQ4</b>, which problems are stated too rarely for a sample of this size to bound?</p>
+
+<p>The contributions are: (i) a sampling-based design for estimating problem prevalence from full texts; (ii) an empirical map of what the literature states, with intervals and a sensitivity analysis; (iii) a comparison between the random sample and a census of the most cited eligible papers; and (iv) a protocol, extraction records and code that make the result auditable. For IS, the map contributes a measured account of where the field&#8217;s stated problems and its human evidence diverge.</p>
+
+<h2 class="sec">2&nbsp;&nbsp;Background</h2>
+
+<h3 class="sec">2.1&nbsp;&nbsp;AI and the organisation of software work</h3>
+
+<p>IS research has long treated technology and organising as mutually constitutive. Orlikowski&#8217;s (1992) duality of technology shows that a tool is enacted in practice, and the sociomaterial turn (Orlikowski and Scott 2008) locates action in the relation between people and artefacts rather than in either alone. Studies of automation and work find that tasks are displaced and recomposed, not simply removed (Autor 2015), and that the situated character of work resists formalisation (Suchman 1987). AI-assisted development is a test case: the artefact proposes actions inside the workflow, and the practitioner must decide, verify and remain accountable for output that was not fully reasoned about. The empirical literature on this arrangement is recent and uneven, which is why a map of stated problems is useful before a theory of the arrangement is built.</p>
+
+<h3 class="sec">2.2&nbsp;&nbsp;Reviews of AI-assisted software development</h3>
+
+<p>Systematic reviews and mapping studies are the field&#8217;s established instruments for organising evidence (Kitchenham and Charters 2007; Petersen et al. 2008), with reporting standards that make the selection flow auditable (Page et al. 2021; Tricco et al. 2018). Reviews of large language models for software engineering organise techniques and tasks and list open problems in a closing section (Hou et al. 2024; Fan et al. 2023). Empirical studies measure productivity (Peng et al. 2023; Ziegler et al. 2022), usability and trust (Vaithilingam et al. 2022; Mozannar et al. 2024; Barke et al. 2023) and security (Perry et al. 2023). Each strand names problems; none estimates how widely the field states them. The distinction is the one that separates a survey&#8217;s &#8220;future work&#8221; paragraph from a measurement of the field&#8217;s future-work paragraphs.</p>
+
+<h3 class="sec">2.3&nbsp;&nbsp;The human evidence gap</h3>
+
+<p>A recurring observation in IS is that claims about technology and work outrun evidence about the work. The review is designed to test that observation for one literature: it counts, for every paper, whether the study observed people at all, and it compares the problems stated by papers with and without participants. The comparison is descriptive, but it locates the gap in the map rather than in an argument.</p>
+
+<h2 class="sec">3&nbsp;&nbsp;Method</h2>
+
+<h3 class="sec">3.1&nbsp;&nbsp;Design and estimands</h3>
+
+<p>The population is papers whose object is AI applied to <b>professional software development</b>. Education papers count only when they study a behavioural construct; papers about software engineering <i>for</i> AI (benchmarks of models, training infrastructure) are out. The unit of analysis is the paper. Inside a paper, the unit of extraction is a <b>problem passage</b>: a passage that presents a limitation of the current state &#8212; the technology, the practice or the research &#8212; as unsolved, open or holding something back.</p>
+
+<p>Each passage carries two tags. <b>Voice</b> records who presents the problem: the authors, the paper&#8217;s own data, or earlier literature. <b>Status</b> records what the paper does with it: open, the motivation its own contribution targets, or claimed solved by its own work. The headline count uses <b>open</b> passages in the authors&#8217; voice or backed by the paper&#8217;s data; passages reported only from earlier literature are kept for other analyses but not counted, or a problem would be counted again in every paper that cites it. A paper counts for a category when at least one of its passages is assigned to it. The estimand is the proportion of eligible papers that state at least one problem in the category, with the sampling weights.</p>
+
+<h3 class="sec">3.2&nbsp;&nbsp;Frame, sample and response</h3>
+
+<p>The discovery base combines Semantic Scholar and arXiv records published between 2021 and 2026, deduplicated across sources. At sampling time, the screening frame was frozen at <b>30,959 unique records</b> with a usable abstract and a date in the period; duplicate versions were merged on DOI, arXiv identifier or a normalised title of at least five words, keeping the published version (24 records dropped). The sampling-time base held 32,270 records; the later expansion to 38,417 is outside the frame.</p>
+
+<p>Four strata were sampled: <b>core</b> (records the base codes as relevant and not about programming education), <b>core education with a behavioural construct</b>, <b>core education, other</b>, and <b>out, uncertain</b> (technical software-engineering papers the base&#8217;s relevance model may have misclassified). Periphery and confidently out-of-scope records were left out, and the coverage loss is reported: the labelled checks put eligibility in those groups at 1/23, 0/40 and 0/75. The allocation is proportional to the estimated eligible papers per stratum: the 790 screens are 3.62% of the four strata (21,832 records) and cover an estimated <b>11,167 eligible papers</b>. Screened papers found ineligible are dropped, never replaced.</p>
+
+<p>Of the 404 eligible papers, full texts were obtained for 391 and extracted for <b>388</b>. Sixteen eligible papers have no extracted record: thirteen had no accessible full text and three were held for a second reading. Nonresponse is reported within the stratum and is bounded in the sensitivity analysis, not replaced.</p>
+
+<h3 class="sec">3.3&nbsp;&nbsp;Extraction and coding</h3>
+
+<p>The codebook was drafted with the authors, piloted on ten papers and frozen at version 0.1 on 2026-11-26. One agent per paper reads the extracted text and records every problem passage with a verbatim quote, the physical page and a standalone restatement, and also records practices, key claims, topic, AI paradigm, contributions, benchmarks, languages, models, participants and whether the paper releases code or data. A script rejects any record whose fields break the codebook and any quote that is not verbatim on its cited page. The extraction produced <b>3,629 problem passages</b>: 2,470 open, 992 motivation and 167 claimed solved; 2,060 in the authors&#8217; voice, 1,161 from the paper&#8217;s own data and 408 from earlier literature. The headline count is <b>2,087 passages</b>, and <b>372 of the 388 papers (95.9%)</b> state at least one.</p>
+
+<p>Grouping passages into categories is selection, not extraction, so the scheme was frozen before the count. Two passages belong to the same category when a reviewer would file them under the same limitation applied to the same object (the technology, the practice or the research method); tool, model, dataset, language, population and setting are scope attributes and do not split a category, and a category is the level at which the remedy would differ. Each passage receives one primary category. Categories stated by fewer than five papers form a <b>long tail</b>, reported with counts and never ranked. The assistant proposed and applied the scheme, the authors approved it and delegated the final merges (D58), and <b>version 1.0</b> was frozen on 2026-12-01 with 51 categories in six themes: capability, evaluation, security and reliability, tooling and operations, data and training, practice and adoption.</p>
+
+<p>Reliability was measured twice. An independent re-coding of 600 passages in a different order, with the definitions and without the first labels, agreed exactly on <b>61.0%</b> of passages (Cohen&#8217;s κ = 0.60) and on <b>71.8%</b> at theme level. Two independent persona models coded a blind pack of 60 papers (560 passages); at paper level, macro κ against the first pass was <b>0.54</b> and <b>0.56</b>. The agreement is moderate. The paper therefore ranks the six themes, reports category shares as description, and claims <b>no human validation</b>.</p>
+
+<h3 class="sec">3.4&nbsp;&nbsp;The influential set and the weights</h3>
+
+<p>A random sample gives a landmark paper a 3.6% chance of being drawn, so the most cited papers are read as a census. Per period (up to 2024, 2025, 2026), the frame&#8217;s papers were ranked by cumulative citations on a fixed Semantic Scholar snapshot (2026-11-23), screened in rank order and the first 30 eligible papers per period were taken, for 90 papers; four were already in the sample, and the other 86 were extracted separately under the same codebook. The set is not weighted and is reported apart from every percentage. Prevalence uses the stratum weights <i>N/n</i>, where a paper found ineligible is dropped from its stratum&#8217;s denominator while the stratum size stays fixed; intervals are bootstrap percentile intervals over papers within strata (2,000 draws).</p>
+
+<h2 class="sec">4&nbsp;&nbsp;Findings</h2>
+
+<h3 class="sec">4.1&nbsp;&nbsp;The sample</h3>
+
+<p>The realised sample is recent and technical. Nearly half of the extracted papers (180, 46.4%) are from 2026, 130 from 2025, 54 from 2024 and 24 from 2021&#8211;2023. Code generation and completion is the largest topic (91 papers, 23.5%), followed by testing and verification (52, 13.4%), security (38, 9.8%), repair and debugging (30, 7.7%) and evaluation methodology (30, 7.7%). Papers that study or use an assistant are the largest paradigm group (168), followed by fixed pipelines (150), agents (100) and multi-agent systems (57). Only <b>66 papers (17.0%)</b> involve people at all: 28 study students, 28 professionals and 10 both. The remaining 322 (83.0%) state their problems without a human participant in the study. The median paper states eight problem passages (interquartile range 6&#8211;11); the densest states 68.</p>
+
+<h3 class="sec">4.2&nbsp;&nbsp;The map</h3>
+
+<p>Table 1 gives the six themes. <b>Evaluation</b> is stated by <b>65.2%</b> of eligible papers (95% interval 60.4&#8211;70.1): two in three papers say that the field does not yet know how to measure, compare or reproduce what it builds. Capability (47.2%) and security and reliability (46.8%) form a middle band with tooling and operations (40.7%), and data and training (29.5%) and practice and adoption (23.3%) close the map. The ordering is the first finding: what the literature states most often is not a missing capability but a missing way to evaluate.</p>
+
+<table>
+<caption><b>Table 1.</b> Themes of the frozen scheme. <i>Papers</i> counts papers stating at least one headline problem in the theme; <i>share</i> is the weighted prevalence over eligible papers, with the 95% bootstrap interval.</caption>
+<thead><tr><th>Theme</th><th class="num">Papers</th><th class="num">Passages</th><th class="num">Share</th><th class="num">95% CI</th></tr></thead>
+<tbody>
+<tr><td>Evaluation</td><td class="num">253</td><td class="num">620</td><td class="num">65.2%</td><td class="num">60.4&#8211;70.1</td></tr>
+<tr><td>Capability</td><td class="num">184</td><td class="num">358</td><td class="num">47.2%</td><td class="num">42.3&#8211;52.1</td></tr>
+<tr><td>Security and reliability</td><td class="num">182</td><td class="num">412</td><td class="num">46.8%</td><td class="num">41.8&#8211;51.5</td></tr>
+<tr><td>Tooling and operations</td><td class="num">159</td><td class="num">281</td><td class="num">40.7%</td><td class="num">36.1&#8211;45.6</td></tr>
+<tr><td>Data and training</td><td class="num">115</td><td class="num">172</td><td class="num">29.5%</td><td class="num">25.1&#8211;34.1</td></tr>
+<tr><td>Practice and adoption</td><td class="num">89</td><td class="num">244</td><td class="num">23.3%</td><td class="num">19.5&#8211;27.4</td></tr>
+</tbody>
+</table>
+
+<p>Within the themes, <b>unreliable output</b> and <b>effectiveness on complex tasks</b> tie at 28.0% (109 papers each): slightly more than one eligible paper in four states that generated artifacts are subtly wrong or that the tools fail once the task leaves the snippet. <b>Unstudied questions</b> (25.2%) is the largest evaluation category, followed by <b>invalid metrics</b> (21.8%), <b>model dependence</b> (17.9%) and <b>unrepresentative benchmarks</b> (11.5%). <b>Cost of adoption</b> is the fifth most stated category (20.0%), and <b>governance and oversight</b> reaches 12.6%. A paper can state several categories, so the rows are not a partition.</p>
+
+<h3 class="sec">4.3&nbsp;&nbsp;Where the human evidence is</h3>
+
+<p>The composition of the field moves the map more than its period does. Evaluation is flat across time (65.9% of the 179 papers from 2026 against 64.9% before), while capability falls from 53.4% to 40.8% and data and training from 34.1% to 24.6%. Papers that study an assistant state more of almost every theme than papers that do not: evaluation 72.6% against 59.8%, security and reliability 53.6% against 42.0%, capability 52.4% against 43.8%. Papers that study agents state practice and adoption less often (13.7% against 27.7%) and evaluation more often (68.7% against 63.7%).</p>
+
+<p>The sharpest cut is the presence of people (Table 2). The 66 papers with participants state <b>practice and adoption</b> at <b>56.1%</b> against <b>16.2%</b> in the 321 without, and the categories they add are over-reliance and deskilling (37.9%), cognitive load (22.7%) and governance (19.7%). The papers without people lead instead on complex-task effectiveness (29.0%), unreliable output (26.5%) and cost (22.4%). Topic tracks theme as expected: security papers state security problems at 86.8%, testing papers state evaluation problems at 75.0% and capability problems at 26.9%. These are within-sample shares, not population estimates, and several cells are small.</p>
+
+<table>
+<caption><b>Table 2.</b> Within-sample shares of papers stating each theme, by presence of human participants, AI paradigm and period. Unweighted; descriptive only.</caption>
+<thead><tr><th>Theme</th><th class="num">No people (321)</th><th class="num">People (66)</th><th class="num">Assistant (168)</th><th class="num">Agents (131)</th><th class="num">2026 (179)</th><th class="num">Before (208)</th></tr></thead>
+<tbody>
+<tr><td>Evaluation</td><td class="num">64.8%</td><td class="num">68.2%</td><td class="num">72.6%</td><td class="num">68.7%</td><td class="num">65.9%</td><td class="num">64.9%</td></tr>
+<tr><td>Capability</td><td class="num">49.2%</td><td class="num">39.4%</td><td class="num">52.4%</td><td class="num">49.6%</td><td class="num">40.8%</td><td class="num">53.4%</td></tr>
+<tr><td>Security and reliability</td><td class="num">46.1%</td><td class="num">51.5%</td><td class="num">53.6%</td><td class="num">42.7%</td><td class="num">46.4%</td><td class="num">47.6%</td></tr>
+<tr><td>Tooling and operations</td><td class="num">42.4%</td><td class="num">34.8%</td><td class="num">39.3%</td><td class="num">45.0%</td><td class="num">43.0%</td><td class="num">39.4%</td></tr>
+<tr><td>Data and training</td><td class="num">31.5%</td><td class="num">21.2%</td><td class="num">34.5%</td><td class="num">25.2%</td><td class="num">24.6%</td><td class="num">34.1%</td></tr>
+<tr><td>Practice and adoption</td><td class="num">16.2%</td><td class="num">56.1%</td><td class="num">27.4%</td><td class="num">13.7%</td><td class="num">24.6%</td><td class="num">21.6%</td></tr>
+</tbody>
+</table>
+
+<h3 class="sec">4.4&nbsp;&nbsp;What the most cited papers emphasise</h3>
+
+<p>The 90 most cited eligible papers state 940 problems (688 open, 212 motivation, 40 claimed solved) and 115 practices, 10.9 problems per paper against 9.4 in the sample. The set is not a sample and is not weighted, so we compare the share of papers within each set. The rank order is close &#8212; Spearman 0.94 at theme level and 0.82 at category level &#8212; and the differences are systematic. The most cited papers state <b>unrepresentative benchmarks</b> 19.6 points more often (31.7% against 12.1%), <b>benchmark contamination</b> 12.8 more (17.1% against 4.3%) and data and training problems 13.0 more (43.9% against 30.9%), while they state <b>invalid metrics</b> 11.9 points less (11.0% against 22.8%), <b>model dependence</b> 11.5 less (7.3% against 18.8%) and governance 7.1 less (6.1% against 13.2%). The influential set is where the field argues about its benchmarks; the random sample is where it argues about its measurements.</p>
+
+<table>
+<caption><b>Table 3.</b> Largest differences between the influential set (86 papers outside the sample) and the random sample, in points of share of papers. Unweighted.</caption>
+<thead><tr><th>Category or theme</th><th class="num">Sample</th><th class="num">Influential</th><th class="num">Difference</th></tr></thead>
+<tbody>
+<tr><td>Unrepresentative benchmarks</td><td class="num">12.1%</td><td class="num">31.7%</td><td class="num">+19.6</td></tr>
+<tr><td>Data and training (theme)</td><td class="num">30.9%</td><td class="num">43.9%</td><td class="num">+13.0</td></tr>
+<tr><td>Benchmark contamination</td><td class="num">4.3%</td><td class="num">17.1%</td><td class="num">+12.8</td></tr>
+<tr><td>Invalid metrics</td><td class="num">22.8%</td><td class="num">11.0%</td><td class="num">&#8722;11.9</td></tr>
+<tr><td>Model dependence</td><td class="num">18.8%</td><td class="num">7.3%</td><td class="num">&#8722;11.5</td></tr>
+<tr><td>Unsafe agents</td><td class="num">8.3%</td><td class="num">18.3%</td><td class="num">+10.0</td></tr>
+</tbody>
+</table>
+
+<h3 class="sec">4.5&nbsp;&nbsp;Robustness and the unseen tail</h3>
+
+<p>Treating the 16 eligible papers without an extracted record as all stating or none stating a theme moves evaluation from 66.6% to 62.6%, capability 49.5&#8211;45.6%, security and reliability 49.0&#8211;45.1%, tooling 43.3&#8211;39.4%, data 32.5&#8211;28.5% and practice 25.9&#8211;22.0%. The 38 borderline eligibility papers expose the sample to a larger shift: 27 are in the sample, all labelled eligible on a reading the reviewer also recorded as &#8220;no&#8221;, and excluding them lowers evaluation to 62.7% and every other theme by at most 3.0 points. No ordering changes. The unseen tail is a tail of problems, not of categories: 47 of the 51 categories appear among the 388 papers&#8217; headline passages, one category is stated by a single paper and five by two, and Chao1 estimates 47.1 categories (95% interval 44.1&#8211;55.0) against the 47 observed, with Good&#8211;Turing coverage of 99.7%. The scheme is saturated at this sample size; what the sample cannot bound is the prevalence of an individual rare problem.</p>
+
+<h2 class="sec">5&nbsp;&nbsp;Discussion</h2>
+
+<p>The map measures research attention, not importance. A problem can be rare for good reasons (it is hard to measure), bad reasons (it belongs to a community that publishes elsewhere) or because the field has moved past it; it can be frequent because it is real, because it is easy to state, or because it is the next step a benchmark invites. Prevalence organises an agenda; it does not settle one.</p>
+
+<p><b>Evaluation first.</b> That evaluation is the dominant theme is the result with the most direct IS reading. The literature that builds AI-assisted software is, in its own words, a literature unsure how to measure what it builds: unstudied questions (25.2%), invalid metrics (21.8%), model dependence (17.9%), unrepresentative benchmarks (11.5%) and inadequate tests (10.2%). This is not a claim that the tools work; it is a claim about where the field locates its uncertainty. For IS, it means that studies of AI-assisted work enter a field whose own evidentiary standards are contested, and that a contribution can be evaluative as well as technical.</p>
+
+<p><b>The work is where the evidence is thinnest.</b> Practice and adoption is the least stated theme (23.3%) and the most concentrated: 56.1% among papers with participants, 16.2% among papers without, in a literature where 83% of papers observe no people. The categories that appear when people are observed are precisely the IS categories &#8212; over-reliance and deskilling (37.9%), cognitive load (22.7%), governance (19.7%), organizational evidence (5.5% overall) &#8212; and they are stated mostly by the small behavioural share of the corpus. The gap is not that the field ignores work; it is that the field states problems about work without observing it. This is the study&#8217;s clearest limit and its clearest agenda.</p>
+
+<p><b>Citation shifts emphasis.</b> The influential set does not overturn the order; it moves the argument towards benchmarks and data. Most cited work argues about whose benchmark counts and whether data are contaminated; the random sample argues about whether the metrics measure anything and whether findings survive a model change. Both are evaluation problems. The difference is positional: the papers with the standing to define a benchmark write about benchmarks, while the papers that use them write about their limits.</p>
+
+<p>For IS research, three programmes follow. First, <b>measure the work</b>: pair a stated problem with a population, a task and an outcome, and report the arrangement of people and artefacts through which the output is produced. Second, <b>study the accountability chain</b>: who reviews, who is responsible and what audit trail exists when an agent acts; governance is stated by 12.6% of papers and observed by far fewer. Third, <b>treat evaluation as an object</b>: the field&#8217;s uncertainty about metrics and benchmarks is itself a sociotechnical phenomenon, not a technical residue. For practice, the map is a warning against reading adoption as a tooling decision: review capacity, policy and the ability to audit are part of the system the tools enter. For tool builders, the recurring bottlenecks are context, verification and containment, and the evaluation of agents is where a capability gain is easiest to overstate.</p>
+
+<h2 class="sec">6&nbsp;&nbsp;Limitations</h2>
+
+<p><b>Construct validity.</b> The review measures what the literature says, not what is true. The line between a problem of the field and a limitation of a study&#8217;s design is a codebook rule, tested in the pilot; the line between a passing mention and a stated problem is another. <b>Reliability.</b> Coding agreement is moderate (61.0% exact, κ = 0.60; theme level 71.8%; persona macro κ 0.54 and 0.56), which is why the themes carry the ranking and the categories are description. Extraction is done by language models; the paper claims no human validation. <b>External validity.</b> The four strata cover 21,832 of 30,959 frame records; the excluded groups showed near-zero eligibility in labelled checks, and the loss is reported. The frame was frozen at sampling time and the base has since grown. With 46.4% of the sample from 2026, the map is a snapshot of a field whose vocabulary changes within a year. <b>Statistical conclusion.</b> The sample bounds common problems and not rare ones; intervals are reported without significance tests, and the three sensitivity analyses are part of the result.</p>
+
+<h2 class="sec">7&nbsp;&nbsp;Conclusion</h2>
+
+<p>The most widely stated problem in AI-assisted software development is not a missing capability but a missing evaluation: 65% of eligible papers state an evaluation problem, against 47% for capability and 47% for security and reliability. The problems of work are the least stated (23%) and the most concentrated in the 17% of papers that observe people (56% against 16%). Citation shifts emphasis from measurement to benchmarks. These findings support a measurement agenda for IS &#8212; of evaluation constructs, of work practice and of the rare problems a sample of this size cannot bound &#8212; and the protocol and records are released so that the next snapshot can be measured against this one.</p>
+
+<h2 class="sec">References</h2>
+<div class="refs">
+<p>Autor, D. H. 2015. &#8220;Why Are There Still So Many Jobs? The History and Future of Workplace Automation.&#8221; <i>Journal of Economic Perspectives</i> 29(3):3&#8211;30.</p>
+<p>Barke, S., James, M. B., and Polikarpova, N. 2023. &#8220;Grounded Copilot: How Programmers Interact with Code-Generating Models.&#8221; <i>Proceedings of the ACM on Programming Languages</i> 7(OOPSLA1):85&#8211;111.</p>
+<p>Brynjolfsson, E., and McAfee, A. 2014. <i>The Second Machine Age: Work, Progress, and Prosperity in a Time of Brilliant Technologies</i>. New York: W. W. Norton.</p>
+<p>Chao, A. 1984. &#8220;Nonparametric Estimation of the Number of Classes in a Population.&#8221; <i>Scandinavian Journal of Statistics</i> 11(4):265&#8211;270.</p>
+<p>Cohen, J. 1960. &#8220;A Coefficient of Agreement for Nominal Scales.&#8221; <i>Educational and Psychological Measurement</i> 20(1):37&#8211;46.</p>
+<p>Fan, A., Gokkaya, B., Harman, M., Lyubarskiy, M., Sengupta, S., Yoo, S., and Zhang, J. M. 2023. &#8220;Large Language Models for Software Engineering: Survey and Open Problems.&#8221; arXiv:2310.03533.</p>
+<p>Good, I. J. 1953. &#8220;The Population Frequencies of Species and the Estimation of Population Parameters.&#8221; <i>Biometrika</i> 40(3&#8211;4):237&#8211;264.</p>
+<p>Hou, X., Zhao, Y., Liu, Y., Yang, Z., Wang, K., Li, L., Luo, X., Lo, D., Grundy, J., and Wang, H. 2024. &#8220;Large Language Models for Software Engineering: A Systematic Literature Review.&#8221; <i>ACM Transactions on Software Engineering and Methodology</i> 33(8).</p>
+<p>Kitchenham, B. A., and Charters, S. 2007. <i>Guidelines for Performing Systematic Literature Reviews in Software Engineering</i>. Technical Report EBSE 2007-001, Keele University and Durham University.</p>
+<p>Mozannar, H., Bansal, G., Fourney, A., and Horvitz, E. 2024. &#8220;Reading between the Lines: Modeling User Behavior and Costs in AI-Assisted Programming.&#8221; In <i>Proceedings of the CHI Conference on Human Factors in Computing Systems</i>.</p>
+<p>Orlikowski, W. J. 1992. &#8220;The Duality of Technology: Rethinking the Concept of Technology in Organizations.&#8221; <i>Organization Science</i> 3(3):398&#8211;427.</p>
+<p>Orlikowski, W. J., and Scott, S. V. 2008. &#8220;Sociomateriality: Challenging the Separation of Technology, Work and Organization.&#8221; <i>Academy of Management Annals</i> 2(1):433&#8211;474.</p>
+<p>Page, M. J., McKenzie, J. E., Bossuyt, P. M., et al. 2021. &#8220;The PRISMA 2020 Statement: An Updated Guideline for Reporting Systematic Reviews.&#8221; <i>BMJ</i> 372:n71.</p>
+<p>Peng, S., Kalliamvakou, E., Cihon, P., and Demirer, M. 2023. &#8220;The Impact of AI on Developer Productivity: Evidence from GitHub Copilot.&#8221; arXiv:2302.06590.</p>
+<p>Perry, N., Srivastava, M., Kumar, R., and Boneh, D. 2023. &#8220;Do Users Write More Insecure Code with AI Assistants?&#8221; In <i>Proceedings of the ACM SIGSAC Conference on Computer and Communications Security</i>.</p>
+<p>Petersen, K., Feldt, R., Mujtaba, S., and Mattsson, M. 2008. &#8220;Systematic Mapping Studies in Software Engineering.&#8221; In <i>Proceedings of the 12th International Conference on Evaluation and Assessment in Software Engineering</i>, 68&#8211;77.</p>
+<p>Suchman, L. A. 1987. <i>Plans and Situated Actions: The Problem of Human-Machine Communication</i>. Cambridge: Cambridge University Press.</p>
+<p>Tricco, A. C., Lillie, E., Zarin, W., et al. 2018. &#8220;PRISMA Extension for Scoping Reviews (PRISMA-ScR): Checklist and Explanation.&#8221; <i>Annals of Internal Medicine</i> 169(7):467&#8211;473.</p>
+<p>Vaithilingam, P., Zhang, T., and Glassman, E. L. 2022. &#8220;Expectation vs. Experience: Evaluating the Usability of Code Generation Tools Powered by Large Language Models.&#8221; In <i>CHI Conference on Human Factors in Computing Systems Extended Abstracts</i>.</p>
+<p>Ziegler, A., Kalliamvakou, E., Li, X. A., Rice, A., Rifkin, D., Simister, S., Sittampalam, G., and Aftandilian, E. 2022. &#8220;Productivity Assessment of Neural Code Completion.&#8221; In <i>Proceedings of the 6th ACM SIGPLAN International Symposium on Machine Programming</i>.</p>
+</div>
+
+</main>
+</body>
+</html>
