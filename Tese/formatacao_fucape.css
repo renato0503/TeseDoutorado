@@ -56,6 +56,16 @@
     gap: 8pt;
 }
 .tese-fucape .page-num { white-space: nowrap; font-size: 10pt; }
+.tese-fucape .objetivos-especificos {
+    list-style: none;
+    padding-left: 1.25cm;
+    margin: 0 0 6pt 0;
+}
+.tese-fucape .objetivos-especificos li {
+    text-indent: -0.65cm;
+    padding-left: 0.65cm;
+    margin: 0 0 6pt 0;
+}
 .tese-fucape .abstract-box p { text-indent: 0; margin: 6pt 0 !important; }
 .tese-fucape .front h2 { text-align: center; }
 .tese-fucape .indice-nivel2 { margin-left: 1cm; }

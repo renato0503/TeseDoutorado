@@ -48,7 +48,7 @@ As páginas abaixo têm mais de 120 pt de espaço livre no rodapé. Todas são *
 
 | Página PDF | Página do corpo | Início | Motivo |
 |---|---|---|---|
-| 15 | 3 | Disponibilizar o produto… | Fim do Capítulo 1 / início do Capítulo 2 |
+| 15 | 3 | d) Disponibilizar o produto… | Fim do Capítulo 1 / início do Capítulo 2 |
 | 35 | 23 | Nesse ponto, os 10 maiores fornecedores… | Figura/tabela com `page-break-inside: avoid` |
 | 37 | 25 | ROC = 0,760… | Tabela 4/5 preservada na página seguinte |
 | 38 | 26 | Tabela 5 – Resultados dos modelos… | Tabela grande; título/cabeçalho mantidos juntos |
