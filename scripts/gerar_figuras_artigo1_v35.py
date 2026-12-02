@@ -141,22 +141,34 @@ def fig5_forest():
     m1 = resultados["modelo1"]["params"]["is_complexa"]
     m2 = resultados["modelo2"]["params"]["is_complexa"]
     m3 = resultados["modelo3"]["params"]["is_complexa"]
-    labels = ["Modelo 1\n(base)", "Modelo 2\n(+ esfera)", "Modelo 3\n(+ região + interação)"]
+    labels = [
+        "Modelo 1\n(base)",
+        "Modelo 2\n(+ esfera)",
+        "Modelo 3\n(+ região e interação)",
+    ]
     est = [m1["OR"], m2["OR"], m3["OR"]]
     lo = [m1["IC95"][0], m2["IC95"][0], m3["IC95"][0]]
     hi = [m1["IC95"][1], m2["IC95"][1], m3["IC95"][1]]
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
+    fig, ax = plt.subplots(figsize=(7.4, 4.0))
+    fig.subplots_adjust(left=0.30, right=0.74, top=0.84, bottom=0.18)
     y = np.arange(len(est))
     ax.errorbar(est, y, xerr=[np.array(est) - np.array(lo), np.array(hi) - np.array(est)],
                 fmt="o", color=RED, ecolor=RED, elinewidth=1.2, capsize=4, markersize=6)
     ax.axvline(1, color=GREY, linestyle="--", linewidth=1)
-    ax.set_yticks(y); ax.set_yticklabels(labels)
-    ax.set_xlabel("Odds ratio de is_complexa (IC 95%)")
-    ax.set_title("Estabilidade do efeito da marcação temática", fontweight="bold", color=NAVY)
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels)
+    ax.tick_params(axis="y", pad=8)
+    ax.set_xlabel("Razão de odds de is_complexa (IC 95%)")
+    ax.set_title("Estabilidade do efeito da marcação temática", fontweight="bold", color=NAVY, pad=14)
     ax.set_xscale("log")
-    ax.set_xlim(0.9, 2.3)
-    for yi, e in zip(y, est):
-        ax.text(e, yi + 0.16, f"{e:.2f}", ha="center", fontsize=8, color=NAVY)
+    ax.set_xlim(0.8, 2.35)
+    ax.set_ylim(-0.7, 2.6)
+    for yi, e, l, h in zip(y, est, lo, hi):
+        ax.text(1.02, yi, f"{e:.2f} [{l:.2f}; {h:.2f}]",
+                transform=ax.get_yaxis_transform(), ha="left", va="center",
+                fontsize=8, color=NAVY)
+    ax.text(1.02, 2.55, "OR [IC 95%]", transform=ax.get_yaxis_transform(),
+            ha="left", va="center", fontsize=8, color=NAVY, fontweight="bold")
     ax.spines[["top", "right"]].set_visible(False)
     salvar(fig, "fig5_forest_plot.svg")
 
