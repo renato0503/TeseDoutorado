@@ -56,6 +56,18 @@
     gap: 8pt;
 }
 .tese-fucape .page-num { white-space: nowrap; font-size: 10pt; }
+.tese-fucape .capa-content h1,
+.tese-fucape p.chapter-label,
+.tese-fucape p.author-info,
+.tese-fucape h1.paper-title {
+    text-align: center !important;
+    text-indent: 0 !important;
+}
+.tese-fucape .folha-aprovacao-content > p:not(.descricao),
+.tese-fucape .banca-membro,
+.tese-fucape .banca-membro .assinatura {
+    text-align: center;
+}
 .tese-fucape .objetivos-especificos {
     list-style: none;
     padding-left: 1.25cm;
