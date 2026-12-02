@@ -1,0 +1,483 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<title>O que a IA ainda não resolve quando programa</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+
+<div id="palco">
+<div id="quadro">
+<canvas id="gl"></canvas>
+<div id="scrim"></div>
+
+<!-- Duas camadas: slides leigos (os 16 originais) e slides de leitura técnica (classe "tec"),
+     cada um com a tradução "Em palavras simples". Seções no rodapé, por data-bloco:
+     0 Introdução · 1 Contexto e teoria · 2 Metodologia · 3 Resultados · 4 Discussão · 5 Considerações finais -->
+
+<!-- 1 -->
+<section class="slide capa" data-cena="campo" data-t="corte" data-bloco="0" data-alvo="0.5" data-sem-cromo>
+  <div class="meia">
+    <p class="kicker" data-fx="sobe">Pesquisa · 2026</p>
+    <h1 data-fx="palavras">O que a IA ainda <em>não resolve</em> quando programa</h1>
+    <p class="sub" data-fx="sobe" data-d=".7">Um mapa de 3.629 problemas declarados em 388 artigos científicos, e o que ele diz sobre o futuro do trabalho com software.</p>
+    <ul class="autores" data-fx="sobe" data-d="1">
+      <li><b>Renato de Oliveira Rosa</b><span>Fucape Business School</span></li>
+      <li><b>Ian Teixeira Barreiro</b><span>Universidade de São Paulo</span></li>
+      <li><b>Kevin Pagrion Bela</b><span>Itaú Unibanco</span></li>
+    </ul>
+  </div>
+  <aside class="notas">
+    <p>Deixe esta tela enquanto a plateia entra. Enquanto isso, a nuvem 3D mostra os 2.087 trechos, agrupados nos seis temas.</p>
+    <p>Apresente a autoria: "Este trabalho é meu, do Ian Teixeira Barreiro, da Universidade de São Paulo, e do Kevin Pagrion Bela, do Itaú Unibanco."</p>
+    <p>Abertura: "Não é opinião: são 388 artigos lidos inteiros e 3.629 problemas anotados."</p>
+  </aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-cena="campo" data-t="voo" data-bloco="0" data-alvo="1.5" data-texto-medio>
+  <p class="kicker" data-fx="sobe">O tamanho do estudo</p>
+  <h2 data-fx="palavras" style="font-size:70px">Três números para começar</h2>
+  <div class="stats">
+    <div data-fx="sobe"><b class="num" data-fx="conta" data-dur="1.6">38.417</b><span>artigos encontrados na busca, de 2021 a 2026</span></div>
+    <div data-fx="sobe" data-d=".2"><b class="num" data-fx="conta" data-dur="1.4">388</b><span>artigos lidos de ponta a ponta</span></div>
+    <div data-fx="sobe" data-d=".4"><b class="num" data-fx="conta" data-dur="1.8">3.629</b><span>trechos em que o artigo diz que algo está em aberto</span></div>
+  </div>
+  <aside class="notas">
+    <p>Explique o funil sem jargão: de 38 mil candidatos, sorteamos e lemos 388 por inteiro. Depois, cada frase em que o autor admite algo não resolvido virou um registro.</p>
+  </aside>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-cena="campo" data-t="voo" data-bloco="0" data-alvo="2.5" data-texto-medio>
+  <div class="pilha" style="width:1300px">
+    <div data-sai="1">
+      <p class="kicker" data-fx="sobe">A pergunta</p>
+      <h2 data-fx="palavras">Não é se a IA funciona,<br>mas <em>o que ainda falta</em>.</h2>
+    </div>
+    <div>
+      <p class="sub" data-fx="sobe" data-b="1" style="font-size:40px;line-height:1.4">
+        Onde a ferramenta falha quando o trabalho fica difícil<br>
+        O que a área ainda não sabe medir<br>
+        Quem foi observado usando a ferramenta
+      </p>
+    </div>
+  </div>
+  <aside class="notas">
+    <p>A pergunta é descritiva: não julgamos se a IA é boa, medimos o que a literatura declara como pendente. Em seguida, as três frases viram os três achados.</p>
+  </aside>
+</section>
+
+<!-- 4 · técnico -->
+<section class="slide tec" data-cena="campo" data-t="voo" data-bloco="0" data-alvo="4" data-texto-forte>
+  <p class="kicker" data-fx="sobe">Introdução <span class="nivel">leitura técnica</span></p>
+  <h2 data-fx="palavras">A lacuna: ninguém estimou com que frequência cada problema é declarado</h2>
+  <div class="tec-g2">
+    <div>
+      <div class="bloco" data-fx="sobe"><b>Estado da arte</b><span>Revisões de literatura mapeiam técnicas, benchmarks e áreas de aplicação, e artigos de agenda declaram problemas a partir da posição de seus autores. No entanto, nenhum dos dois estima o alcance de um problema na literatura.</span></div>
+      <div class="bloco" data-fx="sobe" data-d=".1"><b>Por que a estimativa importa</b><span>Um problema citado por dois em cada cinco artigos e outro citado por um em cinquenta pedem agendas diferentes. Além disso, a contagem de citações mede atenção ao artigo, não o alcance de uma afirmação dentro dos artigos.</span></div>
+    </div>
+    <div class="bloco" data-fx="sobe" data-d=".2"><b>Questões de pesquisa</b>
+      <ol class="qps">
+        <li>Quais problemas abertos a literatura declara, e com que prevalência?</li>
+        <li>Como o mapa varia por período, tema, paradigma de IA e presença de participantes?</li>
+        <li>O que os artigos mais citados enfatizam, comparados à amostra aleatória?</li>
+        <li>Quais problemas são raros demais para uma amostra deste tamanho delimitar?</li>
+      </ol>
+    </div>
+  </div>
+  <p class="simples" data-fx="sobe" data-d=".5"><span>Em palavras simples</span>Muita gente lista o que falta à IA. Porém, ninguém tinha contado quantos artigos dizem cada coisa.</p>
+  <aside class="notas">
+    <p>Leitura técnica da pergunta: tratamos cada declaração de problema como dado. Nesse sentido, prevalência é a fatia de artigos elegíveis que declaram ao menos um problema na categoria, com pesos amostrais.</p>
+    <p>As quatro questões de pesquisa organizam o restante da fala: QP1 nos slides de temas e categorias, QP2 na variação, QP3 nos mais citados, QP4 na saturação.</p>
+  </aside>
+</section>
+
+<!-- 5 · contexto, leigo -->
+<section class="slide" data-cena="campo" data-t="cortina" data-bloco="1" data-alvo="5" data-texto-forte>
+  <p class="kicker" data-fx="sobe">Contexto</p>
+  <h2 data-fx="palavras" style="font-size:64px">Em poucos anos, a IA saiu do laboratório e entrou no editor de código</h2>
+  <div class="chips-ctx">
+    <div data-fx="sobe">Completa o código enquanto se digita<span>no editor</span></div>
+    <div data-fx="sobe" data-d=".1">Responde perguntas sobre o projeto<span>no repositório</span></div>
+    <div data-fx="sobe" data-d=".2">Escreve testes e conserta a compilação<span>no fluxo de trabalho</span></div>
+    <div data-fx="sobe" data-d=".3">Agentes editam arquivos e executam comandos<span>com autonomia</span></div>
+  </div>
+  <p class="sub" data-fx="sobe" data-d=".5" style="font-size:34px;max-width:1500px">A pesquisa acompanhou: <b style="color:var(--ouro)">38.417</b> registros entre 2021 e 2026, em 33 temas de busca. Contudo, volume não é mapa.</p>
+  <p class="tecnico" data-fx="sobe" data-d=".7"><span>Na linguagem do artigo</span>Saber que milhares de artigos existem não informa o que o campo considera ainda não resolvido.</p>
+  <aside class="notas">
+    <p>Contexto para leigos: a ferramenta passou de protótipo de pesquisa a prática diária em poucos anos. Ao mesmo tempo, a pesquisa cresceu, e é esse volume que exige um mapa.</p>
+  </aside>
+</section>
+
+<!-- 6 · teoria, técnico -->
+<section class="slide tec" data-cena="campo" data-t="voo" data-bloco="1" data-alvo="7" data-texto-forte>
+  <p class="kicker" data-fx="sobe">O que diz a teoria <span class="nivel">leitura técnica</span></p>
+  <h2 data-fx="palavras">Três tradições de pesquisa, e o que este estudo toma de cada uma</h2>
+  <div class="tec-g3">
+    <div class="bloco" data-fx="sobe"><b>Revisões sistemáticas e mapeamentos</b><span>Protocolo fixado antes da busca, fluxo de seleção relatado e esquema de codificação fixo (<cite>Petersen et al., 2008</cite>; <cite>Page et al., 2021</cite>). Assim, o estudo herda dessa tradição a disciplina, com uma diferença: a unidade é o trecho que declara um problema, e o estimando é a prevalência, não um efeito combinado.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".1"><b>Bibliometria</b><span>Descreve o campo por contagens, coautoria, citações e coocorrência de termos (<cite>Donthu et al., 2021</cite>). Todavia, descreve a estrutura e não o conteúdo, porque a citação não diz o que o artigo sustenta. Por isso, dela vem a base de amostragem, e o conteúdo vem do texto completo.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".2"><b>Pesquisa sobre IA na programação</b><span>Revisões sistemáticas organizam técnicas e tarefas e listam problemas abertos na seção final (<cite>Hou et al., 2024</cite>). Paralelamente, estudos empíricos medem produtividade, usabilidade, confiança e segurança. Ainda assim, nenhuma vertente estima com que frequência o campo declara os problemas que nomeia.</span></div>
+  </div>
+  <p class="leitura" data-fx="sobe" data-d=".4">Posição: entre o mapeamento sistemático e a agenda de pesquisa. Logo, a afirmação é <b>descritiva</b>, sobre atenção da pesquisa, e não julga se o problema é real ou resolvido.</p>
+  <p class="simples" data-fx="sobe" data-d=".6"><span>Em palavras simples</span>Pegamos o rigor das revisões sistemáticas e a escala da bibliometria, e contamos o que os artigos dizem, não quantas vezes eles são citados.</p>
+  <aside class="notas">
+    <p>Referências conferidas por DOI: Petersen et al. (2008), mapeamentos sistemáticos em engenharia de software; Page et al. (2021), PRISMA 2020; Donthu et al. (2021), guia de análise bibliométrica; Hou et al. (2024), revisão sistemática de modelos de linguagem para engenharia de software.</p>
+    <p>Se perguntarem por que não é uma meta-análise: não combinamos efeitos; contamos declarações. Em outras palavras, a unidade é o trecho, não o resultado de um estudo.</p>
+  </aside>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-cena="campo" data-t="cortina" data-bloco="2" data-alvo="8.5" data-texto-forte>
+  <p class="kicker" data-fx="sobe">Como fizemos</p>
+  <h2 data-fx="palavras" style="font-size:64px">Do mar de artigos à amostra que dá para ler</h2>
+  <div class="linhas">
+    <div class="linha" data-fx="sobe" data-b="0"><p class="i"><em>38.417</em></p><div><b>artigos localizados</b><span class="d">Busca em bases acadêmicas, 2021–2026.</span></div></div>
+    <div class="linha" data-fx="sobe" data-b="0"><p class="i">30.959</p><div><b>com resumo utilizável</b><span class="d">Depois de remover versões duplicadas.</span></div></div>
+    <div class="linha" data-fx="sobe" data-b="0"><p class="i">790</p><div><b>sorteados e triados</b><span class="d">Amostra estratificada; ninguém escolhido a dedo.</span></div></div>
+    <div class="linha" data-fx="sobe" data-b="0"><p class="i">404 / 388</p><div><b>elegíveis · lidos por inteiro</b><span class="d">Dezesseis sem texto acessível, reportados como não-resposta.</span></div></div>
+    <div class="linha" data-fx="sobe" data-b="0"><p class="i">3.629</p><div><b>problemas em 51 categorias e 6 temas</b><span class="d">Cada artigo conta uma vez por tema.</span></div></div>
+  </div>
+  <aside class="notas">
+    <p>Sorteio é o ponto: é o mesmo princípio de uma pesquisa de opinião, só que a "opinião" é o que cada artigo declara como problema.</p>
+  </aside>
+</section>
+
+<!-- 8 · desenho, técnico -->
+<section class="slide tec" data-cena="campo" data-t="voo" data-bloco="2" data-alvo="10" data-texto-forte>
+  <p class="kicker" data-fx="sobe">Metodologia <span class="nivel">leitura técnica</span></p>
+  <h2 data-fx="palavras">Desenho amostral, unidades e estimando</h2>
+  <div class="tec-g2">
+    <div class="bloco" data-fx="sobe"><b>População e unidades</b><span>Artigos cujo objeto é a IA aplicada ao desenvolvimento profissional de software. Quanto às unidades, a de análise é o artigo, e a de extração é o trecho que apresenta uma limitação do estado atual como aberta ou não resolvida.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".1"><b>Voz e status de cada trecho</b><span>Voz: quem declara (os autores, os dados do próprio artigo ou a literatura anterior); status: aberto, motivação da contribuição ou dado como resolvido. Desse modo, a contagem principal usa só trechos abertos na voz dos autores ou de seus dados.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".2"><b>Amostragem estratificada</b><span>Quadro congelado de 30.959 registros; quatro estratos com 21.832; 790 triados (3,62%), em alocação proporcional ao número estimado de elegíveis. Por sua vez, o artigo inelegível sai do denominador e não é substituído.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".3"><b>Estimando e incerteza</b><span>Proporção de artigos elegíveis que declaram ao menos um problema na categoria, com pesos N/n do estrato. Em relação à incerteza, os intervalos de 95% vêm de bootstrap (2.000 reamostragens), sem teste de significância entre categorias.</span></div>
+  </div>
+  <p class="simples" data-fx="sobe" data-d=".6"><span>Em palavras simples</span>Como numa pesquisa eleitoral, sorteamos por grupos e corrigimos pelo peso de cada grupo. Como resultado, temos a fatia de artigos que menciona cada problema.</p>
+  <aside class="notas">
+    <p>Por que a literatura anterior fica fora da contagem principal: senão o mesmo problema seria contado de novo em cada artigo que o cita. Mesmo assim, os 408 trechos desse tipo ficam guardados para outras análises.</p>
+    <p>Os intervalos vão de cerca de 5 pontos para um tema perto de 47% a 2 pontos para uma categoria perto de 5%: suficiente para separar os problemas frequentes, não para ranquear os raros.</p>
+  </aside>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-cena="campo" data-t="soco" data-bloco="2" data-alvo="11" data-texto-forte>
+  <p class="kicker" data-fx="sobe">O critério</p>
+  <h2 data-fx="palavras" style="font-size:60px">O que entra na conta e o que fica de fora</h2>
+  <div class="g2">
+    <div class="bloco" data-fx="sobe" data-b="0"><b>Entra</b><span>"A ferramenta acerta uma função isolada, mas se perde quando o projeto tem vários arquivos."</span><span>"O teste passa, mas o código continua errado."</span></div>
+    <div class="bloco" data-fx="sobe" data-b="1"><b>Não entra</b><span>"Nosso experimento teve poucos participantes": limite do estudo, não do campo.</span><span>"Foi difícil instalar a biblioteca": detalhe operacional.</span></div>
+  </div>
+  <aside class="notas">
+    <p>Sem essa régua, todo artigo pareceria cheio de problemas só porque todo experimento tem falhas. Por esse motivo, use os exemplos da esquerda, que a plateia reconhece.</p>
+  </aside>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-cena="campo:evaluation" data-t="mergulho" data-bloco="2" data-alvo="11.5" data-texto-medio>
+  <p class="kicker" data-fx="sobe">A regra de contagem</p>
+  <p class="num" data-fx="conta" data-dur="1.8" style="font-size:236px;line-height:1;margin:10px 0 0">2.087</p>
+  <p class="sub" data-fx="sobe" data-d=".5" style="max-width:1180px">trechos em que o artigo assume o problema <b style="color:var(--ouro)">como aberto e seu</b>, não como citação de outro trabalho.</p>
+  <aside class="notas">
+    <p>Se o artigo só repete um problema citado de outro, não conta; senão o mesmo problema apareceria dezenas de vezes. Simultaneamente, o 3D acende o aglomerado de avaliação.</p>
+  </aside>
+</section>
+
+<!-- 11 · extração, técnico -->
+<section class="slide tec" data-cena="campo" data-t="voo" data-bloco="2" data-alvo="13" data-texto-forte>
+  <p class="kicker" data-fx="sobe">Metodologia <span class="nivel">leitura técnica</span></p>
+  <h2 data-fx="palavras">Da leitura ao número: extração, categorias e confiabilidade</h2>
+  <ol class="passos-tec">
+    <li data-fx="sobe"><b>Livro de códigos</b><span>Redigido com os autores, testado em piloto de dez artigos e congelado na versão 0.1, em 26/11/2026, antes da extração.</span></li>
+    <li data-fx="sobe" data-d=".1"><b>Extração</b><span>Um agente de IA por artigo registra cada trecho com citação literal e página; toda citação é conferida contra a página antes de entrar na base.</span></li>
+    <li data-fx="sobe" data-d=".2"><b>Categorias</b><span>Agrupamento semântico proposto por modelo de linguagem e aprovado pelos autores: 51 categorias em 6 temas. Além do mais, abaixo de cinco artigos a categoria fica na cauda longa, sem ranking.</span></li>
+    <li data-fx="sobe" data-d=".3"><b>Confiabilidade</b><span>Recodificação independente de 600 trechos: 61,0% de acordo exato (κ de Cohen = 0,60) e 71,8% no nível de tema. Portanto, a concordância é moderada e medida entre modelos.</span></li>
+  </ol>
+  <p class="simples" data-fx="sobe" data-d=".6"><span>Em palavras simples</span>A IA lê e anota, cada citação é conferida na página, e as pessoas decidem como agrupar e o que concluir.</p>
+  <aside class="notas">
+    <p>Uso de IA declarado no artigo: o modelo faz extração, que é relato. Por outro lado, decidir o que conta como categoria e o que o mapa significa fica com os autores.</p>
+    <p>O κ de Cohen (1960) corrige o acordo pelo acaso. Dado que a concordância é moderada, o artigo ranqueia os seis temas e trata as categorias como descrição.</p>
+  </aside>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-cena="campo:evaluation" data-t="voo" data-bloco="3" data-alvo="14.5" data-texto-medio>
+  <p class="kicker" data-fx="sobe">Achado 1</p>
+  <h2 data-fx="palavras" style="font-size:58px">Onde a literatura diz que falta mais</h2>
+  <div class="painel" data-fx="blur"><img src="figuras/fig_themes.svg" alt="Barras: avaliação 65,2%, capacidade 47,2%, segurança 46,8%, ferramentas 40,7%, dados 29,5%, prática 23,3%."></div>
+  <p class="leitura" data-fx="sobe" data-d=".4">Em <b>2 de cada 3</b> artigos, o problema apontado é de <b>avaliação</b>: a área não sabe direito como medir se funciona.</p>
+  <aside class="notas">
+    <p>Leia a barra de cima: não falta capacidade de programar, falta saber medir. Também as barras menores significam tema menos declarado, não irrelevante.</p>
+    <p>Leitura técnica: avaliação 65,2% (IC 95% de 60,4 a 70,1), prevalência ponderada sobre artigos elegíveis.</p>
+  </aside>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-cena="campo" data-t="cortina" data-bloco="3" data-alvo="15.5" data-texto-forte>
+  <p class="kicker" data-fx="sobe">Traduzindo os seis temas</p>
+  <div class="g3">
+    <div class="bloco" data-fx="sobe" data-b="0"><b>Avaliação</b><span>Como saber se o código gerado funciona de verdade.</span></div>
+    <div class="bloco" data-fx="sobe" data-b="0"><b>Capacidade</b><span>Dar conta de um projeto inteiro, não só de um trecho.</span></div>
+    <div class="bloco" data-fx="sobe" data-b="0"><b>Segurança</b><span>Não criar falhas, brechas ou comportamento instável.</span></div>
+    <div class="bloco" data-fx="sobe" data-b="0"><b>Ferramentas</b><span>Caber no dia a dia: custo, contexto, mudanças de versão.</span></div>
+    <div class="bloco" data-fx="sobe" data-b="0"><b>Dados</b><span>O que alimenta o modelo: escasso, velho ou enviesado.</span></div>
+    <div class="bloco" data-fx="sobe" data-b="0"><b>Prática</b><span>Como as pessoas usam, confiam e aprendem com a ferramenta.</span></div>
+  </div>
+  <aside class="notas">
+    <p>Não leia os seis; destaque avaliação, capacidade e prática. Na sequência, pergunte qual deles parece mais familiar no trabalho da plateia.</p>
+  </aside>
+</section>
+
+<!-- 14 · categorias, técnico -->
+<section class="slide tec" data-cena="campo" data-t="voo" data-bloco="3" data-alvo="17" data-texto-forte>
+  <p class="kicker" data-fx="sobe">Resultados <span class="nivel">leitura técnica</span></p>
+  <h2 data-fx="palavras">As quinze categorias mais declaradas</h2>
+  <div class="tabela-c" data-fx="sobe" data-d=".2">
+    <div>
+      <div class="ln cab"><b>Categoria · tema</b><span class="v">%</span><span class="ic">IC 95%</span></div>
+      <div class="ln"><b>Saída pouco confiável<small>Segurança e confiabilidade</small></b><span class="v">28,0</span><span class="ic">23,7–32,4</span></div>
+      <div class="ln"><b>Eficácia em tarefas complexas<small>Capacidade</small></b><span class="v">28,0</span><span class="ic">23,6–32,8</span></div>
+      <div class="ln"><b>Questões não estudadas<small>Avaliação</small></b><span class="v">25,2</span><span class="ic">21,1–29,3</span></div>
+      <div class="ln"><b>Métricas inválidas<small>Avaliação</small></b><span class="v">21,8</span><span class="ic">17,7–26,1</span></div>
+      <div class="ln"><b>Custo de adoção<small>Ferramentas e operações</small></b><span class="v">20,0</span><span class="ic">16,1–23,9</span></div>
+      <div class="ln"><b>Dependência do modelo<small>Avaliação</small></b><span class="v">17,9</span><span class="ic">14,3–21,5</span></div>
+      <div class="ln"><b>Dados escassos ou ruins<small>Dados e treinamento</small></b><span class="v">16,4</span><span class="ic">13,0–20,0</span></div>
+      <div class="ln"><b>Falta de contexto do repositório<small>Capacidade</small></b><span class="v">15,1</span><span class="ic">11,8–18,7</span></div>
+    </div>
+    <div>
+      <div class="ln cab"><b>Categoria · tema</b><span class="v">%</span><span class="ic">IC 95%</span></div>
+      <div class="ln"><b>Governança e supervisão<small>Prática e adoção</small></b><span class="v">12,6</span><span class="ic">9,5–15,9</span></div>
+      <div class="ln"><b>Mudança de ferramentas e ecossistema<small>Ferramentas e operações</small></b><span class="v">12,0</span><span class="ic">8,9–15,4</span></div>
+      <div class="ln"><b>Benchmarks pouco representativos<small>Avaliação</small></b><span class="v">11,5</span><span class="ic">8,5–14,6</span></div>
+      <div class="ln"><b>Conteúdo fabricado<small>Segurança e confiabilidade</small></b><span class="v">11,2</span><span class="ic">8,0–14,4</span></div>
+      <div class="ln"><b>Retorno pouco útil<small>Avaliação</small></b><span class="v">10,5</span><span class="ic">7,7–13,5</span></div>
+      <div class="ln"><b>Testes e oráculos inadequados<small>Avaliação</small></b><span class="v">10,2</span><span class="ic">7,4–13,3</span></div>
+      <div class="ln"><b>Sensibilidade ao prompt<small>Dados e treinamento</small></b><span class="v">10,0</span><span class="ic">7,2–13,0</span></div>
+    </div>
+  </div>
+  <p class="simples" data-fx="sobe" data-d=".6"><span>Em palavras simples</span>Um em cada quatro artigos diz que o código sai sutilmente errado, ou que a ferramenta se perde em tarefa grande.</p>
+  <aside class="notas">
+    <p>Um artigo pode declarar várias categorias: as linhas não somam 100% e passam do total de cada tema. Ademais, treze categorias ficam na cauda longa, com contagem e sem ranking.</p>
+  </aside>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-cena="campo:practice-adoption" data-t="soco" data-bloco="3" data-alvo="18.5" data-texto-medio>
+  <p class="kicker" data-fx="sobe">Achado 2</p>
+  <h2 data-fx="palavras" style="font-size:56px">Quem fala do trabalho raramente observa o trabalho</h2>
+  <div class="painel" data-fx="blur"><img src="figuras/fig_gap.svg" alt="Prática e adoção: 16% nos artigos sem participantes e 56% nos artigos com participantes; os demais temas mudam pouco."></div>
+  <p class="leitura" data-fx="sobe" data-d=".4"><b>83%</b> dos artigos não observam nenhuma pessoa; quando observam, o tema <b>prática e adoção</b> salta de 16% para 56%.</p>
+  <aside class="notas">
+    <p>Este gráfico interessa às empresas: a bolinha aberta é o artigo sem gente, e a cheia, com gente; só uma linha muda. Convém lembrar que "83%" é a fatia dos 388 artigos lidos, não do universo.</p>
+  </aside>
+</section>
+
+<!-- 16 · variação, técnico -->
+<section class="slide tec" data-cena="campo:practice-adoption" data-t="voo" data-bloco="3" data-alvo="20" data-texto-forte>
+  <p class="kicker" data-fx="sobe">Resultados <span class="nivel">leitura técnica</span></p>
+  <h2 data-fx="palavras">Variação no campo: o tipo de artigo pesa mais que o ano</h2>
+  <div class="tec-g3">
+    <div class="bloco" data-fx="sobe"><b>Período</b><span>Avaliação fica estável: 65,9% em 2026 e 64,9% antes. Já capacidade cai de 53,4% para 40,8%; dados e treinamento, de 34,1% para 24,6%.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".1"><b>Paradigma de IA</b><span>Artigos sobre assistentes declaram mais avaliação (72,6% contra 59,8%). Em contrapartida, artigos sobre agentes declaram menos prática e adoção (13,7% contra 27,7%).</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".2"><b>Participantes</b><span>Com pessoas, surgem excesso de confiança (37,9%), carga cognitiva (22,7%) e governança (19,7%). Inversamente, sem pessoas lideram tarefas complexas (29,0%), saída pouco confiável (26,5%) e custo (22,4%).</span></div>
+  </div>
+  <p class="leitura" data-fx="sobe" data-d=".4">Proporções <b>dentro da amostra</b>, sem pesos populacionais; várias células são pequenas. Por essa razão, descrevem onde cada tipo de artigo está, sem ranquear os temas de novo.</p>
+  <p class="simples" data-fx="sobe" data-d=".6"><span>Em palavras simples</span>O que muda o mapa é o tipo de pesquisa, principalmente se ela observa pessoas usando a ferramenta.</p>
+  <aside class="notas">
+    <p>Responde à QP2. De fato, o maior deslocamento vem da presença de participantes; o ano quase não move avaliação.</p>
+  </aside>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-cena="campo:evaluation" data-t="mergulho" data-bloco="3" data-alvo="21.5" data-texto-medio>
+  <p class="kicker" data-fx="sobe">Achado 3</p>
+  <h2 data-fx="palavras" style="font-size:52px">O artigo mais citado discute a régua; a amostra aleatória, se a régua mede certo</h2>
+  <div class="painel" data-fx="blur"><img src="figuras/fig_influential.svg" alt="Barras divergentes: citados falam 19,6 pontos mais de benchmarks e 12,8 mais de contaminação; 11,9 menos de métricas inválidas e 11,5 menos de dependência de modelo."></div>
+  <p class="leitura" data-fx="sobe" data-d=".4">Os mais citados falam <b>mais de benchmarks</b> e <b>menos de métricas</b> do que a amostra aleatória.</p>
+  <aside class="notas">
+    <p>"Benchmark" é a prova padronizada da área. Nesse contexto, quem é mais citado escreve sobre qual prova usar, e quem usa a prova escreve sobre os limites dela. Em síntese, a ordem geral não muda; muda a ênfase.</p>
+  </aside>
+</section>
+
+<!-- 18 · influentes, técnico -->
+<section class="slide tec" data-cena="campo:evaluation" data-t="voo" data-bloco="3" data-alvo="22.5" data-texto-forte>
+  <p class="kicker" data-fx="sobe">Resultados <span class="nivel">leitura técnica</span></p>
+  <h2 data-fx="palavras">Censo dos 90 mais citados: mesma ordem, outra ênfase</h2>
+  <div class="stats tec-stats">
+    <div data-fx="sobe"><b class="num" data-fx="conta" data-dur="1.2">0,94</b><span>correlação de postos de Spearman entre os seis temas</span></div>
+    <div data-fx="sobe" data-d=".2"><b class="num" data-fx="conta" data-dur="1.2">0,82</b><span>correlação de postos entre as categorias</span></div>
+    <div data-fx="sobe" data-d=".4"><b class="num" data-fx="conta" data-dur="1.4">940</b><span>trechos-problema nos 90 artigos (30 por período, mesmo livro de códigos)</span></div>
+  </div>
+  <p class="leitura" data-fx="sobe" data-d=".6">Benchmarks pouco representativos, <b>31,7%</b> nos citados contra 12,1% na amostra; contaminação, <b>17,1%</b> contra 4,3%; métricas inválidas, <b>11,0%</b> contra 22,8%; dependência do modelo, <b>7,3%</b> contra 18,8%.</p>
+  <p class="simples" data-fx="sobe" data-d=".8"><span>Em palavras simples</span>Os artigos mais citados discutem qual prova usar, e os demais discutem se a prova mede o que diz medir.</p>
+  <aside class="notas">
+    <p>Responde à QP3. Afinal, uma amostra aleatória dá a um artigo de referência 3,61% de chance de ser sorteado; os mais citados, então, foram lidos como censo, à parte de todas as porcentagens. Vale notar que a comparação é sem pesos, dentro de cada conjunto.</p>
+  </aside>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-cena="campo" data-t="voo" data-bloco="3" data-alvo="23.5" data-texto-medio>
+  <p class="kicker" data-fx="sobe">Achado 4</p>
+  <h2 data-fx="palavras" style="font-size:56px">O mapa satura, mas o problema raro continua fora do alcance</h2>
+  <div class="painel" data-fx="blur"><img src="figuras/fig_rarefaction.svg" alt="Rarefação: categorias observadas sobem e estabilizam em 47; estimativa Chao1 de 47,1."></div>
+  <p class="leitura" data-fx="sobe" data-d=".4">A curva achata: <b>47 das 51 categorias</b> já apareceram, e o que a amostra não mede é a prevalência de um problema <b>raro</b>.</p>
+  <aside class="notas">
+    <p>O mapa está saturado: ler mais artigos não traria categorias novas. Em contraste, um problema citado por dois artigos não pode ser ranqueado, razão pela qual a cauda longa aparece sem ranking.</p>
+  </aside>
+</section>
+
+<!-- 20 · robustez, técnico -->
+<section class="slide tec" data-cena="campo" data-t="voo" data-bloco="3" data-alvo="25" data-texto-forte>
+  <p class="kicker" data-fx="sobe">Resultados <span class="nivel">leitura técnica</span></p>
+  <h2 data-fx="palavras">Robustez: a ordem dos temas não muda</h2>
+  <div class="tec-g3">
+    <div class="bloco" data-fx="sobe"><b>Não-resposta</b><span>Os 16 elegíveis sem registro entram como limites, sem substituição. Com isso, avaliação fica entre 62,6% e 66,6%, e prática e adoção, entre 22,0% e 25,9%. Em todo caso, os limites são mais estreitos que os intervalos.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".1"><b>Elegibilidade limítrofe</b><span>Excluir os 27 artigos limítrofes da amostra leva avaliação a 62,7% e move os demais temas em até 3,0 pontos. Apesar disso, o rótulo congelado é mantido, e a alternativa é relatada.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".2"><b>Cauda não vista</b><span>O estimador Chao1 indica 47,1 categorias (IC 95% de 44,1 a 55,0) para 47 observadas; a cobertura de Good-Turing é de 99,7% (<cite>Good, 1953</cite>).</span></div>
+  </div>
+  <p class="simples" data-fx="sobe" data-d=".5"><span>Em palavras simples</span>Testamos os cenários extremos, e o ranking dos seis temas continua o mesmo.</p>
+  <aside class="notas">
+    <p>Responde à QP4. Em particular, a cauda não vista é de problemas, não de categorias: o esquema está saturado, mas a prevalência de um problema individual raro não é delimitada por esta amostra.</p>
+  </aside>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-cena="campo" data-t="ruptura" data-bloco="3" data-alvo="26" data-texto-medio>
+  <p class="kicker" data-fx="sobe">Honestidade metodológica</p>
+  <p class="num" data-fx="conta" data-dur="1.6" style="font-size:250px;line-height:1;margin-top:20px">61%</p>
+  <p class="sub" data-fx="sobe" data-d=".4" style="max-width:1200px">é o quanto dois leitores independentes concordaram, trecho a trecho (κ = 0,60). Adicionalmente, nos seis temas, a concordância sobe para <b style="color:var(--ouro)">72%</b>.</p>
+  <p class="fonte-min" data-fx="sobe" data-d=".8">Não é validação humana: são modelos independentes, e o artigo diz isso.</p>
+  <aside class="notas">
+    <p>Este slide antecipa a pergunta "como sabem que a classificação está certa?". Em resumo, a resposta é: medimos a discordância e ajustamos a afirmação, motivo pelo qual o ranking é de temas.</p>
+  </aside>
+</section>
+
+<!-- 22 · discussão -->
+<section class="slide tec" data-cena="campo" data-t="cortina" data-bloco="4" data-alvo="27.5" data-texto-forte>
+  <p class="kicker" data-fx="sobe">Discussão <span class="nivel">leitura técnica</span></p>
+  <h2 data-fx="palavras">O mapa mede atenção da pesquisa, não importância</h2>
+  <div class="tec-g2">
+    <div class="bloco" data-fx="sobe"><b>Um problema pode ser raro na literatura</b><span>porque é difícil de medir, porque pertence a uma comunidade que publica em outro lugar, ou porque o campo já o superou.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".1"><b>Um problema pode ser frequente</b><span>porque é real, porque é fácil de enunciar, ou porque é o próximo passo que um benchmark convida a dar.</span></div>
+  </div>
+  <p class="leitura" data-fx="sobe" data-d=".3">Leitura do conjunto: o centro de gravidade se desloca de <b>escrever código</b> para <b>especificar, restringir e avaliar</b> o que um sistema faz. Entretanto, é uma interpretação compatível com o mapa, não um resultado dele, e a próxima rodada com o mesmo protocolo dirá se é tendência ou momento.</p>
+  <p class="simples" data-fx="sobe" data-d=".5"><span>Em palavras simples</span>Muito discutido não quer dizer mais grave. Na verdade, quer dizer que a pesquisa está olhando para lá.</p>
+  <aside class="notas">
+    <p>Separe resultado de interpretação. Nesse caso, o mapa é consistente com o argumento de uma engenharia de intenção, mas não o prova; o artigo mantém os dois separados.</p>
+    <p>Retrato recente: com 46,4% da amostra de 2026, uma categoria rara hoje pode virar enquadramento padrão em seis meses. Daí o desenho ter sido feito para ser refeito.</p>
+  </aside>
+</section>
+
+<!-- 23 · implicações, técnico -->
+<section class="slide tec" data-cena="campo:practice-adoption" data-t="voo" data-bloco="4" data-alvo="29" data-texto-forte>
+  <p class="kicker" data-fx="sobe">Discussão <span class="nivel">leitura técnica</span></p>
+  <h2 data-fx="palavras">Implicações: uma agenda de medição</h2>
+  <div class="tec-g3">
+    <div class="bloco" data-fx="sobe"><b>Para quem pesquisa</b><span>Os problemas que mais importam são os que têm menos evidência com pessoas. Nessa linha, um estudo que associe o problema a uma população, uma tarefa e um desfecho contribui mais do que outro benchmark que satura.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".1"><b>Para quem constrói ferramentas</b><span>Contexto, verificação e contenção aparecem como gargalos recorrentes. Igualmente, a avaliação de agentes é onde um ganho de capacidade é mais fácil de superestimar.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".2"><b>Para as organizações</b><span>Adoção não é só escolha de ferramenta: capacidade de revisão, política e a possibilidade de auditar o que um agente fez fazem parte do sistema em que a ferramenta entra.</span></div>
+  </div>
+  <p class="simples" data-fx="sobe" data-d=".5"><span>Em palavras simples</span>Antes de mais ferramenta, falta medir o efeito dela no trabalho das pessoas.</p>
+  <aside class="notas">
+    <p>Prática e adoção é o tema de menor prevalência (23,3%) e de evidência mais concentrada: 56,1% nos artigos com pessoas e 16,2% nos sem pessoas. Por conseguinte, é o argumento central para a próxima agenda e também o limite do mapa.</p>
+  </aside>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-cena="campo" data-t="voo" data-bloco="4" data-alvo="30" data-texto-forte>
+  <p class="kicker" data-fx="sobe">O que este estudo não permite dizer</p>
+  <ul class="limites">
+    <li data-fx="sobe" data-b="0">Não mede se a IA é boa ou ruim; mede o que a literatura <b>declara</b>.</li>
+    <li data-fx="sobe" data-b="1">Não representa todo o campo: 388 de cerca de <b>11 mil</b> artigos elegíveis.</li>
+    <li data-fx="sobe" data-b="2">É um retrato recente: <b>46%</b> dos artigos são de 2026.</li>
+    <li data-fx="sobe" data-b="3">Não ranqueia problemas raros: a amostra não os sustenta.</li>
+    <li data-fx="sobe" data-b="4">Educação entra só quando estuda comportamento; outras áreas ficam de fora.</li>
+  </ul>
+  <aside class="notas">
+    <p>Diga os limites antes que a plateia os aponte. Sobretudo, destaque o primeiro: prevalência mede atenção declarada, não verdade técnica.</p>
+  </aside>
+</section>
+
+<!-- 25 · validade, técnico -->
+<section class="slide tec" data-cena="campo" data-t="voo" data-bloco="4" data-alvo="31.5" data-texto-forte>
+  <p class="kicker" data-fx="sobe">Discussão <span class="nivel">leitura técnica</span></p>
+  <h2 data-fx="palavras">Ameaças à validade</h2>
+  <div class="tec-g2">
+    <div class="bloco" data-fx="sobe"><b>Validade de construto</b><span>O estudo mede o que a literatura declara, não o que é verdadeiro. Somado a isso, a fronteira entre problema do campo e limite do próprio estudo é uma regra do livro de códigos, testada no piloto.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".1"><b>Validade interna</b><span>A extração é feita por modelos de linguagem, e a concordância entre modelos é moderada (κ de 0,54 a 0,60). Em razão disso, o ranking é por tema, e o artigo não afirma validação humana.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".2"><b>Validade externa</b><span>Os quatro estratos cobrem 21.832 dos 30.959 registros do quadro; a base cresceu depois do congelamento; país e instituição faltam em parte dos registros.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".3"><b>Validade da conclusão estatística</b><span>A amostra delimita os problemas frequentes, não os raros. Dessa forma, os intervalos são relatados sem testes de significância, e a cauda não vista é estimada à parte.</span></div>
+  </div>
+  <p class="simples" data-fx="sobe" data-d=".6"><span>Em palavras simples</span>Dizemos até onde cada número vale, para ninguém esticar a conclusão.</p>
+  <aside class="notas">
+    <p>Os estratos excluídos (periferia e fora de escopo com confiança) tiveram elegibilidade perto de zero nas checagens rotuladas: 1 em 23, 0 em 40 e 0 em 75. Ou seja, a perda é relatada, não presumida.</p>
+  </aside>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-cena="campo" data-t="cortina" data-bloco="4" data-alvo="32.5" data-texto-forte>
+  <p class="kicker" data-fx="sobe">O que fazer com isso</p>
+  <h2 data-fx="palavras" style="font-size:62px">Três decisões para quem usa IA no trabalho</h2>
+  <div class="g3">
+    <div class="bloco" data-fx="sobe" data-b="0"><b>1 · Medir</b><span>Defina como saber se a ferramenta ajudou: tempo, retrabalho e defeitos, antes de escalar.</span></div>
+    <div class="bloco" data-fx="sobe" data-b="1"><b>2 · Revisar</b><span>Mantenha gente no circuito onde o erro custa caro; revisão é parte do processo, não atraso.</span></div>
+    <div class="bloco" data-fx="sobe" data-b="2"><b>3 · Governar</b><span>Saiba quem responde pelo quê, o que entrou e o que saiu da empresa. Consequentemente, auditoria é requisito.</span></div>
+  </div>
+  <aside class="notas">
+    <p>Cada card responde a um achado: medir → avaliação; revisar → hiato humano; governar → prática e adoção. Por fim, não prometa ganho de produtividade: o estudo não mede isso.</p>
+  </aside>
+</section>
+
+<!-- 27 · considerações finais, técnico -->
+<section class="slide tec" data-cena="campo" data-t="voo" data-bloco="5" data-alvo="34" data-texto-forte>
+  <p class="kicker" data-fx="sobe">Considerações finais <span class="nivel">leitura técnica</span></p>
+  <h2 data-fx="palavras">Três achados e uma agenda de medição</h2>
+  <ol class="passos-tec conclusoes">
+    <li data-fx="sobe"><span>A falta mais declarada é de <b>avaliação</b>, não de capacidade: 65% dos artigos elegíveis, contra 47% em capacidade e 47% em segurança e confiabilidade.</span></li>
+    <li data-fx="sobe" data-d=".1"><span>Os problemas do trabalho são os menos declarados (<b>23%</b>) e os mais concentrados: 56% nos artigos que observam pessoas, 16% nos que não observam.</span></li>
+    <li data-fx="sobe" data-d=".2"><span>A citação muda a ênfase, não a ordem: benchmarks aparecem <b>19,6 pontos</b> a mais nos mais citados; métricas inválidas, 11,9 pontos a menos.</span></li>
+  </ol>
+  <p class="leitura" data-fx="sobe" data-d=".4">Contribuição: um desenho amostral para estimar prevalência a partir de textos completos, um livro de códigos congelado e registros abertos, para que o próximo retrato do campo seja comparável a este.</p>
+  <p class="simples" data-fx="sobe" data-d=".6"><span>Em palavras simples</span>O próximo passo da área é medir. Para isso, o método está aberto para refazer a conta daqui a um ano e ver o que mudou.</p>
+  <aside class="notas">
+    <p>Feche a parte técnica pelas três respostas e mostre que a agenda é de medição: dos construtos de avaliação, da prática de trabalho e dos problemas raros que uma amostra deste tamanho não delimita.</p>
+  </aside>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-cena="campo" data-t="mergulho" data-bloco="5" data-alvo="34.5" data-texto-medio>
+  <p class="kicker" data-fx="sobe">A síntese</p>
+  <blockquote class="citacao" data-fx="palavras">“A literatura já sabe medir o código. Mas ainda está aprendendo a medir o trabalho.”<cite>Síntese deste estudo</cite></blockquote>
+  <aside class="notas">
+    <p>Faça uma pausa de dois segundos. Caso perguntem de quem é a frase, ela é a conclusão deste estudo, não citação de terceiro.</p>
+  </aside>
+</section>
+
+<!-- 29 -->
+<section class="slide" data-cena="campo" data-t="voo" data-bloco="5" data-alvo="35" data-texto-medio>
+  <p class="kicker" data-fx="sobe">Obrigado</p>
+  <h2 data-fx="palavras" style="font-size:112px">Vamos <em>conversar?</em></h2>
+  <p class="sub" data-fx="sobe" data-d=".4" style="font-size:30px">As duas versões do artigo estão abertas:</p>
+  <p class="link" data-fx="sobe" data-d=".6">renato0503.github.io/TeseDoutorado/docs/ease2027.html</p>
+  <p class="link" data-fx="sobe" data-d=".7">renato0503.github.io/TeseDoutorado/docs/amcis2027.html</p>
+  <aside class="notas">
+    <p>Deixe os links na tela e abra para perguntas. Se pedirem os dados, o repositório tem o esquema congelado, as tabelas e as figuras.</p>
+  </aside>
+</section>
+
+<div id="cortina"></div>
+<div id="flash"></div>
+<div id="video-box"><video id="video-demo" preload="none" playsinline></video><p id="video-aviso" hidden>Sem vídeo de contingência nesta palestra.</p></div>
+<div id="cromo" data-secoes="Introdução|Contexto e teoria|Metodologia|Resultados|Discussão|Considerações finais"><span class="marca">Rosa, Barreiro e Bela</span><span id="secao"></span><div id="trilha"><div id="marcas"></div><div id="fio"></div></div><span id="pag">01 / 29</span></div>
+</div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/DrawSVGPlugin.min.js"></script>
+<script src="src3d/palco3d.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
