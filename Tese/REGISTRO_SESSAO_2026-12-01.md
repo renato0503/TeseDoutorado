@@ -170,3 +170,15 @@ Para o PDF:
 
 python scripts\numerar_pdf.py
 ```
+
+---
+
+## 9. Atualização de 02/12/2026
+
+Detalhes completos em `Tese/REGISTRO_SESSAO_2026-12-02.md`.
+
+- **Curva de capacidade:** Figura 17 e parágrafo inseridos no Artigo 2; dados em `Tese/auditoria_capacidade.json`; script `scripts/curva_capacidade_triagem.py`.
+- **Pré-anotação dos 400 casos:** relatório em `Tese/validacao_classificacao_pre_ia.md`; precisão de 74,0%, revocação de 13,7% e F1 de 23,1% para tema. É pré-anotação assistida, não validação humana independente.
+- **Auditoria bibliográfica final:** 34 referências sem DOI verificadas no Crossref/Open Library; correções em Bhatt, Bussmann e Grimmelikhuijsen; relatório em `Tese/auditoria_bibliografica_final.md`.
+- **PDF:** 129 páginas; corpo 117; referências do corpo em 34, 74, 107 e 112. O sumário e as listas foram recalculados.
+- **Ainda em aberto:** conferência visual final do PDF e eventual substituição da pré-anotação por anotação humana.

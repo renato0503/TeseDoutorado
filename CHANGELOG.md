@@ -5,6 +5,16 @@ cada trabalho está no documento indicado na coluna "Detalhes".
 
 ---
 
+## 2026-12-02 — Capacidade, pré-anotação e auditoria bibliográfica
+
+- **Curva de capacidade de triagem:** Figura 17 e parágrafo inseridos no Artigo 2; dados em `Tese/auditoria_capacidade.json`; script `scripts/curva_capacidade_triagem.py`. RF sem histórico identifica 2,7/6,0/9,1/12,9/18,7 eventos por mil registros em capacidades de 10/25/50/100/200 por mil.
+- **Pré-anotação dos 400 casos:** ficha assistida e relatório em `Tese/validacao_classificacao_pre_ia.md`; tema com precisão 74,0%, revocação 13,7%, F1 23,1% e acurácia 93,7%; complexidade com precisão 62,0%, revocação 13,7% e F1 22,5%. É pré-anotação assistida, não validação humana independente.
+- **Auditoria bibliográfica final:** 34 referências sem DOI verificadas no Crossref/Open Library; correções em Bhatt et al. (2021), Bussmann et al. (2020) e Grimmelikhuijsen e Meijer (2022); relatório em `Tese/auditoria_bibliografica_final.md`.
+- **PDF:** regenerado com 129 páginas; corpo 117; referências do corpo em 34, 74, 107 e 112; sumário e listas recalculados.
+- **Registro completo:** `Tese/REGISTRO_SESSAO_2026-12-02.md`.
+
+---
+
 ## 2026-12-01 — Revisão linguística, dicionário e paginação
 
 - **Revisão linguística:** anglicismos evitáveis traduzidos (hazard, framework, holdout, recall, accountability, dummy, template, deploy, pipeline, feature, regex, what-if, black-box, machine learning, checklist, status, roadmap, workaround, runtime, backend, frontend, etc.); nomes próprios, siglas, algoritmos e métricas preservados. Registro em `Tese/REVISAO_LINGUISTICA.md`.

@@ -1,6 +1,6 @@
 # Contexto do Projeto - Tese de Doutorado
 
-**Última atualização:** 30 de Novembro de 2026 — **v3.4 do modelo, discurso numérico único e tese integrada com os três artigos completos**.
+**Última atualização:** 02 de Dezembro de 2026 — **v3.4 do modelo, tese integrada com os três artigos completos, curva de capacidade e pré-anotação dos 400 casos**.
 
 ---
 
@@ -98,9 +98,9 @@ python scripts\gerar_figuras_artigo1_v35.py
 
 ## Tese Completa
 
-**Arquivo:** `Tese/tese_draft.html` · **PDF:** `Tese/tese_draft.pdf` (127 páginas)
+**Arquivo:** `Tese/tese_draft.html` · **PDF:** `Tese/tese_draft.pdf` (129 páginas)
 **Estrutura:** pré-textual + Cap. 1 (Introdução) + Cap. 2 (Fundamentação) + Cap. 3 (Artigo 1 completo) + Cap. 4 (Artigo 2 completo) + Cap. 5 (Produto completo) + Cap. 6 (Considerações finais) + Referências (91) + Apêndices A e B.
-**Paginação:** romana (i-xv) na pré-textual; arábica (1-97) no corpo.
+**Paginação:** romana (i–xi) na pré-textual; arábica (1–117) no corpo.
 
 ---
 
@@ -111,6 +111,7 @@ python scripts\gerar_figuras_artigo1_v35.py
 | `Tese/tese_draft.html` / `.pdf` | Tese integradora |
 | `Tese/dados_canonicos.json` | Fonte única dos números |
 | `Tese/PENDENCIAS_TESE.md` | Checklist de finalização |
+| `Tese/REGISTRO_SESSAO_2026-12-02.md` | Registro detalhado da sessão de 02/12/2026 |
 | `Tese/artigos_tese/01-.../dados/resultados_reais.json` | Regressão canônica |
 | `Tese/artigos_tese/03-Produto-Copiloto/` | Produto e documentação |
 | `PubliCopilot/STATUS.md` e `HANDOFF.md` | Estado do produto |

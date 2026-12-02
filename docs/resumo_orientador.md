@@ -68,7 +68,7 @@ Aplicação web em produção (Firebase Hosting + Cloud Functions + Firestore + 
 
 ## Tese Integrada
 
-- `Tese/tese_draft.html` e `Tese/tese_draft.pdf` (127 páginas).
+- `Tese/tese_draft.html` e `Tese/tese_draft.pdf` (129 páginas; corpo 117).
 - Os três artigos completos como capítulos (3, 4 e 5).
 - 91 referências consolidadas, com DOI.
 - Listas de figuras e tabelas e sumário com paginação.

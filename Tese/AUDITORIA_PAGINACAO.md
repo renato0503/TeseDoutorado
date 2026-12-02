@@ -1,10 +1,12 @@
 # Auditoria de paginação e espaços em branco — 01/12/2026
 
 **Arquivo:** `Tese/tese_draft.pdf`
-**Páginas:** 127 no total.
+**Páginas:** 129 no total.
 **Pré-textual:** 12 páginas (capa sem número + i a xi).
-**Corpo:** 115 páginas (1 a 115).
+**Corpo:** 117 páginas (1 a 117).
 **Numeração:** `scripts/numerar_pdf.py` (ReportLab + pypdf), aplicada após a geração do PDF pelo Chrome.
+
+> Nota: a tabela de quebras da seção 3 foi levantada na versão de 127 páginas. Com a Figura 17 (capacidade de triagem) e o parágrafo de pré-anotação, o total passou a 129 páginas e o corpo a 117; a estrutura de quebras não mudou.
 
 ---
 
@@ -12,7 +14,7 @@
 
 - Capa: sem número.
 - Pré-textual: romanos minúsculos **i–xi**.
-- Corpo: arábicos **1–115**.
+- Corpo: arábicos **1–117**.
 - O corpo começa na página 13 do PDF; a primeira página do corpo é a página 1.
 - O sumário e as listas de figuras, tabelas e quadros receberam os números das páginas do corpo no HTML (`<span class="page-num">`), com alinhamento à direita.
 
@@ -73,7 +75,7 @@ As páginas abaixo têm mais de 120 pt de espaço livre no rodapé. Todas são *
 | 118 | 106 | Lundberg, S. M., & Lee… | Fim das referências do Artigo 3 / referências gerais |
 | 121 | 109 | 6.3 Pesquisas Futuras | Fim da conclusão / início das referências gerais |
 | 126 | 114 | Spagnolo, G. (2012)… | Fim das referências / início dos apêndices |
-| 127 | 115 | APÊNDICES | Última página do documento |
+| 129 | 117 | APÊNDICES | Última página do documento |
 
 ## 4. O que foi ajustado
 

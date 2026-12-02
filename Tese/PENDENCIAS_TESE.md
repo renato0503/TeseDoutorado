@@ -119,7 +119,11 @@ Concluído nesta rodada:
 - [x] **Produto**: atualizado para v3.4 (32 features, AUC 95,59%, F1 48,59%, Brier 0,0148, limiar 19,5%), com figuras reais no lugar dos SVGs desenhados à mão; figuras renumeradas.
 - [x] **Tese integradora**: `tese_draft.html` reconstruída com os três artigos completos (38 seções/páginas), resumo/abstract atualizados, listas de figuras/tabelas geradas, paginação i–xv + 1–97.
 - [x] **Referências consolidadas**: lista única com 91 obras (artigos + introdução/conclusão), com DOI quando disponível.
-- [x] **PDF final**: `Tese/tese_draft.pdf` regenerado (127 páginas), com numeração romana na pré-textual e arábica no corpo.
+- [x] **PDF final**: `Tese/tese_draft.pdf` regenerado (129 páginas; corpo 117), com numeração romana na pré-textual e arábica no corpo.
+- [x] **Curva de capacidade**: Figura 17 e parágrafo inseridos no Artigo 2; `Tese/auditoria_capacidade.json` e `scripts/curva_capacidade_triagem.py`.
+- [x] **Pré-anotação dos 400 casos**: ficha assistida e relatório com precisão 74,0%, revocação 13,7% e F1 23,1% para tema; `Tese/validacao_classificacao_pre_ia.md`. A anotação humana independente permanece pendente.
+- [x] **Auditoria bibliográfica final**: 34 referências sem DOI verificadas no Crossref/Open Library; correções em Bhatt, Bussmann e Grimmelikhuijsen; `Tese/auditoria_bibliografica_final.md`.
+- [x] **Registro da sessão de 02/12**: detalhes, comandos, métricas e pendências em `Tese/REGISTRO_SESSAO_2026-12-02.md`.
 - [x] **Referências do Artigo 1**: 49 referências com DOI, incluindo 2023–2024 (Knight et al., Sanderson et al., Jacobsson & Vasa, Daouk & Bryde, Soltes et al., Cirera & Lage); referências não verificadas substituídas; Pärn/Crespin corrigidos.
 - [x] **Dados canônicos**: `Tese/dados_canonicos.json`, `.../dados/resultados_reais.json` e `.../dados/stats_compras_complexas.json` regenerados.
 
