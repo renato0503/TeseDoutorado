@@ -16,10 +16,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+from matplotlib.text import Text
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans",
-    "font.size": 9,
+    "font.family": "Arial",
+    "font.size": 10,
     "axes.edgecolor": "#333333",
     "axes.linewidth": 0.8,
     "figure.dpi": 150,
@@ -29,7 +30,7 @@ plt.rcParams.update({
 FIG = ROOT / "Tese" / "artigos_tese" / "01-Artigo-Cientifico-Diagnostico" / "dados" / "figuras"
 FIG.mkdir(parents=True, exist_ok=True)
 
-NAVY, TEAL, RED, ORANGE, GREY = "#1a1a2e", "#0f5f58", "#b23a48", "#d97706", "#6b7280"
+NAVY, TEAL, RED, ORANGE, GREY = "#174b67", "#0f5f58", "#b23a48", "#b7791f", "#648294"
 
 dc = pd.read_csv(DATA_DIR / "pncp_compras_complexas.csv")
 dc["valor_global"] = pd.to_numeric(dc["valor_global"], errors="coerce").fillna(0)
@@ -45,6 +46,9 @@ resultados = json.load(open(ROOT / "Tese" / "artigos_tese" / "01-Artigo-Cientifi
 
 
 def salvar(fig, nome):
+    for label in fig.findobj(Text):
+        label.set_fontfamily("Arial")
+        label.set_fontsize(10)
     fig.savefig(FIG / nome, format="svg", transparent=False)
     plt.close(fig)
     print("ok:", nome)
