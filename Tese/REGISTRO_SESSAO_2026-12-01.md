@@ -142,7 +142,7 @@
 4. **Versões `.md` legadas — resolvidas.** `artigo_cientifico_diagnostico.md` e `artigo_tecnologico_copiloto.md` receberam nota de documento legado apontando para os HTMLs vigentes.
 5. **Linguagem do alvo no Artigo 2/Produto — harmonizada.** O alvo passou a ser descrito como “alteração contratual registrada” nas definições e na tabela de limitações; as métricas e o modelo não mudaram.
 6. **Revisão linguística — concluída.** Anglicismos evitáveis traduzidos; nomes próprios, siglas, algoritmos e métricas preservados. Relatório em `Tese/REVISAO_LINGUISTICA.md`. O abstract em inglês e as referências não foram alterados.
-7. **Commit — realizado nesta rodada**, com os arquivos da tese, scripts de auditoria/reanálise e documentos de apoio.
+7. **Commit — realizado nesta rodada** (`d327010`), com os arquivos da tese, scripts de auditoria/reanálise e documentos de apoio.
 
 ### Ainda em aberto
 
