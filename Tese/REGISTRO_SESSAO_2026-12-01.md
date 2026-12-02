@@ -83,7 +83,7 @@
 
 1. **Produto — Seção 3.2:** a alegação de que os pesos de regex foram “calibrados” pelo Artigo 1 foi substituída por uma descrição honesta: os pesos são escolhas heurísticas de design, o Artigo 1 não analisou omissões em editais e a calibração empírica permanece como agenda futura.
 2. **Heterogeneidade por ano:** documentada na Seção 3.6 e na Tabela A1, com eventos e taxas por ano: 0,63% (2021), 1,90% (2022), 2,29% (2023), 3,13% (2024) e 19,22% (2025); a nota explica janelas desiguais e coortes pequenas em 2021/2025.
-3. **PDF:** regenerado a partir do HTML atual com Chrome headless: `Tese/tese_draft.pdf`, **128 páginas** (antes 112). Backup do anterior em `_backups/tese_draft_2026-11-30.pdf`.
+3. **PDF:** regenerado a partir do HTML atual com Chrome headless: `Tese/tese_draft.pdf`, **127 páginas** (antes 112). Backup do anterior em `_backups/tese_draft_2026-11-30.pdf`.
 
 ---
 
@@ -99,7 +99,7 @@
 | `Tese/artigos_tese/01-.../dados/resultados_reais.json` | Regerado pelo v3.5 |
 | `Tese/artigos_tese/01-.../dados/stats_compras_complexas.json` | Regerado pelo v3.5 |
 | `Tese/artigos_tese/01-.../dados/figuras/fig1–fig7.svg` | Regeradas pelo v3.5 |
-| `Tese/tese_draft.pdf` | Regenerado (128 páginas) |
+| `Tese/tese_draft.pdf` | Regenerado (127 páginas) |
 | `Tese/auditoria_dois.json` | Auditoria Crossref (50 DOIs, 0 erros) |
 | `scripts/reanalise_artigo01_v35.py` | Novo script canônico |
 | `scripts/gerar_figuras_artigo1_v35.py` | Novo script de figuras |
@@ -129,7 +129,7 @@
 - HTML integrado e três avulsos com tags `<p>` balanceadas.
 - Números antigos (1,509; 1,468; 1,309; 0,538; 0,101; 7,08; 2,73; 1,51) ausentes do texto principal.
 - `73.354` aparece apenas na nota de sensibilidade da Tabela 1, explicitamente rotulada.
-- PDF com 128 páginas e numeração romana/arábica conferida; novos trechos confirmados por extração de texto (limitação por ano, Produto e H1–H4).
+- PDF com 127 páginas e numeração romana/arábica conferida; novos trechos confirmados por extração de texto (limitação por ano, Produto e H1–H4).
 - Auditoria Crossref mantida em 50 DOIs, 0 erros.
 
 ---
@@ -138,7 +138,7 @@
 
 1. **Dicionário temático — corrigido.** A Seção 3.2 agora descreve as **17 entradas** reais (9 de inovação e 8 de sustentabilidade), sem os termos que não estavam no código. A sensibilidade com plurais encontrou **8.442** registros (1,37%) contra **8.059** (1,31%), com **737** casos adicionais (0,12% da população; 9,1% do total original), concentrados em “softwares”.
 2. **Coorte de 2025 — investigada.** Na população, 2025 tem **5.890** registros e taxa de **18,05%** (2024: 2,04% em 285.680). A mediana de valor é R$ 55.000 e a de vigência é 365 dias (2024: R$ 2.954 e 88 dias), e 18,0% dos registros têm múltiplas retificações. A taxa elevada reflete a composição do subconjunto de 2025 no extrato (contratos maiores, mais longos e com mais retificações, concentrados em poucas unidades), não uma taxa de risco comparável.
-3. **Paginação do PDF — corrigida.** O PDF tem **128 páginas**, com numeração romana **i–xiv** na pré-textual e arábica **1–113** no corpo. A numeração é carimbada por `numerar_pdf.py` (overlay com ReportLab + pypdf). **Ainda em aberto:** acrescentar os números de página ao sumário e às listas (passo manual de typesetting).
+3. **Paginação do PDF — corrigida.** O PDF tem **127 páginas**, com numeração romana **i–xi** na pré-textual e arábica **1–115** no corpo. A numeração é carimbada por `numerar_pdf.py` (overlay com ReportLab + pypdf). O sumário e as listas receberam os números de página; a auditoria de quebras e espaços está em `Tese/AUDITORIA_PAGINACAO.md`.
 4. **Versões `.md` legadas — resolvidas.** `artigo_cientifico_diagnostico.md` e `artigo_tecnologico_copiloto.md` receberam nota de documento legado apontando para os HTMLs vigentes.
 5. **Linguagem do alvo no Artigo 2/Produto — harmonizada.** O alvo passou a ser descrito como “alteração contratual registrada” nas definições e na tabela de limitações; as métricas e o modelo não mudaram.
 6. **Revisão linguística — concluída.** Anglicismos evitáveis traduzidos; nomes próprios, siglas, algoritmos e métricas preservados. Relatório em `Tese/REVISAO_LINGUISTICA.md`. O abstract em inglês e as referências não foram alterados.

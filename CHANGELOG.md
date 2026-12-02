@@ -10,7 +10,7 @@ cada trabalho está no documento indicado na coluna "Detalhes".
 - **Revisão linguística:** anglicismos evitáveis traduzidos (hazard, framework, holdout, recall, accountability, dummy, template, deploy, pipeline, feature, regex, what-if, black-box, machine learning, checklist, status, roadmap, workaround, runtime, backend, frontend, etc.); nomes próprios, siglas, algoritmos e métricas preservados. Registro em `Tese/REVISAO_LINGUISTICA.md`.
 - **Dicionário temático:** descrição corrigida para as 17 entradas reais; sensibilidade com plurais: 8.442 registros (1,37%), com 737 casos adicionais (9,1% do original), concentrados em “softwares”.
 - **Coorte de 2025:** investigada; 18,05% na população (5.890 registros), mediana de R$ 55.000 e 365 dias, 18,0% com múltiplas retificações; composição do extrato documentada na Seção 3.6.
-- **Paginação do PDF:** 128 páginas; romanos i–xiv na pré-textual e arábicos 1–113 no corpo, com numeração carimbada via ReportLab + pypdf. Sumário e listas ainda sem números de página.
+- **Paginação do PDF:** 127 páginas; romanos i–xi na pré-textual e arábicos 1–115 no corpo; numeração carimbada via ReportLab + pypdf; sumário e listas com números de página. Auditoria em `Tese/AUDITORIA_PAGINACAO.md`.
 - **Nomenclatura do alvo:** Artigo 2 e Produto passam a usar “alteração contratual registrada”.
 - **`.md` legados:** notas de documento legado adicionadas.
 
@@ -26,7 +26,7 @@ cada trabalho está no documento indicado na coluna "Detalhes".
 - **Script canônico:** `scripts/reanalise_artigo01_v35.py`; `dados_canonicos.json`, `resultados_reais.json` e `stats_compras_complexas.json` regenerados.
 - **Registro do plano:** `Tese/PLANO_HIPOTESES_RESULTADOS.md` (com seção de execução e verificação).
 - **Registro completo da sessão:** `Tese/REGISTRO_SESSAO_2026-12-01.md` (referências, hipóteses, números, pendências, backups e reprodução).
-- **Correções de pendências:** a Seção 3.2 do Produto agora descreve os pesos de regex como escolhas heurísticas, não calibradas pelo Artigo 1; a heterogeneidade da taxa de eventos por ano foi documentada na Seção 3.6 e na Tabela A1; o PDF foi regenerado a partir do HTML (`Tese/tese_draft.pdf`, 128 páginas).
+- **Correções de pendências:** a Seção 3.2 do Produto agora descreve os pesos de regex como escolhas heurísticas, não calibradas pelo Artigo 1; a heterogeneidade da taxa de eventos por ano foi documentada na Seção 3.6 e na Tabela A1; o PDF foi regenerado a partir do HTML (`Tese/tese_draft.pdf`, 127 páginas).
 
 ---
 

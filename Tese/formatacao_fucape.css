@@ -48,6 +48,14 @@
 .tese-fucape .abstract-box p,
 .tese-fucape .indice-item,
 .tese-fucape .lista-item { font-size: 12pt; line-height: 1.5 !important; }
+.tese-fucape .indice-item,
+.tese-fucape .lista-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8pt;
+}
+.tese-fucape .page-num { white-space: nowrap; font-size: 10pt; }
 .tese-fucape .abstract-box p { text-indent: 0; margin: 6pt 0 !important; }
 .tese-fucape .front h2 { text-align: center; }
 .tese-fucape .indice-nivel2 { margin-left: 1cm; }
@@ -201,7 +209,33 @@
 }
 
 @media print {
+    /* The screen layout uses A4-sized sections; in print, let the text flow and
+       keep explicit breaks only where the Fucape format requires a new page. */
+    .tese-fucape .paper-page {
+        width: auto !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+    }
     .tese-fucape .paper-page.front { page: preliminar; }
     .tese-fucape .paper-page.capa { page: capa; }
+    .tese-fucape .paper-page.front:not(.capa) { break-before: page; }
     .tese-fucape .paper-page:has(> .page-content > .paper-title) { break-before: page; }
+    .tese-fucape .referencias-artigo { break-before: page; }
+    .tese-fucape #introducao,
+    .tese-fucape #fundamentacao,
+    .tese-fucape #consideracoes,
+    .tese-fucape #referencias,
+    .tese-fucape #apendices { break-before: page; }
+    /* Sumário e listas em espaçamento simples, como no modelo Fucape. */
+    .tese-fucape .indice-item {
+        line-height: 1.15 !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+    .tese-fucape .lista-item {
+        line-height: 1.0 !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+    .tese-fucape .lista-cap { margin: 6pt 0 0 !important; }
 }

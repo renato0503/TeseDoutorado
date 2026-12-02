@@ -98,7 +98,7 @@ python scripts\gerar_figuras_artigo1_v35.py
 
 ## Tese Completa
 
-**Arquivo:** `Tese/tese_draft.html` · **PDF:** `Tese/tese_draft.pdf` (128 páginas)
+**Arquivo:** `Tese/tese_draft.html` · **PDF:** `Tese/tese_draft.pdf` (127 páginas)
 **Estrutura:** pré-textual + Cap. 1 (Introdução) + Cap. 2 (Fundamentação) + Cap. 3 (Artigo 1 completo) + Cap. 4 (Artigo 2 completo) + Cap. 5 (Produto completo) + Cap. 6 (Considerações finais) + Referências (91) + Apêndices A e B.
 **Paginação:** romana (i-xv) na pré-textual; arábica (1-97) no corpo.
 

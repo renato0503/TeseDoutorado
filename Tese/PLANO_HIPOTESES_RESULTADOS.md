@@ -154,4 +154,4 @@ Além disso, as hipóteses e a leitura dos coeficientes usam vocabulário que a 
 ### Pendências corrigidas em seguida (01/12/2026)
 - A Seção 3.2 do Produto agora descreve os pesos de regex como escolhas heurísticas, não calibradas pelo Artigo 1.
 - A heterogeneidade da taxa de eventos por ano foi documentada na Seção 3.6 e na Tabela A1 (0,63% em 2021; 1,90% em 2022; 2,29% em 2023; 3,13% em 2024; 19,22% em 2025).
-- O PDF foi regenerado a partir do HTML (`Tese/tese_draft.pdf`, 128 páginas).
+- O PDF foi regenerado a partir do HTML (`Tese/tese_draft.pdf`, 127 páginas).

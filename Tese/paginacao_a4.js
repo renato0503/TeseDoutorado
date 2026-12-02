@@ -1,5 +1,10 @@
 // Reflow the HTML into A4 sheets on desktop. Keep the source flow for print and mobile.
 (() => {
+    // Keep the source flow for headless PDF generation; the screen reflow is only
+    // for interactive reading. Chrome headless does not reliably fire beforeprint.
+    const pdfMode = /HeadlessChrome/i.test(navigator.userAgent) || location.search.includes("pdf");
+    if (pdfMode) return;
+
     const desktop = matchMedia("screen and (min-width: 801px)");
     const original = [...document.querySelectorAll("body > section.paper-page")];
     const marker = document.createComment("Tese");
