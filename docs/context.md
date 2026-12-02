@@ -50,7 +50,7 @@ python scripts\gerar_figuras_artigo1_v35.py
 | 1 | **Artigo 1 — Diagnóstico Empírico** (PNCP) | Reanalisado na base 614.281; OR 1,497; IPTW +1,50 pp |
 | 2 | **Artigo 2 — Artigo Tecnológico** (Copiloto) | v3.4: AUC 95,59%; F1 48,59%; Brier 0,0148 |
 | 3 | **Produto — PubliCopilot v3.4** | Em produção; 32 features; documentação atualizada |
-| 4 | **Tese Completa** (`Tese/tese_draft.html`) | 3 artigos completos; 80 referências consolidadas |
+| 4 | **Tese Completa** (`Tese/tese_draft.html`) | 3 artigos completos; 79 referências consolidadas |
 
 ---
 
@@ -80,7 +80,7 @@ python scripts\gerar_figuras_artigo1_v35.py
 **Base:** 614.281 contratos PNCP (2021-2025); 8.059 compras complexas (1,31%).
 **Resultados principais:** OR de marcação temática = 1,497; vigência 1,452; valor 1,320; interação com orçamento 0,519; IPTW +1,50 pp; Gini 0,982.
 **Método:** logística sequencial, erros-padrão clusterizados por órgão e IPTW. O modelo de Cox foi removido porque a vigência planejada não é tempo-até-evento observado.
-**Referências:** 39 no Artigo 1; 80 consolidadas na tese, com auditoria Crossref de 50 DOIs (2024-2026 incluídas).
+**Referências:** 39 no Artigo 1; 79 consolidadas na tese, com auditoria Crossref de 50 DOIs (2024-2026 incluídas).
 
 ## Artigo 2: Copiloto Algorítmico com XAI
 
@@ -99,7 +99,7 @@ python scripts\gerar_figuras_artigo1_v35.py
 ## Tese Completa
 
 **Arquivo:** `Tese/tese_draft.html` · **PDF:** `Tese/tese_draft.pdf` (129 páginas)
-**Estrutura:** pré-textual + Cap. 1 (Introdução) + Cap. 2 (Fundamentação) + Cap. 3 (Artigo 1 completo) + Cap. 4 (Artigo 2 completo) + Cap. 5 (Produto completo) + Cap. 6 (Considerações finais) + Referências (91) + Apêndices A e B.
+**Estrutura:** pré-textual + Cap. 1 (Introdução) + Cap. 2 (Fundamentação) + Cap. 3 (Artigo 1 completo) + Cap. 4 (Artigo 2 completo) + Cap. 5 (Produto completo) + Cap. 6 (Considerações finais) + Referências (79) + Apêndices A e B.
 **Paginação:** romana (i–xi) na pré-textual; arábica (1–117) no corpo.
 
 ---

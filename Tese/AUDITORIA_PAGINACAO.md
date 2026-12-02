@@ -1,12 +1,13 @@
-# Auditoria de paginação e espaços em branco — 01/12/2026
+# Auditoria de paginação e espaços em branco — atualizada em 02/12/2026
 
 **Arquivo:** `Tese/tese_draft.pdf`
 **Páginas:** 129 no total.
 **Pré-textual:** 12 páginas (capa sem número + i a xi).
 **Corpo:** 117 páginas (1 a 117).
 **Numeração:** `scripts/numerar_pdf.py` (ReportLab + pypdf), aplicada após a geração do PDF pelo Chrome.
+**Referências do corpo:** páginas 34, 74, 107 e 112.
 
-> Nota: a tabela de quebras da seção 3 foi levantada na versão de 127 páginas. Com a Figura 17 (capacidade de triagem) e o parágrafo de pré-anotação, o total passou a 129 páginas e o corpo a 117; a estrutura de quebras não mudou.
+> Atualização de 02/12/2026: após a revisão de acabamento e a resolução dos pendentes (`REGISTRO_REVISAO_FORMATACAO_2026-12-02.md`), o PDF ficou com 129 páginas e o corpo com 117. As figuras e tabelas citadas foram reposicionadas para depois da chamada no texto, o que reorganizou os vazios; a tabela da seção 3 foi re-medida nesta versão.
 
 ---
 
@@ -29,7 +30,45 @@
 | Apêndices | Começam em página nova (`#apendices`) |
 | Corpo dos capítulos | Fluxo contínuo; `.paper-page.flow` não força quebra |
 
-## 3. Espaços em branco: o que é quebra real e o que é página curta
+## 3. Espaços em branco re-medidos em 02/12/2026
+
+Medição no PDF final: espaço livre no rodapé até o limite de 2 cm. Todas as páginas abaixo têm mais de 120 pt livres; nenhuma é página em branco.
+
+| Página PDF | Página do corpo | Livre (pt) | Início | Classificação |
+|---|---|---|---|---|
+| 15 | 3 | 358 | d) Disponibilizar o produto… | Fim do Cap. 1 / início do Cap. 2 |
+| 32 | 20 | 172 | uniforme de acompanhamento… | Preservação da Tabela 2 seguinte |
+| 33 | 21 | 350 | Tabela 2 – Distribuição… | Tabela grande preservada |
+| 34 | 22 | 133 | Figura 2 – Distribuição… | Figura preservada |
+| 38 | 26 | 166 | temática é atenuado… | Preservação da Tabela 5 seguinte |
+| 42 | 30 | 210 | se reduz e se inverte… | Figura 6 preservada |
+| 44 | 32 | 226 | poder de negociação… | Figura/tabela seguinte |
+| 58 | 46 | 454 | administração delega… | Elemento preservado (no-break) |
+| 60 | 48 | 130 | Figura 2 – Acurácia… | Figura preservada |
+| 61 | 49 | 157 | Figura 3 – Comparação… | Figura preservada |
+| 64 | 52 | 214 | que direciona a atenção… | Figura/tabela seguinte |
+| 67 | 55 | 210 | menor do que na versão anterior… | Figura 6 seguinte |
+| 68 | 56 | 234 | Tabela 4 – Stack… | Tabela preservada |
+| 69 | 57 | 205 | Tabela 5 – Comparativo… | Tabela preservada |
+| 71 | 59 | 170 | Figura 8 – Matriz… | Figura preservada |
+| 77 | 65 | 316 | PNCP, os registros usados… | Tabela 6 preservada na página seguinte |
+| 80 | 68 | 233 | Figura 16 – Escore de Brier… | Figura preservada |
+| 88 | 76 | 340 | Miller (2019)… | Fim das referências do Artigo 2 |
+| 91 | 79 | 232 | 2 ARQUITETURA TÉCNICA DETALHADA | Figura 1 preservada na página seguinte |
+| 97 | 85 | 274 | 3–5, devolvendo novo escore… | Figura/tabela seguinte |
+| 100 | 88 | 202 | contemplando instrumentos… | Tabela seguinte |
+| 102 | 90 | 196 | As métricas foram calculadas… | Figuras 4–7 seguintes |
+| 103 | 91 | 282 | Figura 4 – Curvas ROC… | Figura preservada |
+| 104 | 92 | 220 | Figura 5 – Matriz… | Figura preservada |
+| 105 | 93 | 344 | Figura 6 – SHAP summary… | Figura preservada |
+| 107 | 95 | 298 | generoso para estágio… | Figura/tabela seguinte |
+| 110 | 98 | 226 | transferência de custos fixos… | Tabela seguinte |
+| 113 | 101 | 178 | terceiros e gerenciar claims… | Figura/tabela seguinte |
+| 118 | 106 | 430 | CONCLUSÃO | Fim do Artigo 3 (conclusão curta) |
+| 120 | 108 | 634 | Management Information Systems… | Fim das referências do Artigo 3 |
+| 123 | 111 | 352 | e a modalidade de licitação… | Fim da conclusão geral / início das referências |
+| 128 | 116 | 250 | https://doi.org/… | Fim das referências / início dos apêndices |
+| 129 | 117 | 166 | APÊNDICES | Última página |
 
 ### Pré-textual
 
@@ -42,51 +81,18 @@
 | 11 | — | Lista de Abreviaturas | Página curta; conteúdo completo |
 | 12 | — | Sumário | Sumário em uma página; números de página inseridos |
 
-A continuação quase vazia da **Lista de Figuras** foi eliminada com espaçamento simples (`line-height: 1.0`) nas listas. A lista de figuras agora cabe em uma página.
+## 4. O que foi ajustado em 02/12/2026
 
-### Corpo
-
-As páginas abaixo têm mais de 120 pt de espaço livre no rodapé. Todas são **quebras reais**, não “páginas em branco”:
-
-| Página PDF | Página do corpo | Início | Motivo |
-|---|---|---|---|
-| 15 | 3 | d) Disponibilizar o produto… | Fim do Capítulo 1 / início do Capítulo 2 |
-| 35 | 23 | Nesse ponto, os 10 maiores fornecedores… | Figura/tabela com `page-break-inside: avoid` |
-| 37 | 25 | ROC = 0,760… | Tabela 4/5 preservada na página seguinte |
-| 38 | 26 | Tabela 5 – Resultados dos modelos… | Tabela grande; título/cabeçalho mantidos juntos |
-| 42 | 30 | Figura 6 – Taxa de alterações… | Figura preservada (`no-break`) |
-| 44 | 32 | poder de negociação… | Tabela/figura seguinte |
-| 58 | 46 | administração delega… | Figura/tabela preservada |
-| 61 | 49 | Fonte: … Comparação em dois painéis | Nota de figura; figura seguinte |
-| 65 | 53 | Nota: Probabilidade calibrada… | Nota de figura |
-| 70 | 58 | Fonte: … Nota: Ma… | Nota de figura |
-| 83 | 71 | atende aos requisitos legais… | Figura/tabela seguinte |
-| 86 | 74 | Mazzucato, M. (2013)… | Fim das referências do Artigo 1 / início do Artigo 2 |
-| 90 | 78 | segundo; as Functions… | Figura/tabela seguinte |
-| 95 | 83 | conformidade como um círculo… | Figura preservada |
-| 98 | 86 | contemplando instrumentos… | Tabela/figura seguinte |
-| 100 | 88 | As métricas foram calculadas… | Figura 4 seguinte |
-| 101 | 89 | Figura 4 – Curvas ROC… | Figura preservada |
-| 102 | 90 | Figura 5 – Matriz de confusão… | Figura preservada |
-| 103 | 91 | Figura 6 – SHAP summary… | Figura preservada |
-| 112 | 100 | O Quadro 1 mapeia… | Tabela/quadro seguinte |
-| 114 | 102 | 8.1 Matriz de Limitações | Tabela 12 preservada |
-| 116 | 104 | viabilidade técnica… | Fim do Produto / início da conclusão |
-| 118 | 106 | Lundberg, S. M., & Lee… | Fim das referências do Artigo 3 / referências gerais |
-| 121 | 109 | 6.3 Pesquisas Futuras | Fim da conclusão / início das referências gerais |
-| 126 | 114 | Spagnolo, G. (2012)… | Fim das referências / início dos apêndices |
-| 129 | 117 | APÊNDICES | Última página do documento |
-
-## 4. O que foi ajustado
-
-- Removido o `min-height: 297mm` e o `padding` das seções no modo impressão; o texto passou a fluir no corpo, mantendo quebras apenas nos pontos exigidos pela Fucape.
-- Inseridas quebras explícitas em pré-textuais, capítulos, artigos, referências e apêndices.
-- Sumário e listas com espaçamento simples e números de página à direita.
-- Lista de figuras condensada em uma página; eliminada a continuação quase vazia.
-- Numeração romana/arábica carimbada por `scripts/numerar_pdf.py`.
+- Revisão de concordância, anglicismos residuais, pontuação e conectivos (detalhes no registro próprio).
+- Padronização dos títulos secundários em caixa de frase e atualização do sumário (inclusive das linhas condensadas dos artigos).
+- Legendas e fontes conferidas; `alt` acrescentado às 11 imagens que não tinham.
+- Figuras e tabelas que eram citadas depois de aparecer foram movidas para depois da chamada no texto; Figuras 4–7 do Artigo 3 e Tabela 6 do Artigo 2 receberam chamada própria.
+- Referências sem citação no corpo foram citadas (métodos e DSR) ou removidas da lista do artigo; duplicatas entre listas foram harmonizadas.
+- Itálico do volume e DOIs no padrão APA nas referências; lista geral com 79 entradas.
+- PDF regenerado e numerado; sumário e listas recalculados até estabilizar.
 
 ## 5. O que permanece
 
-- **Não há páginas completamente em branco.** As páginas com espaço livre são páginas curtas obrigatórias (pré-textual) ou páginas que preservam figuras/tabelas/referências inteiras.
-- Se o orientador preferir reduzir os vazios do corpo, é possível permitir a divisão de tabelas grandes (com repetição de cabeçalho) ou reduzir a escala de figuras; isso altera a legibilidade e deve ser decidido editorialmente.
-- Falta apenas a conferência visual final do PDF (pré-textual, sumário, figuras e tabelas) antes do depósito.
+- **Não há páginas completamente em branco.** As páginas com espaço livre são páginas curtas obrigatórias (pré-textual) ou páginas que preservam figuras, tabelas, quadros ou referências inteiras.
+- A conferência visual final de pré-textual, sumário, figuras e tabelas foi feita por renderização nesta rodada (capa, folha de rosto, sumário, início do corpo, Figura 6, Figura 17, arquitetura do produto, referências e apêndices).
+- Permanece apenas a conferência final do autor antes do depósito.

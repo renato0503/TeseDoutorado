@@ -1,5 +1,7 @@
 # HANDOFF — Tese e PubliCopilot
 
+**Revisão de acabamento (02/12/2026):** formatação, concordância, pontuação, legendas e referências revisadas; títulos secundários padronizados e citações ajustadas à APA. Registro em `Tese/REGISTRO_REVISAO_FORMATACAO_2026-12-02.md`. PDF com **129 páginas** (romanos i–xi; arábicos 1–117).
+
 **Decisão de 01/12/2026** — O plano vigente está em [Sprints para a versão definitiva](PENDENCIAS_TESE.md#sprints-para-a-versão-definitiva). A tese será fechada com a evidência documental e retrospectiva. A pesquisa com servidores das instituições usuárias do PubliCopilot passa à agenda futura. As pendências e a ordem de execução deste handoff registram o estado anterior.
 
 **Atualização de 01/12/2026:** incorporadas 25 referências de 2024–2026 (ver `CHANGELOG.md`); auditoria Crossref com 50 DOIs e 0 erros; lista consolidada com 80 referências; os três HTMLs avulsos foram resincronizados. **Concluído em 01/12/2026:** ajuste de H1–H4, Quadro 1 e interpretação; especificação principal em 69.404 (OR 1,497 [1,127; 1,988]) e 73.354 como sensibilidade; Tabelas 1, 4, 5, 6 e 7, dados canônicos e figuras 5–7 atualizados; plano em `Tese/PLANO_HIPOTESES_RESULTADOS.md` e registro completo em `Tese/REGISTRO_SESSAO_2026-12-01.md`. **Revisão linguística:** anglicismos evitáveis traduzidos; nomes próprios/siglas preservados; dicionário corrigido (17 entradas; sensibilidade 8.442) e coorte de 2025 documentada. PDF com **127 páginas** (romanos i–xi; arábicos 1–115). Commits: `d327010` (conte?do) e `bea3716` (pagina??o).
@@ -13,7 +15,7 @@
 
 ## 1. Estado em uma frase
 
-A tese foi **integrada com os três artigos completos**, todos os entregáveis passaram a usar a **base única de 614.281 contratos** e o modelo **v3.4**, o PDF de 02/12 tem **129 páginas**; a lista consolidada tem **80 referências**, e o trabalho foi commitado e enviado ao GitHub. A submissão ao **CTDG-SI 2027 foi abandonada** por decisão do autor em 30/11/2026 (o pacote fica como rascunho).
+A tese foi **integrada com os três artigos completos**, todos os entregáveis passaram a usar a **base única de 614.281 contratos** e o modelo **v3.4**, o PDF de 02/12 tem **129 páginas**; a lista consolidada tem **79 referências**, e o trabalho foi commitado e enviado ao GitHub. A submissão ao **CTDG-SI 2027 foi abandonada** por decisão do autor em 30/11/2026 (o pacote fica como rascunho).
 
 ---
 
@@ -23,7 +25,7 @@ A tese foi **integrada com os três artigos completos**, todos os entregáveis p
 |---|---|
 | Estrutura da tese | Integrar os **3 artigos completos** como capítulos (3, 4 e 5) |
 | Base do Artigo 1 | **Migrar para 614.281** contratos (2021-2025) e reexecutar a análise |
-| Validação do artefato | **Delphi enxuto**, 5 a 6 especialistas (previsto; ainda não executado) |
+| Validação do artefato | Evidência documental e retrospectiva (decisão de 01/12/2026). Delphi e estudo com servidores passaram à agenda futura |
 | Conteúdo comercial do Artigo 2 | Remover “Espírito Santo”, “Freemium”, monetização e referência ao “Artigo 10” |
 | CTDG-SI 2027 | **Desistir da submissão**; manter o pacote como rascunho |
 
@@ -108,7 +110,7 @@ Arquivos de referência:
 `Tese/artigos_tese/02-Artigo-Tecnologico-Copiloto/artigo_02_tecnologico.html`
 - Removidos “Espírito Santo”, “Freemium”, monetização e referência ao “Artigo 10”.
 - Seções 5.2/5.3 eliminadas; 5.1 (princípios de design) mantida.
-- Números do Artigo 1 atualizados (OR 1,51; Gini 0,982; vigência 1,468; interação 0,538).
+- Números do Artigo 1 atualizados (OR 1,497; Gini 0,982; vigência 1,452; interação 0,519), conforme a especificação de 69.404 registros.
 - Referência de Pärn/Crespin corrigida.
 
 ### Produto
@@ -120,7 +122,7 @@ Arquivos de referência:
 ### Tese integradora
 `Tese/tese_draft.html` e `Tese/tese_draft.pdf`
 - 3 artigos completos nos capítulos 3, 4 e 5.
-- 38 seções; 91 referências consolidadas; listas de figuras/tabelas; sumário com páginas.
+- 38 seções; 79 referências consolidadas; listas de figuras/tabelas; sumário com páginas.
 - PDF com 129 páginas, numeração romana na pré-textual e arábica no corpo.
 
 ### Documentos de apoio
@@ -182,11 +184,11 @@ Ficaram **fora** desses commits as mudanças antigas de `Artigos/`, `Base_de_Dad
 
 ## 7. Pendências para retomar
 
-### Bloqueadores de defesa
-1. **CEP da Fucape**: submeter protocolo + TCLE.
+### Agenda futura (fora do fechamento da tese, decisão de 01/12/2026)
+1. **CEP da Fucape**: submeter protocolo + TCLE quando o estudo com servidores for retomado.
 2. **SESP/MT**: enviar o Protocolo de Avaliação (não foi no e-mail de 09/11/2026) e definir os 3–5 servidores.
-3. **Delphi enxuto**: executar com 5–6 especialistas; calcular IVC e concordância; substituir o “resultado esperado” pelo resultado real.
-4. **Validação NLP**: anotação manual de 400 contratos (Precisão, Revocação, F1).
+3. **Delphi enxuto**: executar com 5–6 especialistas; calcular IVC e concordância.
+4. **Validação NLP**: a pré-anotação assistida por IA dos 400 casos foi feita em 02/12/2026; falta a anotação humana independente (Precisão, Revocação, F1).
 
 ### Consistência e qualidade
 5. Auditoria final de todas as referências do Artigo 2 e do Produto (as do Artigo 1 já foram revisadas).
@@ -207,11 +209,10 @@ Ficaram **fora** desses commits as mudanças antigas de `Artigos/`, `Base_de_Dad
 
 ## 8. Próximo passo recomendado
 
-Antes de qualquer nova submissão ou depósito, fechar a frente ética:
+Pela decisão de 01/12/2026, a tese fecha com a evidência documental e retrospectiva. A frente ética (CEP, SESP/MT, Delphi) fica na agenda futura da seção 7.
 
-1. Submeter o protocolo ao CEP da Fucape.
-2. Enviar o Protocolo de Avaliação à SESP/MT.
-3. Agendar e executar o Delphi enxuto (5–6 especialistas).
-4. Atualizar o Apêndice A e o resumo/abstract com os resultados reais da avaliação.
+1. Commitar as alterações de 02/12/2026 (pré-anotação, Figura 17, auditoria bibliográfica e revisão textual).
+2. Conferir o HTML integrado e os três HTMLs avulsos (`python scripts/sincronizar_artigos_tese.py`).
+3. Caminho crítico: **PDF final → revisão de paginação → depósito**.
 
-Depois disso, o caminho crítico é: **PDF final → revisão de paginação → depósito**.
+**Revisão textual de 02/12/2026 (tarde):** retirada a linguagem causal da leitura do forest plot (Artigo 1); dois-pontos em pares substituídos por vírgulas ou parênteses em seis trechos (1.1, 2.2, Artigos 1 e 2, Produto); concordância “da lista de verificação” (4.4.1); “simulações simulação” corrigido; ressalva da pré-anotação assistida explicitada na seção 6.2; quadro do capítulo 6 renumerado para Quadro 2.
