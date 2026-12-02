@@ -281,7 +281,7 @@
   <h2 data-fx="palavras">Variação no campo: o tipo de artigo pesa mais que o ano</h2>
   <div class="tec-g3">
     <div class="bloco" data-fx="sobe"><b>Período</b><span>Avaliação fica estável: 65,9% em 2026 e 64,9% antes. Já capacidade cai de 53,4% para 40,8%; dados e treinamento, de 34,1% para 24,6%.</span></div>
-    <div class="bloco" data-fx="sobe" data-d=".1"><b>Paradigma de IA</b><span>Artigos sobre assistentes declaram mais avaliação (72,6% contra 59,8%). Em contrapartida, artigos sobre agentes declaram menos prática e adoção (13,7% contra 27,7%).</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".1"><b>Paradigma de IA</b><span>Artigos sobre assistentes declaram mais avaliação (72,6% contra 59,8%). Em contrapartida, artigos sobre agentes ou multiagentes declaram menos prática e adoção (13,7% contra 27,7%).</span></div>
     <div class="bloco" data-fx="sobe" data-d=".2"><b>Participantes</b><span>Com pessoas, surgem excesso de confiança (37,9%), carga cognitiva (22,7%) e governança (19,7%). Inversamente, sem pessoas lideram tarefas complexas (29,0%), saída pouco confiável (26,5%) e custo (22,4%).</span></div>
   </div>
   <p class="leitura" data-fx="sobe" data-d=".4">Proporções <b>dentro da amostra</b>, sem pesos populacionais; várias células são pequenas. Por essa razão, descrevem onde cada tipo de artigo está, sem ranquear os temas de novo.</p>
@@ -291,8 +291,62 @@
   </aside>
 </section>
 
-<!-- 17 -->
-<section class="slide" data-cena="campo:evaluation" data-t="mergulho" data-bloco="3" data-alvo="21.5" data-texto-medio>
+<!-- 17 · paradigmas, leigo -->
+<section class="slide" data-cena="campo:practice-adoption" data-t="voo" data-bloco="3" data-alvo="21" data-texto-medio>
+  <p class="kicker" data-fx="sobe">Recorte por paradigma</p>
+  <h2 data-fx="palavras" style="font-size:56px">Quem estuda pipelines e agentes quase não fala de prática</h2>
+  <div class="painel" data-fx="blur"><img src="figuras/fig_paradigms.svg" alt="Mapa de calor: parcela dos artigos de cada paradigma que declaram cada tema; prática e adoção vai de 7% nos pipelines de LLM a 79% nos artigos sem paradigma específico."></div>
+  <p class="leitura" data-fx="sobe" data-d=".4">Prática e adoção aparece em <b>7%</b> dos artigos sobre pipelines de LLM e em <b>79%</b> dos que não estudam um paradigma específico.</p>
+  <aside class="notas">
+    <p>O mapa de calor cruza paradigma e tema: quanto mais escuro, mais artigos daquele paradigma declaram o tema. Note-se que os paradigmas se sobrepõem, porque um artigo pode estudar vários, e cada classe é comparada com os artigos de fora dela.</p>
+  </aside>
+</section>
+
+<!-- 18 · paradigmas, técnico -->
+<section class="slide tec" data-cena="campo:practice-adoption" data-t="voo" data-bloco="3" data-alvo="22.5" data-texto-forte>
+  <p class="kicker" data-fx="sobe">Resultados <span class="nivel">leitura técnica</span></p>
+  <h2 data-fx="palavras">Paradigmas de IA: o que cada tipo de estudo declara</h2>
+  <div class="tec-g3">
+    <div class="bloco" data-fx="sobe"><b>Assistentes (168 artigos)</b><span>Declaram avaliação em 72,6%, contra 59,8% fora da classe, e ficam acima em cinco dos seis temas.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".1"><b>Pipelines e agentes</b><span>Prática e adoção aparece em 7,3% dos artigos sobre pipelines de LLM (11 de 150), em 15,0% dos sobre agentes e em 10,5% dos sobre multiagentes. Acresce que só 11% a 12% desses artigos observam pessoas.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".2"><b>Sem paradigma específico (34)</b><span>Prática e adoção sobe para 79,4%, e governança e supervisão, para 52,9%.</span></div>
+  </div>
+  <p class="leitura" data-fx="sobe" data-d=".4">Proporções <b>dentro da amostra</b>, sem pesos; as classes se sobrepõem, e completamento (20 artigos) fica fora de ranking.</p>
+  <p class="simples" data-fx="sobe" data-d=".6"><span>Em palavras simples</span>Quem estuda a ferramenta fala da ferramenta, e os problemas de organização aparecem nos estudos que olham para o uso.</p>
+  <aside class="notas">
+    <p>Responde a uma parte da QP2. Agora, agente e multiagente aparecem separados; juntos, eles formam os 13,7% do slide de variação.</p>
+  </aside>
+</section>
+
+<!-- 19 · tempo, leigo -->
+<section class="slide" data-cena="campo:capability" data-t="voo" data-bloco="3" data-alvo="23.5" data-texto-medio>
+  <p class="kicker" data-fx="sobe">Recorte no tempo</p>
+  <h2 data-fx="palavras" style="font-size:56px">Em três anos, o agente virou o objeto de estudo</h2>
+  <div class="painel" data-fx="blur"><img src="figuras/fig_periods.svg" alt="Dois gráficos de linha de 2021 a 2026: artigos sobre agentes vão de 5% a 39% e sobre assistentes de 67% a 32%; capacidade cai de 54% a 41%."></div>
+  <p class="leitura" data-fx="sobe" data-d=".4">Artigos sobre agentes passam de <b>5%</b> (2021 a 2024) para <b>39%</b> (2026); no mesmo intervalo, capacidade cai de 54% para <b>41%</b>.</p>
+  <aside class="notas">
+    <p>O painel da esquerda mostra o que se estuda; o da direita, o que se declara. De resto, avaliação lidera nos três períodos.</p>
+  </aside>
+</section>
+
+<!-- 20 · tempo, técnico -->
+<section class="slide tec" data-cena="campo:capability" data-t="voo" data-bloco="3" data-alvo="25" data-texto-forte>
+  <p class="kicker" data-fx="sobe">Resultados <span class="nivel">leitura técnica</span></p>
+  <h2 data-fx="palavras">Evolução no tempo: a composição muda mais rápido que o mapa</h2>
+  <div class="tec-g3">
+    <div class="bloco" data-fx="sobe"><b>Paradigmas estudados</b><span>Agentes vão de 5,1% a 20,0% e 39,1% dos artigos de cada período; assistentes, de 66,7% a 45,4% e 31,8%.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".1"><b>Temas declarados</b><span>Avaliação lidera nos três períodos (74,4%, 59,2% e 65,9%); capacidade cai de 53,8% e 53,1% para 40,8%, e ferramentas e operações sobe de 32,1% para 43,0%.</span></div>
+    <div class="bloco" data-fx="sobe" data-d=".2"><b>Checagem de composição</b><span>Dentro dos artigos sobre assistentes, capacidade também cai (57,7%, 57,6% e 42,1%), e a queda não se explica só pela troca de paradigma.</span></div>
+  </div>
+  <p class="leitura" data-fx="sobe" data-d=".4">Períodos com 78, 130 e 179 artigos; 2026 é um ano incompleto (quadro congelado em novembro), e os intervalos de 95% de períodos vizinhos se sobrepõem em todos os temas.</p>
+  <p class="simples" data-fx="sobe" data-d=".6"><span>Em palavras simples</span>O que mudou rápido foi o tipo de IA estudada; os problemas declarados mudam devagar.</p>
+  <aside class="notas">
+    <p>Responde a outra parte da QP2. Por cautela, apresente a queda de capacidade como tendência descritiva: os intervalos de períodos vizinhos se sobrepõem.</p>
+  </aside>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-cena="campo:evaluation" data-t="mergulho" data-bloco="3" data-alvo="26.5" data-texto-medio>
   <p class="kicker" data-fx="sobe">Achado 3</p>
   <h2 data-fx="palavras" style="font-size:52px">O artigo mais citado discute a régua; a amostra aleatória, se a régua mede certo</h2>
   <div class="painel" data-fx="blur"><img src="figuras/fig_influential.svg" alt="Barras divergentes: citados falam 19,6 pontos mais de benchmarks e 12,8 mais de contaminação; 11,9 menos de métricas inválidas e 11,5 menos de dependência de modelo."></div>
@@ -302,8 +356,8 @@
   </aside>
 </section>
 
-<!-- 18 · influentes, técnico -->
-<section class="slide tec" data-cena="campo:evaluation" data-t="voo" data-bloco="3" data-alvo="22.5" data-texto-forte>
+<!-- 22 · influentes, técnico -->
+<section class="slide tec" data-cena="campo:evaluation" data-t="voo" data-bloco="3" data-alvo="27.5" data-texto-forte>
   <p class="kicker" data-fx="sobe">Resultados <span class="nivel">leitura técnica</span></p>
   <h2 data-fx="palavras">Censo dos 90 mais citados: mesma ordem, outra ênfase</h2>
   <div class="stats tec-stats">
@@ -318,8 +372,8 @@
   </aside>
 </section>
 
-<!-- 19 -->
-<section class="slide" data-cena="campo" data-t="voo" data-bloco="3" data-alvo="23.5" data-texto-medio>
+<!-- 23 -->
+<section class="slide" data-cena="campo" data-t="voo" data-bloco="3" data-alvo="28.5" data-texto-medio>
   <p class="kicker" data-fx="sobe">Achado 4</p>
   <h2 data-fx="palavras" style="font-size:56px">O mapa satura, mas o problema raro continua fora do alcance</h2>
   <div class="painel" data-fx="blur"><img src="figuras/fig_rarefaction.svg" alt="Rarefação: categorias observadas sobem e estabilizam em 47; estimativa Chao1 de 47,1."></div>
@@ -329,8 +383,8 @@
   </aside>
 </section>
 
-<!-- 20 · robustez, técnico -->
-<section class="slide tec" data-cena="campo" data-t="voo" data-bloco="3" data-alvo="25" data-texto-forte>
+<!-- 24 · robustez, técnico -->
+<section class="slide tec" data-cena="campo" data-t="voo" data-bloco="3" data-alvo="30" data-texto-forte>
   <p class="kicker" data-fx="sobe">Resultados <span class="nivel">leitura técnica</span></p>
   <h2 data-fx="palavras">Robustez: a ordem dos temas não muda</h2>
   <div class="tec-g3">
@@ -344,8 +398,8 @@
   </aside>
 </section>
 
-<!-- 21 -->
-<section class="slide" data-cena="campo" data-t="ruptura" data-bloco="3" data-alvo="26" data-texto-medio>
+<!-- 25 -->
+<section class="slide" data-cena="campo" data-t="ruptura" data-bloco="3" data-alvo="31" data-texto-medio>
   <p class="kicker" data-fx="sobe">Honestidade metodológica</p>
   <p class="num" data-fx="conta" data-dur="1.6" style="font-size:250px;line-height:1;margin-top:20px">61%</p>
   <p class="sub" data-fx="sobe" data-d=".4" style="max-width:1200px">é o quanto dois leitores independentes concordaram, trecho a trecho (κ = 0,60). Adicionalmente, nos seis temas, a concordância sobe para <b style="color:var(--ouro)">72%</b>.</p>
@@ -355,8 +409,8 @@
   </aside>
 </section>
 
-<!-- 22 · discussão -->
-<section class="slide tec" data-cena="campo" data-t="cortina" data-bloco="4" data-alvo="27.5" data-texto-forte>
+<!-- 26 · discussão -->
+<section class="slide tec" data-cena="campo" data-t="cortina" data-bloco="4" data-alvo="32.5" data-texto-forte>
   <p class="kicker" data-fx="sobe">Discussão <span class="nivel">leitura técnica</span></p>
   <h2 data-fx="palavras">O mapa mede atenção da pesquisa, não importância</h2>
   <div class="tec-g2">
@@ -371,8 +425,8 @@
   </aside>
 </section>
 
-<!-- 23 · implicações, técnico -->
-<section class="slide tec" data-cena="campo:practice-adoption" data-t="voo" data-bloco="4" data-alvo="29" data-texto-forte>
+<!-- 27 · implicações, técnico -->
+<section class="slide tec" data-cena="campo:practice-adoption" data-t="voo" data-bloco="4" data-alvo="34" data-texto-forte>
   <p class="kicker" data-fx="sobe">Discussão <span class="nivel">leitura técnica</span></p>
   <h2 data-fx="palavras">Implicações: uma agenda de medição</h2>
   <div class="tec-g3">
@@ -386,8 +440,8 @@
   </aside>
 </section>
 
-<!-- 24 -->
-<section class="slide" data-cena="campo" data-t="voo" data-bloco="4" data-alvo="30" data-texto-forte>
+<!-- 28 -->
+<section class="slide" data-cena="campo" data-t="voo" data-bloco="4" data-alvo="35" data-texto-forte>
   <p class="kicker" data-fx="sobe">O que este estudo não permite dizer</p>
   <ul class="limites">
     <li data-fx="sobe" data-b="0">Não mede se a IA é boa ou ruim; mede o que a literatura <b>declara</b>.</li>
@@ -401,8 +455,8 @@
   </aside>
 </section>
 
-<!-- 25 · validade, técnico -->
-<section class="slide tec" data-cena="campo" data-t="voo" data-bloco="4" data-alvo="31.5" data-texto-forte>
+<!-- 29 · validade, técnico -->
+<section class="slide tec" data-cena="campo" data-t="voo" data-bloco="4" data-alvo="36.5" data-texto-forte>
   <p class="kicker" data-fx="sobe">Discussão <span class="nivel">leitura técnica</span></p>
   <h2 data-fx="palavras">Ameaças à validade</h2>
   <div class="tec-g2">
@@ -417,8 +471,8 @@
   </aside>
 </section>
 
-<!-- 26 -->
-<section class="slide" data-cena="campo" data-t="cortina" data-bloco="4" data-alvo="32.5" data-texto-forte>
+<!-- 30 -->
+<section class="slide" data-cena="campo" data-t="cortina" data-bloco="4" data-alvo="37.5" data-texto-forte>
   <p class="kicker" data-fx="sobe">O que fazer com isso</p>
   <h2 data-fx="palavras" style="font-size:62px">Três decisões para quem usa IA no trabalho</h2>
   <div class="g3">
@@ -431,8 +485,8 @@
   </aside>
 </section>
 
-<!-- 27 · considerações finais, técnico -->
-<section class="slide tec" data-cena="campo" data-t="voo" data-bloco="5" data-alvo="34" data-texto-forte>
+<!-- 31 · considerações finais, técnico -->
+<section class="slide tec" data-cena="campo" data-t="voo" data-bloco="5" data-alvo="39" data-texto-forte>
   <p class="kicker" data-fx="sobe">Considerações finais <span class="nivel">leitura técnica</span></p>
   <h2 data-fx="palavras">Três achados e uma agenda de medição</h2>
   <ol class="passos-tec conclusoes">
@@ -447,8 +501,8 @@
   </aside>
 </section>
 
-<!-- 28 -->
-<section class="slide" data-cena="campo" data-t="mergulho" data-bloco="5" data-alvo="34.5" data-texto-medio>
+<!-- 32 -->
+<section class="slide" data-cena="campo" data-t="mergulho" data-bloco="5" data-alvo="39.5" data-texto-medio>
   <p class="kicker" data-fx="sobe">A síntese</p>
   <blockquote class="citacao" data-fx="palavras">“A literatura já sabe medir o código. Mas ainda está aprendendo a medir o trabalho.”<cite>Síntese deste estudo</cite></blockquote>
   <aside class="notas">
@@ -456,8 +510,8 @@
   </aside>
 </section>
 
-<!-- 29 -->
-<section class="slide" data-cena="campo" data-t="voo" data-bloco="5" data-alvo="35" data-texto-medio>
+<!-- 33 -->
+<section class="slide" data-cena="campo" data-t="voo" data-bloco="5" data-alvo="40" data-texto-medio>
   <p class="kicker" data-fx="sobe">Obrigado</p>
   <h2 data-fx="palavras" style="font-size:112px">Vamos <em>conversar?</em></h2>
   <p class="sub" data-fx="sobe" data-d=".4" style="font-size:30px">As duas versões do artigo estão abertas:</p>
@@ -471,7 +525,7 @@
 <div id="cortina"></div>
 <div id="flash"></div>
 <div id="video-box"><video id="video-demo" preload="none" playsinline></video><p id="video-aviso" hidden>Sem vídeo de contingência nesta palestra.</p></div>
-<div id="cromo" data-secoes="Introdução|Contexto e teoria|Metodologia|Resultados|Discussão|Considerações finais"><span class="marca">Rosa, Barreiro e Bela</span><span id="secao"></span><div id="trilha"><div id="marcas"></div><div id="fio"></div></div><span id="pag">01 / 29</span></div>
+<div id="cromo" data-secoes="Introdução|Contexto e teoria|Metodologia|Resultados|Discussão|Considerações finais"><span class="marca">Rosa, Barreiro e Bela</span><span id="secao"></span><div id="trilha"><div id="marcas"></div><div id="fio"></div></div><span id="pag">01 / 33</span></div>
 </div>
 </div>
 
