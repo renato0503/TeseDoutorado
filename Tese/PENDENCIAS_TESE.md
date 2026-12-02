@@ -1,10 +1,114 @@
 ﻿# Pendências para finalizar a tese — checklist unificado
 
 **Levantado em:** 30/11/2026
-**Atualizado em:** 30/11/2026 (execução do discurso único e integração dos 3 artigos)
+**Atualizado em:** 01/12/2026 (plano de sprints para a versão definitiva)
 **Registro completo da sessão:** `Tese/HANDOFF.md` (decisões, números canônicos, o que mudou e o que falta).
 
-## Status da execução (30/11/2026)
+## Sprints para a versão definitiva
+
+Esta seção é o plano vigente. A entrega é o HTML definitivo da tese, com os três entregáveis integrados e evidências reproduzíveis. O ponto de partida é a versão de 30/11/2026 e a base de referência de 614.281 contratos. A pesquisa com servidores das instituições que usam o PubliCopilot ficará como proposta de pesquisa futura. Recrutamento, tramitação ética dessa etapa, coleta e resultados com servidores pertencem à agenda futura.
+
+### Ordem de execução
+
+**Formato de revisão.** Entregar sempre o link para `Tese/tese_draft.html`. A conferência desta rodada é no HTML. Gerar PDF quando solicitado.
+
+**Fechamento do manuscrito.** Os três HTMLs avulsos são gerados a partir do integrado com `python scripts/sincronizar_artigos_tese.py`. O [relatório Crossref](auditoria_dois.json) cobre os 50 DOIs que permanecem no manuscrito. Para cada DOI, título, primeiro autor e ano conferem com o registro consultado. Em 01/12/2026 foram incorporadas 25 referências publicadas entre 2024 e 2026, distribuídas entre os três artigos e a lista consolidada; os HTMLs avulsos foram resincronizados. Obras sem DOI foram abrangidas pelo cruzamento interno de autor e ano, com verificações externas pontuais. A conclusão geral indica a evidência de cada artigo. A data de aprovação e os nomes da banca dependem de confirmação institucional. A anotação independente e o estudo com servidores permanecem na agenda futura.
+
+**Classificação temática.** O manuscrito usa o dicionário como medida provisória de ocorrência de termos no objeto. A ficha de 400 objetos permanece disponível para anotação independente. O HTML registra a ausência de métricas de validação e a limitação do extrato para reconstruir datas de alterações. A comparação entre referências e citações começou pelos conceitos centrais e pelos DOIs com divergência aparente. A verificação integral permanece aberta.
+
+**Diagnósticos complementares.** A [auditoria de sensibilidade](auditoria_sensibilidade.json) registra a retirada do 1% de maior valor, o balanço das duas covariáveis da ponderação e o desempenho da regressão textual por presença da unidade no treino. A triagem de semelhança compara textos de pelo menos 60 caracteres com as mesmas três palavras iniciais e finais e, entre esses pares, similaridade de sequência ≥ 0,95. Reproduzir com `python scripts/auditar_sensibilidade_tese.py --dados D:/Dev/PNCP/data/derivados/doutorado --saida Tese/auditoria_sensibilidade.json`. A associação e os limites de sobreposição estão no Artigo 1. A avaliação por unidade e a triagem estão no Artigo 2.
+
+**Normalização.** O HTML integrado usa o Manual de Formatação e Normalização da Fucape de 2025 como referência. Foram ajustados fonte, margens, espaçamento, pré-textuais e estrutura dos três artigos. Cada artigo tem resumo, abstract e referências. O sumário tem navegação por links no HTML. Conferir a paginação e acrescentar os números de página ao sumário e às listas na eventual versão paginada. A data de aprovação e a composição da banca dependem de informação institucional. Conferir a correspondência entre citações e listas de referências artigo por artigo.
+
+**Figuras, tabelas e quadros.** O HTML usa títulos numerados acima, fonte e notas abaixo, Arial 10 pt para os elementos editoriais e listas com links para os títulos do corpo. As tabelas usam filetes horizontais e os quadros usam grade. Os gráficos dos Artigos 1 e 2 são reproduzíveis pelos scripts `scripts/gerar_figuras_artigo1.py`, `scripts/gerar_figuras_reteste_artigo2.py` e `PubliCopilot/scripts/gerar_figuras_artigo2.py --somente-tese`.
+
+**Resultados desta rodada.** A análise de porte por volume prévio está em [auditoria_porte_pncp.json](auditoria_porte_pncp.json), reproduzível com `python scripts/auditar_porte_pncp.py --dados D:/Dev/PNCP/data/derivados/doutorado --saida Tese/auditoria_porte_pncp.json`. A ficha cega foi preparada com o script `scripts/amostrar_anotacao_tese.py`. A conferência documental executou os 12 testes de fase e tipo de documento do PubliCopilot. O sumário do HTML usa links internos.
+
+**Execução iniciada em 01/12/2026.** A auditoria confirmou a presença de 2026 e de anos inválidos no extrato de 614.281 registros. O recorte pelo ano contratual informado reteve 94.711 registros na amostra e 69.404 na análise com vigência mínima. O diagnóstico, os comparadores e o reteste do Random Forest sem histórico do órgão estão em [auditoria_pncp.json](auditoria_pncp.json), reproduzíveis com `python scripts/auditar_tese_pncp.py --dados D:/Dev/PNCP/data/derivados/doutorado --saida Tese/auditoria_pncp.json --random-forest`. O HTML integra os resultados, a análise de porte prévio e a proposta futura com servidores. Permanecem abertas a anotação humana da classificação textual, a auditoria bibliográfica integral e a conferência final dos capítulos. O reteste exclui o histórico de desfechos por falta de datas dos eventos no extrato.
+
+| Etapa | Pré-requisito | Resultado que libera a próxima etapa |
+|---|---|---|
+| Sprint 1 — Dados e desenho | Versão de referência | Amostras, desfecho e datas de corte documentados |
+| Sprint 2 — Artigo 1 | Sprint 1 | Estimativas, análises de sensibilidade e interpretação consolidadas |
+| Sprint 3 — PubliCopilot | Sprint 1 | Avaliação preditiva e documentação da versão avaliada |
+| Sprint 4 — Integração | Sprints 2 e 3 para fechar as conclusões | HTML consolidado e evidências rastreáveis |
+| Sprint 5 — Versão definitiva | Sprint 4 | HTML conferido |
+
+Os sprints 2 e 3 podem começar em paralelo. Se o Sprint 2 alterar a classificação textual usada como entrada do modelo, incorporar a definição aprovada antes do teste final do Sprint 3. A auditoria bibliográfica e a redação da proposta futura podem avançar desde o início. Os itens numerados em cada sprint seguem a ordem de execução.
+
+### Ajuste de hipóteses e números (01/12/2026)
+
+**Concluído.** O plano detalhado e o registro de execução estão em [PLANO_HIPOTESES_RESULTADOS.md](PLANO_HIPOTESES_RESULTADOS.md). A especificação principal do Artigo 1 passou a ser 69.404 (2021–2025, ano + erro agrupado por órgão); 73.354 ficou como sensibilidade. H1–H4, Quadro 1 e interpretação foram reescritos com “marcação temática” e “alterações contratuais registradas”, e H4 passou a reportar a inversão nas unidades de maior volume. As Tabelas 1, 4, 5, 6 e 7 e os dados canônicos foram reestimados; a introdução do Artigo 2 e as figuras 5–7 foram atualizadas; os três HTMLs avulsos foram resincronizados. Números principais: OR = 1,497 [1,127; 1,988]; vigência = 1,452 [1,167; 1,807]; valor = 1,320 [1,261; 1,381]; interação = 0,519 [0,292; 0,920]; IPTW = +1,50 pp [0,14; 3,08]. O registro completo da sessão está em [REGISTRO_SESSAO_2026-12-01.md](REGISTRO_SESSAO_2026-12-01.md). A revisão linguística está em [REVISAO_LINGUISTICA.md](REVISAO_LINGUISTICA.md): anglicismos evitáveis foram traduzidos, nomes próprios/siglas preservados, o dicionário foi corrigido para 17 entradas (sensibilidade com plurais: 8.442; +737; 9,1%) e o PDF passou a 128 páginas (romanos i–xiv; arábicos 1–113).
+
+### Sprint 1 — Fixar o desenho e auditar os dados
+
+1. [ ] Documentar coortes, datas de assinatura e publicação, data da extração, deduplicação, filtros, origem de cada variável e anos efetivos de cada conjunto. Reconciliar PNCP 2021–2025 com o teste descrito como 2024–2026 e com o script que registra 2024.
+2. [ ] Explicitar a regra do código para o alvo, incluindo aumento superior a 10% no valor acumulado ou duas ou mais retificações. Auditar valores ausentes, vigências implausíveis, identificadores de fornecedores e a distinção entre campos originais e atualizados.
+3. [ ] Fixar, antes do reteste, o momento da previsão, a janela do desfecho e o tempo mínimo de observação. Verificar quais campos e eventos estavam disponíveis naquele momento. Se não houver datas de ocorrência ou publicação dos eventos, definir análise por coortes maduras e uma versão preditiva sem histórico de desfechos retrospectivos. Registrar o alcance de cada alternativa.
+4. [ ] Incluir um fluxograma da extração até cada amostra, com exclusões e perdas por ano e esfera. Comparar a base de referência, a amostra de 100 mil e os 73.354 casos elegíveis. Registrar a unidade de análise, como versões de um mesmo contrato foram tratadas e qual população os resultados representam.
+
+**Aceite** — ficha de dados e desenho versionados, com coortes, contagens, temporalidade, definição do alvo e limitações verificadas.
+
+
+
+### Sprint 2 — Validar a classificação textual e reestimar o Artigo 1
+
+1. [ ] Executar a anotação cega de 200 casos classificados como complexos e 200 como normais, com rubrica que distinga temática e complexidade. Registrar erros recorrentes e estimar métricas e intervalos com ponderação pela frequência dos estratos. Esta anotação metodológica é distinta da pesquisa futura com usuários. Se faltar anotação defensável, explicitar o alcance do dicionário e reformular o constructo como classificação temática provisória.
+2. [ ] Na anotação, registrar casos ambíguos, prever dupla leitura independente de uma subamostra quando viável e reportar a incerteza da revocação. Se houver poucos positivos reais no estrato previsto como negativo, ampliar a amostra desse estrato ou explicitar a imprecisão da estimativa.
+
+   A [ficha cega](ficha_anotacao_cega.csv) contém 400 objetos e três campos a preencher. Para **tema**, usar `sim`, `não` ou `indeterminado` conforme inovação, tecnologia ou sustentabilidade façam parte do objeto. Para **complexidade**, usar as mesmas categorias e exigir indícios textuais de incerteza técnica, solução sob medida, integração não trivial ou requisitos multidisciplinares. Uma palavra técnica isolada não basta. Usar `indeterminado` quando o objeto for insuficiente e registrar o trecho ou a razão na justificativa. Os estratos na base elegível têm 7.359 e 573.859 registros. A segunda leitura pode ser registrada em cópia independente da ficha antes da conciliação.
+3. [ ] Reestimar a associação pelo alvo composto e pelos componentes separados. Testar janelas comparáveis entre coortes e a sensibilidade ao filtro de 30 dias e aos erros do dicionário. Apresentar odds e probabilidades ajustadas com seus intervalos.
+4. [ ] Testar porte por volume contratado anterior ao contrato, com versões binária e contínua e probabilidades ajustadas por grupo. Para o IPTW, conferir balanço, sobreposição e pressupostos. Tratar a interpretação como observacional.
+5. [ ] Mostrar quanto as conclusões dependem de ano, órgão e contratos de valor extremo. Verificar a estabilidade com controles de coorte, dependência entre contratos do mesmo órgão e sensibilidade à retirada de órgãos dominantes. Distinguir análises principais de explorações e reportar resultados instáveis ou inconclusivos.
+6. [ ] Reconciliar a AUC do Modelo 3 (0,757 versus 0,763), os intervalos convencionais e agrupados do OR e os números das figuras. Descrever o Gini como concentração do valor contratado e delimitar o alcance das interpretações sobre capacidade institucional e mercado.
+
+**Aceite** — scripts reexecutados, tabelas e figuras rastreáveis e texto consistente com a definição e a validade de cada medida.
+
+
+
+### Sprint 3 — Refazer a avaliação preditiva e documentar o artefato
+
+1. [ ] Identificar as variáveis disponíveis em minutas na etapa pré-publicação e documentar diferenças em relação aos objetos contratuais do PNCP. Descrever SHAP como atribuição do modelo e contrafactuais normativos como sugestões de revisão. Registrar a validação prospectiva com minutas reais e desfechos observados na proposta futura.
+2. [ ] Conferir duplicidades e textos quase idênticos entre partições. Comparar o desempenho em órgãos já vistos e em órgãos ausentes do treino quando houver tamanho amostral suficiente. Reportar contagens e incerteza, especialmente em grupos com poucos eventos.
+3. [ ] Auditar o histórico do órgão pela data em que os desfechos ficaram disponíveis. Revisar o cálculo cumulativo e o pareamento por data. Repetir a análise com e sem histórico do órgão e documentar o tratamento dado a órgãos sem histórico.
+4. [ ] Separar treino e teste antes de ajustar encoders, TF-IDF, regressão textual, Isolation Forest e demais transformações. Gerar o risco textual do treino dentro dos folds e transformar o teste com componentes ajustados apenas com dados de treino. Ajustar calibração, hiperparâmetros e limiar sem consultar o teste.
+5. [ ] Reexecutar teste aleatório e temporal com comparadores, prevalência, PR-AUC, AUC-ROC, Brier, calibração, precisão, revocação, F1 e volume de alertas em limiares úteis para triagem. Reconciliar as métricas, as matrizes, a janela de teste e a versão do modelo avaliado em todos os entregáveis.
+6. [ ] Comparar com uma regra simples de triagem e com regressão logística usando o mesmo conjunto de teste. Rodar ablações dos blocos de histórico, texto e anomalia. Traduzir os limiares em alertas, acertos e eventos perdidos por mil contratos, incluindo um cenário com capacidade de revisão limitada. Se o ganho incremental for pequeno, refletir isso na recomendação de uso.
+7. [x] Fazer uma avaliação documental do artefato com casos ilustrativos e saídas esperadas. O corpo da tese registra os 12 cenários de fase e tipo de documento e o resultado para entrada sem marcadores.
+
+**Aceite** — resultados reproduzíveis em conjuntos independentes, documentação compatível com a versão de produto descrita e posicionamento como artefato de triagem experimental para revisão humana.
+
+
+
+### Sprint 4 — Reescrever e integrar os três entregáveis
+
+1. [ ] Montar uma matriz que ligue problema empírico, requisito de projeto, funcionalidade, evidência e limitação. Explicitar a contribuição acadêmica de cada entregável e quais princípios de projeto podem ser reaproveitados em outros contextos. Separar, na proposta futura, a avaliação de utilidade percebida da avaliação de desempenho em tarefas, considerando que os participantes já usam o sistema.
+2. [ ] Alinhar título, pergunta, objetivos, hipóteses, resumo, abstract e conclusão ao diagnóstico observacional e à avaliação retrospectiva. Tratar redução de assimetrias e melhora da decisão como objetivos a investigar. Descrever as etapas DSR executadas e as que a proposta futura prevê.
+3. [ ] Descrever o estudo futuro com servidores das instituições usuárias do PubliCopilot, incluindo funções, tempo de uso e tarefas. Prever percepções de utilidade, clareza e confiança e, para investigar qualidade de decisão, tarefas comparáveis com e sem o artefato. Definir na proposta o papel das rodadas de consenso, se adotadas, e a tramitação aplicável antes da coleta.
+4. [ ] Retirar projeções de médias Likert e outras passagens que soem como resultados de avaliação humana. Harmonizar a descrição da proposta com os apêndices. Eventuais instrumentos e TCLE devem aparecer identificados como materiais propostos.
+5. [ ] Auditar referências, DOIs, citações cruzadas e afirmações normativas centrais. Atualizar capítulos integrados, versões avulsas e documentação de apoio com os resultados consolidados.
+
+**Aceite** — leitura contínua compatível com o estado da evidência e proposta futura coerente com o público definido pelo autor.
+
+
+
+### Sprint 5 — Gerar e conferir a versão definitiva
+
+1. [ ] Reproduzir as tabelas e métricas centrais a partir dos insumos registrados, com instruções, versões de dependências e sementes. Documentar como obter insumos que não acompanham o repositório.
+2. [ ] Conferir cada número central contra o resultado versionado e verificar se metodologia, conclusão e descrição do produto usam as mesmas definições. Registrar a versão dos dados, dos scripts e do modelo, bem como o que permanece em pesquisa futura.
+3. [ ] Conferir no HTML capa, folha de aprovação, sumário, listas, tabelas, legibilidade de figuras, referências, links e apêndices.
+4. [ ] Fazer uma leitura de banca do HTML com quatro perguntas. Qual é a contribuição original? O que a amostra representa? Qual evidência sustenta cada conclusão principal? Em que condições o artefato pode ser usado? Para cada resposta, indicar a seção e a evidência correspondente. Qualificar ou retirar afirmações que fiquem sem sustentação.
+5. [ ] Após eventuais correções da leitura de banca, repetir as conferências afetadas no HTML. Aplicar as verificações de PDF quando houver solicitação de exportação.
+
+**Aceite** — HTML definitivo conferido e pronto para circulação com o orientador.
+
+## Registro histórico de 30/11/2026
+
+Os números desta seção são o registro daquela rodada; a especificação principal atual (69.404) está na seção “Ajuste de hipóteses e números (01/12/2026)” e em `dados_canonicos.json`.
+
+As seções abaixo preservam o checklist anterior. Seus bloqueadores, decisões e números devem ser lidos no contexto daquela revisão. Para a versão definitiva, prevalece a sequência de sprints acima.
+
+### Status da execução em 30/11/2026
 
 Concluído nesta rodada:
 
@@ -15,7 +119,7 @@ Concluído nesta rodada:
 - [x] **Produto**: atualizado para v3.4 (32 features, AUC 95,59%, F1 48,59%, Brier 0,0148, limiar 19,5%), com figuras reais no lugar dos SVGs desenhados à mão; figuras renumeradas.
 - [x] **Tese integradora**: `tese_draft.html` reconstruída com os três artigos completos (38 seções/páginas), resumo/abstract atualizados, listas de figuras/tabelas geradas, paginação i–xv + 1–97.
 - [x] **Referências consolidadas**: lista única com 91 obras (artigos + introdução/conclusão), com DOI quando disponível.
-- [x] **PDF final**: `Tese/tese_draft.pdf` regenerado (112 páginas), com numeração romana na pré-textual e arábica no corpo.
+- [x] **PDF final**: `Tese/tese_draft.pdf` regenerado (128 páginas), com numeração romana na pré-textual e arábica no corpo.
 - [x] **Referências do Artigo 1**: 49 referências com DOI, incluindo 2023–2024 (Knight et al., Sanderson et al., Jacobsson & Vasa, Daouk & Bryde, Soltes et al., Cirera & Lage); referências não verificadas substituídas; Pärn/Crespin corrigidos.
 - [x] **Dados canônicos**: `Tese/dados_canonicos.json`, `.../dados/resultados_reais.json` e `.../dados/stats_compras_complexas.json` regenerados.
 

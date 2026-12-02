@@ -1,0 +1,47 @@
+{
+  "coorte": "2022–2025, vigência ≥ 30 dias, volume positivo em anos anteriores",
+  "n_elegiveis_antes_do_historico": 68769,
+  "n_com_historico_positivo": 32234,
+  "vinculo": "UF e nome da unidade, conforme os campos disponíveis",
+  "eventos": 1257,
+  "binario": {
+    "or_interacao": 0.42638242482035016,
+    "ic95": [
+      0.2109035733902025,
+      0.8620146604122313
+    ],
+    "p": 0.01762591107921325,
+    "probabilidades_padronizadas": {
+      "0": [
+        0.034468802121957416,
+        0.06403844466098459
+      ],
+      "1": [
+        0.04224419164265879,
+        0.037076638553876155
+      ]
+    }
+  },
+  "continuo": {
+    "or_interacao": 0.7303351632825942,
+    "ic95": [
+      0.5615225902672478,
+      0.9498984724250454
+    ],
+    "p": 0.01911751233860716,
+    "probabilidades_padronizadas": {
+      "-1": [
+        0.0372681836474665,
+        0.06280952998349573
+      ],
+      "0": [
+        0.03842902263260492,
+        0.04932066935642148
+      ],
+      "1": [
+        0.03962304066595198,
+        0.038511269244808174
+      ]
+    }
+  }
+}

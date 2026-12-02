@@ -26,8 +26,8 @@ cd PubliCopilot\functions
 ### Reanálise do Artigo 1 (base v3.4)
 
 ```powershell
-python scripts\reanalise_artigo01_v34.py
-python scripts\gerar_figuras_artigo1.py
+python scripts\reanalise_artigo01_v35.py
+python scripts\gerar_figuras_artigo1_v35.py
 ```
 
 ---
@@ -47,10 +47,10 @@ python scripts\gerar_figuras_artigo1.py
 
 | # | Entregável | Estado (30/11/2026) |
 |---|---|---|
-| 1 | **Artigo 1 — Diagnóstico Empírico** (PNCP) | Reanalisado na base 614.281; OR 1,509; IPTW +1,67 pp |
+| 1 | **Artigo 1 — Diagnóstico Empírico** (PNCP) | Reanalisado na base 614.281; OR 1,497; IPTW +1,50 pp |
 | 2 | **Artigo 2 — Artigo Tecnológico** (Copiloto) | v3.4: AUC 95,59%; F1 48,59%; Brier 0,0148 |
 | 3 | **Produto — PubliCopilot v3.4** | Em produção; 32 features; documentação atualizada |
-| 4 | **Tese Completa** (`Tese/tese_draft.html`) | 3 artigos completos; 112 páginas; 91 referências |
+| 4 | **Tese Completa** (`Tese/tese_draft.html`) | 3 artigos completos; 80 referências consolidadas |
 
 ---
 
@@ -62,11 +62,11 @@ python scripts\gerar_figuras_artigo1.py
 | Compras complexas (NLP) | **8.059** (1,31%) |
 | Fornecedores / órgãos complexos | 4.354 / 2.968 |
 | Amostra | 100.000 (2.146 positivos; 2,15%) |
-| Amostra inferencial (vigência ≥ 30) | 73.354 (1.187 complexas; 2.052 eventos) |
-| OR de is_complexa (Modelo 1) | **1,509** [1,191; 1,912] |
-| OR vigência / valor | 1,468 / 1,309 |
-| Interação is_complexa × alto orçamento | **0,538** (p = 0,014) |
-| IPTW ATT | **+1,67 pp** [0,34; 3,10] |
+| Amostra inferencial (vigência ≥ 30) | 69.404 (1.071 marcações; 1.957 eventos); 73.354 como sensibilidade |
+| OR de is_complexa (Modelo 1) | **1,497** [1,127; 1,988] |
+| OR vigência / valor | 1,452 / 1,320 |
+| Interação is_complexa × alto orçamento | **0,519** (p = 0,025) |
+| IPTW ATT | **+1,50 pp** [0,14; 3,08] |
 | Gini de fornecedores | **0,982** |
 | Features do modelo | 32 |
 | AUC-ROC / F1 / PR-AUC | 95,59% / 48,59% / 46,25% |
@@ -74,13 +74,13 @@ python scripts\gerar_figuras_artigo1.py
 
 ---
 
-## Artigo 1: Determinantes do Fracasso em Compras Complexas
+## Artigo 1: Marcação Temática e Alterações Contratuais
 
 **Arquivo:** `Tese/artigos_tese/01-Artigo-Cientifico-Diagnostico/artigo_01_diagnostico.html`
 **Base:** 614.281 contratos PNCP (2021-2025); 8.059 compras complexas (1,31%).
-**Resultados principais:** OR de compra complexa = 1,509; vigência 1,468; valor 1,309; interação com orçamento 0,538; IPTW +1,67 pp; Gini 0,982.
+**Resultados principais:** OR de marcação temática = 1,497; vigência 1,452; valor 1,320; interação com orçamento 0,519; IPTW +1,50 pp; Gini 0,982.
 **Método:** logística sequencial, erros-padrão clusterizados por órgão e IPTW. O modelo de Cox foi removido porque a vigência planejada não é tempo-até-evento observado.
-**Referências:** 49, com DOI, incluindo 2023-2024.
+**Referências:** 39 no Artigo 1; 80 consolidadas na tese, com auditoria Crossref de 50 DOIs (2024-2026 incluídas).
 
 ## Artigo 2: Copiloto Algorítmico com XAI
 
@@ -98,7 +98,7 @@ python scripts\gerar_figuras_artigo1.py
 
 ## Tese Completa
 
-**Arquivo:** `Tese/tese_draft.html` · **PDF:** `Tese/tese_draft.pdf` (112 páginas)
+**Arquivo:** `Tese/tese_draft.html` · **PDF:** `Tese/tese_draft.pdf` (128 páginas)
 **Estrutura:** pré-textual + Cap. 1 (Introdução) + Cap. 2 (Fundamentação) + Cap. 3 (Artigo 1 completo) + Cap. 4 (Artigo 2 completo) + Cap. 5 (Produto completo) + Cap. 6 (Considerações finais) + Referências (91) + Apêndices A e B.
 **Paginação:** romana (i-xv) na pré-textual; arábica (1-97) no corpo.
 
@@ -114,8 +114,8 @@ python scripts\gerar_figuras_artigo1.py
 | `Tese/artigos_tese/01-.../dados/resultados_reais.json` | Regressão canônica |
 | `Tese/artigos_tese/03-Produto-Copiloto/` | Produto e documentação |
 | `PubliCopilot/STATUS.md` e `HANDOFF.md` | Estado do produto |
-| `scripts/reanalise_artigo01_v34.py` | Reanálise do Artigo 1 |
-| `scripts/gerar_figuras_artigo1.py` | Figuras do Artigo 1 |
+| `scripts/reanalise_artigo01_v35.py` | Reanálise do Artigo 1 |
+| `scripts/gerar_figuras_artigo1_v35.py` | Figuras do Artigo 1 |
 
 ---
 

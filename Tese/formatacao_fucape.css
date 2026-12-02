@@ -1,0 +1,207 @@
+/* Manual Fucape (2025), seções 2 e 3. Aplicável à tese integrada. */
+.tese-fucape {
+    font: 12pt/2 Arial, sans-serif;
+    color: #000;
+}
+
+.tese-fucape p {
+    margin: 6pt 0;
+    text-indent: 1.25cm;
+}
+
+.tese-fucape h1,
+.tese-fucape h2,
+.tese-fucape h3,
+.tese-fucape h4 {
+    font-size: 12pt;
+    line-height: 1;
+    margin: 24pt 0;
+}
+
+.tese-fucape h1.paper-title { font-size: 12pt; margin: 24pt 0; line-height: 1; }
+.tese-fucape .chapter-label,
+.tese-fucape .author-info span,
+.tese-fucape .highlight-box,
+.tese-fucape .design-principle,
+.tese-fucape .flow ul,
+.tese-fucape .flow ol { font-size: 12pt !important; }
+.tese-fucape code,
+.tese-fucape pre {
+    font: inherit;
+    color: inherit;
+}
+.tese-fucape code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+.tese-fucape .chapter-label,
+.tese-fucape .author-info span,
+.tese-fucape a { color: #000 !important; }
+
+.tese-fucape .abstract-box {
+    padding: 0;
+    border: 0;
+}
+
+.tese-fucape .abstract-box,
+.tese-fucape .abstract-box p,
+.tese-fucape .indice-item,
+.tese-fucape .lista-item { font-size: 12pt; line-height: 1.5 !important; }
+.tese-fucape .abstract-box p { text-indent: 0; margin: 6pt 0 !important; }
+.tese-fucape .front h2 { text-align: center; }
+.tese-fucape .indice-nivel2 { margin-left: 1cm; }
+.tese-fucape .front table { font-size: 12pt; line-height: 1.5; }
+
+.tese-fucape .capa-content,
+.tese-fucape .folha-rosto-content,
+.tese-fucape .folha-aprovacao-content { padding-top: 0; }
+.tese-fucape .capa-content h1,
+.tese-fucape .titulo-rosto { font-size: 12pt; line-height: 1; }
+.tese-fucape .capa-content,
+.tese-fucape .folha-rosto-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 24cm;
+}
+.tese-fucape .capa-content p,
+.tese-fucape .folha-rosto-content .autor,
+.tese-fucape .titulo-rosto,
+.tese-fucape .local-data {
+    text-align: center;
+    font-weight: bold;
+    text-indent: 0;
+    line-height: 1;
+}
+.tese-fucape .capa-content h1 { margin: 3cm 0 0; }
+.tese-fucape .titulo-rosto { margin-top: 11em; }
+.tese-fucape .folha-rosto-content .descricao,
+.tese-fucape .folha-rosto-content .orientador {
+    margin-left: 7cm;
+    text-indent: 0;
+    line-height: 1;
+}
+.tese-fucape .folha-rosto-content .descricao { margin-top: 4em; }
+.tese-fucape .folha-rosto-content .orientador { margin-top: 2em; }
+.tese-fucape .capa-content .local-data,
+.tese-fucape .folha-rosto-content .local-data { margin-top: auto; }
+.tese-fucape .folha-aprovacao-content .descricao { text-align: justify; line-height: 1; }
+.tese-fucape .folha-aprovacao-content .assinatura { margin-top: 0; font-size: 12pt; }
+.tese-fucape .banca-membro { margin: 1cm 0 0; }
+.tese-fucape .dedicatoria { padding-top: 12cm; padding-left: 7cm; }
+.tese-fucape .dedicatoria p { max-width: none !important; text-align: left !important; line-height: 1.5 !important; }
+.tese-fucape .epigrafe { display: flex; flex-direction: column; justify-content: end; min-height: 24cm; }
+.tese-fucape .epigrafe blockquote, .tese-fucape .epigrafe p { font-size: 12pt !important; margin-left: 7cm !important; }
+
+.tese-fucape .referencias-artigo h2,
+.tese-fucape #referencias { text-align: left !important; }
+.tese-fucape .ref-entry {
+    font: 12pt/1 Arial, sans-serif;
+    margin: 0 0 6pt;
+    padding-left: 1.25cm;
+    text-indent: -1.25cm;
+    overflow-wrap: anywhere;
+}
+
+.tese-fucape table,
+.tese-fucape th,
+.tese-fucape td,
+.tese-fucape caption,
+.tese-fucape figcaption,
+.tese-fucape .table-note,
+.tese-fucape .table-caption,
+.tese-fucape .figure-caption,
+.tese-fucape .figure-note { font: 10pt/1 Arial, sans-serif !important; }
+.tese-fucape table caption,
+.tese-fucape .figure-caption {
+    text-align: center;
+    caption-side: top;
+    color: #000;
+    padding: 0;
+    margin: 0 0 6pt;
+    text-indent: 0;
+}
+.tese-fucape table.dataframe th,
+.tese-fucape table.dataframe td { border: 0; }
+.tese-fucape table:not(.quadro) thead { border-block: 1px solid #000; }
+.tese-fucape table:not(.quadro) tbody { border-bottom: 1px solid #000; }
+.tese-fucape table.quadro th,
+.tese-fucape table.quadro tbody td { border: 1px solid #777; }
+.tese-fucape th,
+.tese-fucape table.dataframe th { color: #000; background: transparent; }
+.tese-fucape table tfoot td {
+    border: 0;
+    padding: 4pt 0 0;
+    background: transparent;
+    text-align: left;
+}
+.tese-fucape .visual-source,
+.tese-fucape .visual-note {
+    margin: 4pt 0 0 !important;
+    text-align: left;
+    text-indent: 0;
+    color: #000;
+}
+.tese-fucape .svg-figure text { font-family: Arial, sans-serif !important; }
+.tese-fucape .academic-diagram {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    font: 16.75px Arial, sans-serif;
+}
+.tese-fucape .svg-figure rect:is([fill="#dbeafe"], [fill="#eef2ff"], [fill="#f3e8ff"]) { fill: #eaf1f5; }
+.tese-fucape .svg-figure rect:is([fill="#ffedd5"], [fill="#fff7ed"], [fill="#f8f9fa"]) { fill: #f5f6f7; }
+.tese-fucape .svg-figure text:is([fill="#7c2d12"], [fill="#1e3a8a"], [fill="#581c87"], [fill="#312e81"]) { fill: #174b67; }
+.tese-fucape figure { margin-inline: 0; }
+.tese-fucape img { max-width: 100%; }
+.tese-fucape figcaption,
+.tese-fucape .figure-caption { text-align: center; margin-bottom: 6pt; }
+.tese-fucape .appendix-section,
+.tese-fucape .design-principle,
+.tese-fucape .highlight-box { background: transparent; border: 0; padding-inline: 0; color: #000; }
+
+@media screen and (min-width: 801px) {
+    .tese-fucape .paper-page {
+        width: 210mm;
+        min-height: 297mm;
+        padding: 3cm 2cm 2cm 3cm;
+        flex-shrink: 0;
+    }
+    .tese-fucape .paper-page.a4-sheet {
+        height: 297mm;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr);
+    }
+    .tese-fucape .a4-sheet img { max-height: 21.5cm; object-fit: contain; }
+}
+
+@media screen and (max-width: 800px) {
+    .tese-fucape .folha-rosto-content .descricao,
+    .tese-fucape .folha-rosto-content .orientador,
+    .tese-fucape .epigrafe blockquote,
+    .tese-fucape .epigrafe p { margin-left: 0 !important; }
+    .tese-fucape .dedicatoria { padding-left: 0; }
+    .tese-fucape .page-content { min-width: 0; overflow-wrap: anywhere; }
+}
+
+@page {
+    size: A4;
+    margin: 3cm 2cm 2cm 3cm;
+    @top-right { content: none; }
+}
+
+@page preliminar {
+    @top-right { content: none; }
+}
+
+@page capa {
+    counter-reset: page 0;
+    @top-right { content: none; }
+}
+
+@media print {
+    .tese-fucape .paper-page.front { page: preliminar; }
+    .tese-fucape .paper-page.capa { page: capa; }
+    .tese-fucape .paper-page:has(> .page-content > .paper-title) { break-before: page; }
+}

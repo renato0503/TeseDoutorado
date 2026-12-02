@@ -5,6 +5,42 @@ cada trabalho está no documento indicado na coluna "Detalhes".
 
 ---
 
+## 2026-12-01 — Revisão linguística, dicionário e paginação
+
+- **Revisão linguística:** anglicismos evitáveis traduzidos (hazard, framework, holdout, recall, accountability, dummy, template, deploy, pipeline, feature, regex, what-if, black-box, machine learning, checklist, status, roadmap, workaround, runtime, backend, frontend, etc.); nomes próprios, siglas, algoritmos e métricas preservados. Registro em `Tese/REVISAO_LINGUISTICA.md`.
+- **Dicionário temático:** descrição corrigida para as 17 entradas reais; sensibilidade com plurais: 8.442 registros (1,37%), com 737 casos adicionais (9,1% do original), concentrados em “softwares”.
+- **Coorte de 2025:** investigada; 18,05% na população (5.890 registros), mediana de R$ 55.000 e 365 dias, 18,0% com múltiplas retificações; composição do extrato documentada na Seção 3.6.
+- **Paginação do PDF:** 128 páginas; romanos i–xiv na pré-textual e arábicos 1–113 no corpo, com numeração carimbada via ReportLab + pypdf. Sumário e listas ainda sem números de página.
+- **Nomenclatura do alvo:** Artigo 2 e Produto passam a usar “alteração contratual registrada”.
+- **`.md` legados:** notas de documento legado adicionadas.
+
+---
+
+## 2026-12-01 — Hipóteses, interpretação e consistência numérica do Artigo 1
+
+- **Especificação principal única:** 69.404 registros (2021–2025, vigência ≥ 30 dias), com dummies de ano e erros-padrão agrupados por órgão. A amostra de 73.354 (sem filtro de ano) passou a ser sensibilidade rotulada.
+- **Novos números:** OR de `is_complexa` = 1,497 [1,127; 1,988], p = 0,005; vigência = 1,452 [1,167; 1,807]; valor = 1,320 [1,261; 1,381]; Modelo 2 = 1,361 [1,027; 1,804]; Modelo 3 = 1,569 [1,177; 2,090]; interação = 0,519 [0,292; 0,920], p = 0,025; interação contínua = 0,911 [0,832; 0,997], p = 0,042; IPTW = +1,50 pp [0,14; 3,08]; comparativo = 7,38% vs. 2,75% (OR bruto 2,818).
+- **H1–H4 reescritas** com “marcação temática” e “alterações contratuais registradas”; Quadro 1 atualizado; literatura recente incorporada às hipóteses e à interpretação.
+- **Tabelas 1, 4, 5, 6 e 7** reestimadas em 69.404; Tabela 8 mantida como sensibilidade; introdução do Artigo 2 atualizada.
+- **Figuras 5–7** regeneradas (`scripts/gerar_figuras_artigo1_v35.py`); três HTMLs avulsos resincronizados.
+- **Script canônico:** `scripts/reanalise_artigo01_v35.py`; `dados_canonicos.json`, `resultados_reais.json` e `stats_compras_complexas.json` regenerados.
+- **Registro do plano:** `Tese/PLANO_HIPOTESES_RESULTADOS.md` (com seção de execução e verificação).
+- **Registro completo da sessão:** `Tese/REGISTRO_SESSAO_2026-12-01.md` (referências, hipóteses, números, pendências, backups e reprodução).
+- **Correções de pendências:** a Seção 3.2 do Produto agora descreve os pesos de regex como escolhas heurísticas, não calibradas pelo Artigo 1; a heterogeneidade da taxa de eventos por ano foi documentada na Seção 3.6 e na Tabela A1; o PDF foi regenerado a partir do HTML (`Tese/tese_draft.pdf`, 128 páginas).
+
+---
+
+## 2026-12-01 — Referencial recente (2024–2026)
+
+- **25 referências novas** de 2024–2026 incorporadas ao Artigo 1 (12), Artigo 2 (12), Produto (6) e lista consolidada (25 únicas), cobrindo compras complexas, capacidade burocrática, favoritismo, compras verdes, IA em compras públicas, governança algorítmica, XAI, LLMs e valores públicos.
+- **Artigo 1**: Forster et al. (2024), Romero (2024), Baránek e Titl (2024), Tammi et al. (2024), Hawkins et al. (2025), Hallberg (2025), Kodym (2024), Natan-Krup e Mizrahi (2024), Chiappinelli e Seres (2024), Nicolas et al. (2025), Hillo et al. (2025) e Wang et al. (2026).
+- **Artigo 2**: Andersson et al. (2025), Balkan e Akyuz (2025), Hillo et al. (2025), Salazar et al. (2024), Aboelazm (2025), Abdulbari (2026), Hanninen et al. (2026), Nzobonimpa et al. (2026), Cordella e Gualdi (2026), Anastasopoulos (2026), Longo (2024) e Giraldi et al. (2024).
+- **Produto**: Andersson et al. (2025), Hanninen et al. (2026), Hillo et al. (2025), Cordella e Gualdi (2026), Aboelazm (2025) e Abdulbari (2026).
+- **Auditoria Crossref**: 50 DOIs, 0 sem resultado; título, primeiro autor e ano conferem (`Tese/auditoria_dois.json`).
+- **Sincronização**: `scripts/sincronizar_artigos_tese.py` regenerou os três HTMLs avulsos; `tese_draft.html` mantém a lista consolidada com 80 referências.
+
+---
+
 ## 2026-11-30 — Discurso único e tese integrada (3 artigos completos)
 
 - **Base única**: Artigo 1, Artigo 2, Produto e `tese_draft.html` passam a usar 614.281 contratos, 8.059 compras complexas (1,31%), amostra de 100.000 e amostra inferencial de 73.354.

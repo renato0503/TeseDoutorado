@@ -26,7 +26,7 @@ Como desenvolver e avaliar um copiloto algorítmico que apoie gestores na avalia
 | Compras complexas (NLP) | **8.059** (1,31%) |
 | Fornecedores / órgãos complexos | 4.354 / 2.968 |
 | Amostra | 100.000 |
-| Amostra inferencial (vigência ≥ 30) | 73.354 (1.187 complexas) |
+| Amostra inferencial (vigência ≥ 30) | 69.404 (1.071 marcações; 1.957 eventos); 73.354 como sensibilidade |
 
 ---
 
@@ -36,15 +36,15 @@ Como desenvolver e avaliar um copiloto algorítmico que apoie gestores na avalia
 
 | Achado | Métrica |
 |---|---|
-| Efeito da compra complexa | **OR = 1,509** [1,191; 1,912] |
-| Vigência (exposição cumulativa) | OR = 1,468 [1,388; 1,552] |
-| Valor | OR = 1,309 [1,288; 1,330] |
-| Interação com orçamento do órgão | **OR = 0,538** (p = 0,014) |
-| Efeito médio nos tratados (IPTW) | **+1,67 pp** [0,34; 3,10] |
+| Efeito da marcação temática | **OR = 1,497** [1,127; 1,988] |
+| Vigência planejada | OR = 1,452 [1,167; 1,807] |
+| Valor | OR = 1,320 [1,261; 1,381] |
+| Interação com orçamento do órgão | **OR = 0,519** (p = 0,025) |
+| Efeito médio nos tratados (IPTW) | **+1,50 pp** [0,14; 3,08] |
 | Concentração de fornecedores | **Gini = 0,982** (top 10 = 65,5%) |
-| Taxa de eventos adversos | 7,08% (complexas) vs. 2,73% (normais) |
+| Taxa de alterações contratuais | 7,38% (com marcação) vs. 2,75% (sem marcação) |
 
-**Interpretação:** o fracasso em compras complexas decorre de fatores estruturais — assimetria informacional, concentração de mercado, racionalidade limitada e weak buyer problem —, e não apenas de omissão comportamental do gestor. O efeito é atenuado em órgãos de maior capacidade orçamentária.
+**Interpretação:** a associação entre marcação temática e alterações contratuais é compatível com fatores estruturais — assimetria informacional, concentração de mercado, racionalidade limitada e weak buyer problem —, e não apenas com omissão comportamental do gestor. O efeito se atenua e se inverte em unidades de maior volume de compras; a leitura como capacidade institucional permanece interpretativa.
 
 ### Artigo 2 — Artigo tecnológico (v3.4)
 
@@ -68,7 +68,7 @@ Aplicação web em produção (Firebase Hosting + Cloud Functions + Firestore + 
 
 ## Tese Integrada
 
-- `Tese/tese_draft.html` e `Tese/tese_draft.pdf` (112 páginas).
+- `Tese/tese_draft.html` e `Tese/tese_draft.pdf` (128 páginas).
 - Os três artigos completos como capítulos (3, 4 e 5).
 - 91 referências consolidadas, com DOI.
 - Listas de figuras e tabelas e sumário com paginação.

@@ -1,5 +1,7 @@
 ﻿# ARTIGO TECNOLÓGICO 2: Construção do Copiloto Algorítmico
 
+> **Documento legado.** A versão vigente é o HTML `Tese/artigos_tese/02-Artigo-Tecnologico-Copiloto/artigo_02_tecnologico.html` (sincronizado em 01/12/2026). Este arquivo não é a fonte da tese e não deve ser usado para conferência de números.
+
 **TÍTULO PROVISÓRIO:** 
 Desenvolvimento de um Copiloto Algorítmico Baseado em Inteligência Artificial Explicável (XAI) para Apoio à Decisão em Compras Públicas Complexas.
 

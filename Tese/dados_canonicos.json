@@ -1,13 +1,13 @@
 {
   "artigo1": {
     "versao": "v3.4",
-    "data_estimacao": "2026-11-30T08:51:24.260410",
+    "data_estimacao": "2026-12-01T22:18:28.503837",
     "fonte": "PNCP (DuckDB) via scripts/construir_datasets_pncp.py",
     "definicoes": {
       "populacao": "614.281 contratos do PNCP (2021-2025)",
-      "compra_complexa": "classificacao NLP por dicionario semantico de 16 termos (inovacao/tecnologia/sustentabilidade)",
-      "alvo": "evento adverso estrito = aditivo de valor com valor_global>0 OU multiplas retificacoes",
-      "amostra": "100.000 contratos; inferencia com vigencia >= 30 dias"
+      "compra_complexa": "classificacao tematica provisoria por dicionario de termos de inovacao, tecnologia e sustentabilidade",
+      "alvo": "alteracoes contratuais registradas = aditivo de valor com valor_global>0 e valor_acumulado > valor_global * 1.10 OU duas ou mais retificacoes",
+      "amostra": "100.000 contratos; inferencia em 2021-2025 com vigencia >= 30 dias (n=69.404); 73.354 como sensibilidade sem filtro de ano"
     },
     "populacao": {
       "total_contratos": 614281,
@@ -29,517 +29,742 @@
       "pct_positivos_alvo_estrito": 2.146
     },
     "amostra_inferencial": {
-      "n": 73354,
-      "complexas": 1187,
-      "pct_complexas": 1.618,
-      "positivos": 2052,
-      "pct_positivos": 2.797,
-      "n_normais": 72167
+      "n": 69404,
+      "complexas": 1071,
+      "pct_complexas": 1.543,
+      "positivos": 1957,
+      "pct_positivos": 2.82,
+      "n_normais": 68333
     },
     "descritivas": {
       "vigencia_log": {
-        "n": 73354,
-        "media": 5.2926,
-        "dp": 0.8536,
+        "n": 69404,
+        "media": 5.2888,
+        "dp": 0.8468,
         "min": 3.434,
-        "mediana": 5.4972,
+        "mediana": 5.4931,
         "max": 14.885
       },
       "valor_log": {
-        "n": 73354,
-        "media": 8.49,
-        "dp": 2.6908,
+        "n": 69404,
+        "media": 8.4236,
+        "dp": 2.5957,
         "min": 0.0,
-        "mediana": 8.3132,
+        "mediana": 8.243,
         "max": 23.6988
       },
       "is_complexa": {
-        "n": 73354,
-        "media": 0.0162,
-        "dp": 0.1262,
+        "n": 69404,
+        "media": 0.0154,
+        "dp": 0.1233,
         "min": 0.0,
         "mediana": 0.0,
         "max": 1.0
       },
       "alvo": {
-        "n": 73354,
-        "media": 0.028,
-        "dp": 0.1649,
+        "n": 69404,
+        "media": 0.0282,
+        "dp": 0.1655,
         "min": 0.0,
         "mediana": 0.0,
         "max": 1.0
       }
     },
     "comparativo": {
-      "n_complexas": 1187,
-      "n_normais": 72167,
-      "taxa_complexas_pct": 7.077,
-      "taxa_normais_pct": 2.727,
-      "diferenca_pp": 4.35,
-      "eventos_complexas": 84,
-      "eventos_normais": 1968,
-      "odds_ratio_bruto": 2.716,
-      "z": 9.014,
+      "n_complexas": 1071,
+      "n_normais": 68333,
+      "taxa_complexas_pct": 7.376,
+      "taxa_normais_pct": 2.748,
+      "diferenca_pp": 4.628,
+      "eventos_complexas": 79,
+      "eventos_normais": 1878,
+      "odds_ratio_bruto": 2.818,
+      "z": 9.079,
       "p": 0.0
     },
     "modelo1": {
       "params": {
         "const": {
-          "beta": -8.2275,
-          "erro_padrao": 0.1593,
-          "z": -51.655,
-          "p": 0.0,
-          "OR": 0.0003,
+          "beta": -8.9909,
+          "erro_padrao": 0.6486,
+          "z": -13.862,
+          "p": 1.0800983583477591e-43,
+          "OR": 0.0001,
           "IC95": [
-            0.0002,
+            0.0,
             0.0004
           ]
         },
         "is_complexa": {
-          "beta": 0.4116,
-          "erro_padrao": 0.1206,
-          "z": 3.412,
-          "p": 0.0006449284800337599,
-          "OR": 1.5093,
+          "beta": 0.4034,
+          "erro_padrao": 0.1447,
+          "z": 2.787,
+          "p": 0.005314688999912515,
+          "OR": 1.4969,
           "IC95": [
-            1.1914,
-            1.9119
+            1.1272,
+            1.988
           ]
         },
         "vigencia_log": {
-          "beta": 0.3838,
-          "erro_padrao": 0.0286,
-          "z": 13.436,
-          "p": 3.723675806273177e-41,
-          "OR": 1.4678,
+          "beta": 0.373,
+          "erro_padrao": 0.1114,
+          "z": 3.348,
+          "p": 0.0008141382455128468,
+          "OR": 1.4521,
           "IC95": [
-            1.3879,
-            1.5523
+            1.1672,
+            1.8065
           ]
         },
         "valor_log": {
-          "beta": 0.2691,
-          "erro_padrao": 0.0082,
-          "z": 32.815,
-          "p": 3.560174223329312e-236,
-          "OR": 1.3089,
+          "beta": 0.2773,
+          "erro_padrao": 0.0231,
+          "z": 11.997,
+          "p": 3.662668030218744e-33,
+          "OR": 1.3196,
           "IC95": [
-            1.288,
-            1.3301
+            1.2611,
+            1.3807
+          ]
+        },
+        "ano_2022": {
+          "beta": 0.7591,
+          "erro_padrao": 0.6002,
+          "z": 1.265,
+          "p": 0.2059481350547051,
+          "OR": 2.1363,
+          "IC95": [
+            0.6589,
+            6.9271
+          ]
+        },
+        "ano_2023": {
+          "beta": 0.7568,
+          "erro_padrao": 0.5446,
+          "z": 1.39,
+          "p": 0.1646614587545765,
+          "OR": 2.1315,
+          "IC95": [
+            0.7329,
+            6.1986
+          ]
+        },
+        "ano_2024": {
+          "beta": 0.6953,
+          "erro_padrao": 0.5244,
+          "z": 1.326,
+          "p": 0.18481718980854123,
+          "OR": 2.0044,
+          "IC95": [
+            0.7172,
+            5.6018
+          ]
+        },
+        "ano_2025": {
+          "beta": 2.0307,
+          "erro_padrao": 0.5533,
+          "z": 3.67,
+          "p": 0.00024245948118700118,
+          "OR": 7.6197,
+          "IC95": [
+            2.576,
+            22.5388
           ]
         }
       },
-      "pseudo_r2": 0.0905,
-      "auc": 0.7476,
-      "n": 73354
+      "pseudo_r2": 0.1094,
+      "auc": 0.7602,
+      "n": 69404
     },
     "modelo1_cluster_orgao": {
-      "const": {
-        "beta": -8.2275,
-        "erro_padrao": 0.5999,
-        "z": -13.715,
-        "p": 8.257841027103519e-43,
-        "OR": 0.0003,
-        "IC95": [
-          0.0001,
-          0.0009
-        ]
+      "params": {
+        "const": {
+          "beta": -8.9909,
+          "erro_padrao": 0.6486,
+          "z": -13.862,
+          "p": 1.0800983583477591e-43,
+          "OR": 0.0001,
+          "IC95": [
+            0.0,
+            0.0004
+          ]
+        },
+        "is_complexa": {
+          "beta": 0.4034,
+          "erro_padrao": 0.1447,
+          "z": 2.787,
+          "p": 0.005314688999912515,
+          "OR": 1.4969,
+          "IC95": [
+            1.1272,
+            1.988
+          ]
+        },
+        "vigencia_log": {
+          "beta": 0.373,
+          "erro_padrao": 0.1114,
+          "z": 3.348,
+          "p": 0.0008141382455128468,
+          "OR": 1.4521,
+          "IC95": [
+            1.1672,
+            1.8065
+          ]
+        },
+        "valor_log": {
+          "beta": 0.2773,
+          "erro_padrao": 0.0231,
+          "z": 11.997,
+          "p": 3.662668030218744e-33,
+          "OR": 1.3196,
+          "IC95": [
+            1.2611,
+            1.3807
+          ]
+        },
+        "ano_2022": {
+          "beta": 0.7591,
+          "erro_padrao": 0.6002,
+          "z": 1.265,
+          "p": 0.2059481350547051,
+          "OR": 2.1363,
+          "IC95": [
+            0.6589,
+            6.9271
+          ]
+        },
+        "ano_2023": {
+          "beta": 0.7568,
+          "erro_padrao": 0.5446,
+          "z": 1.39,
+          "p": 0.1646614587545765,
+          "OR": 2.1315,
+          "IC95": [
+            0.7329,
+            6.1986
+          ]
+        },
+        "ano_2024": {
+          "beta": 0.6953,
+          "erro_padrao": 0.5244,
+          "z": 1.326,
+          "p": 0.18481718980854123,
+          "OR": 2.0044,
+          "IC95": [
+            0.7172,
+            5.6018
+          ]
+        },
+        "ano_2025": {
+          "beta": 2.0307,
+          "erro_padrao": 0.5533,
+          "z": 3.67,
+          "p": 0.00024245948118700118,
+          "OR": 7.6197,
+          "IC95": [
+            2.576,
+            22.5388
+          ]
+        }
       },
-      "is_complexa": {
-        "beta": 0.4116,
-        "erro_padrao": 0.1347,
-        "z": 3.056,
-        "p": 0.002242782576854093,
-        "OR": 1.5093,
-        "IC95": [
-          1.1591,
-          1.9653
-        ]
-      },
-      "vigencia_log": {
-        "beta": 0.3838,
-        "erro_padrao": 0.1013,
-        "z": 3.787,
-        "p": 0.00015264515570222745,
-        "OR": 1.4678,
-        "IC95": [
-          1.2034,
-          1.7903
-        ]
-      },
-      "valor_log": {
-        "beta": 0.2691,
-        "erro_padrao": 0.0187,
-        "z": 14.366,
-        "p": 8.453918225831885e-47,
-        "OR": 1.3089,
-        "IC95": [
-          1.2617,
-          1.3578
-        ]
-      }
+      "pseudo_r2": 0.1094,
+      "auc": 0.7602,
+      "n": 69404
     },
     "modelo2": {
       "params": {
         "const": {
-          "beta": -7.7272,
-          "erro_padrao": 0.1932,
-          "z": -39.988,
-          "p": 0.0,
-          "OR": 0.0004,
+          "beta": -8.5541,
+          "erro_padrao": 0.6692,
+          "z": -12.782,
+          "p": 2.0621772755277787e-37,
+          "OR": 0.0002,
           "IC95": [
-            0.0003,
-            0.0006
+            0.0001,
+            0.0007
           ]
         },
         "is_complexa": {
-          "beta": 0.3232,
-          "erro_padrao": 0.1218,
-          "z": 2.653,
-          "p": 0.00796883824399025,
-          "OR": 1.3815,
+          "beta": 0.3083,
+          "erro_padrao": 0.1438,
+          "z": 2.144,
+          "p": 0.03201491730035606,
+          "OR": 1.3611,
           "IC95": [
-            1.0881,
-            1.754
+            1.0268,
+            1.8042
           ]
         },
         "vigencia_log": {
-          "beta": 0.3722,
-          "erro_padrao": 0.0283,
-          "z": 13.158,
-          "p": 1.5306219738436302e-39,
-          "OR": 1.4509,
+          "beta": 0.3557,
+          "erro_padrao": 0.1068,
+          "z": 3.331,
+          "p": 0.00086476993377534,
+          "OR": 1.4271,
           "IC95": [
-            1.3727,
-            1.5336
+            1.1577,
+            1.7593
           ]
         },
         "valor_log": {
-          "beta": 0.2621,
-          "erro_padrao": 0.0083,
-          "z": 31.474,
-          "p": 1.9764365735599913e-217,
-          "OR": 1.2996,
+          "beta": 0.2662,
+          "erro_padrao": 0.0243,
+          "z": 10.957,
+          "p": 6.180918014378422e-28,
+          "OR": 1.305,
           "IC95": [
-            1.2786,
-            1.321
+            1.2443,
+            1.3687
+          ]
+        },
+        "ano_2022": {
+          "beta": 0.7422,
+          "erro_padrao": 0.6016,
+          "z": 1.234,
+          "p": 0.2172771046149996,
+          "OR": 2.1006,
+          "IC95": [
+            0.6461,
+            6.83
+          ]
+        },
+        "ano_2023": {
+          "beta": 0.8127,
+          "erro_padrao": 0.5409,
+          "z": 1.503,
+          "p": 0.1329583271554899,
+          "OR": 2.254,
+          "IC95": [
+            0.7808,
+            6.5066
+          ]
+        },
+        "ano_2024": {
+          "beta": 0.8226,
+          "erro_padrao": 0.5211,
+          "z": 1.579,
+          "p": 0.11443352371094455,
+          "OR": 2.2765,
+          "IC95": [
+            0.8197,
+            6.3218
+          ]
+        },
+        "ano_2025": {
+          "beta": 2.1454,
+          "erro_padrao": 0.5513,
+          "z": 3.892,
+          "p": 9.947037887161486e-05,
+          "OR": 8.5456,
+          "IC95": [
+            2.9007,
+            25.1758
           ]
         },
         "d_esfera_Federal": {
-          "beta": 0.2724,
-          "erro_padrao": 0.1126,
-          "z": 2.42,
-          "p": 0.015540621307857083,
-          "OR": 1.3131,
+          "beta": 0.3778,
+          "erro_padrao": 0.2589,
+          "z": 1.459,
+          "p": 0.14452143615910495,
+          "OR": 1.4591,
           "IC95": [
-            1.0531,
-            1.6373
+            0.8784,
+            2.4236
           ]
         },
         "d_esfera_Municipal": {
-          "beta": -0.4609,
-          "erro_padrao": 0.0982,
-          "z": -4.693,
-          "p": 2.690088225791485e-06,
-          "OR": 0.6307,
+          "beta": -0.418,
+          "erro_padrao": 0.2297,
+          "z": -1.82,
+          "p": 0.0687486149329579,
+          "OR": 0.6583,
           "IC95": [
-            0.5203,
-            0.7646
+            0.4197,
+            1.0327
           ]
         }
       },
-      "pseudo_r2": 0.0968,
-      "auc": 0.7527
+      "pseudo_r2": 0.1163,
+      "auc": 0.7666
     },
     "modelo3": {
       "params": {
         "const": {
-          "beta": -7.6127,
-          "erro_padrao": 0.2042,
-          "z": -37.273,
-          "p": 4.515255990811858e-304,
-          "OR": 0.0005,
+          "beta": -8.3413,
+          "erro_padrao": 0.6836,
+          "z": -12.202,
+          "p": 3.023223540757569e-34,
+          "OR": 0.0002,
           "IC95": [
-            0.0003,
-            0.0007
+            0.0001,
+            0.0009
           ]
         },
         "is_complexa": {
-          "beta": 0.4429,
-          "erro_padrao": 0.1276,
-          "z": 3.472,
-          "p": 0.0005165588395428844,
-          "OR": 1.5572,
+          "beta": 0.4502,
+          "erro_padrao": 0.1465,
+          "z": 3.074,
+          "p": 0.0021148706970727607,
+          "OR": 1.5686,
           "IC95": [
-            1.2127,
-            1.9995
+            1.1772,
+            2.0903
           ]
         },
         "vigencia_log": {
-          "beta": 0.4032,
-          "erro_padrao": 0.029,
-          "z": 13.913,
-          "p": 5.292969624937739e-44,
-          "OR": 1.4966,
+          "beta": 0.3952,
+          "erro_padrao": 0.1011,
+          "z": 3.91,
+          "p": 9.216525889349845e-05,
+          "OR": 1.4847,
           "IC95": [
-            1.4139,
-            1.5841
+            1.2179,
+            1.8099
           ]
         },
         "valor_log": {
-          "beta": 0.2263,
-          "erro_padrao": 0.009,
-          "z": 25.024,
-          "p": 3.3898557941774826e-138,
-          "OR": 1.2539,
+          "beta": 0.2277,
+          "erro_padrao": 0.0237,
+          "z": 9.597,
+          "p": 8.262996022785643e-22,
+          "OR": 1.2557,
           "IC95": [
-            1.2319,
-            1.2764
+            1.1987,
+            1.3155
+          ]
+        },
+        "ano_2022": {
+          "beta": 0.6495,
+          "erro_padrao": 0.5901,
+          "z": 1.101,
+          "p": 0.27102908640013057,
+          "OR": 1.9147,
+          "IC95": [
+            0.6022,
+            6.0871
+          ]
+        },
+        "ano_2023": {
+          "beta": 0.7225,
+          "erro_padrao": 0.5295,
+          "z": 1.364,
+          "p": 0.17241996349319888,
+          "OR": 2.0596,
+          "IC95": [
+            0.7295,
+            5.8145
+          ]
+        },
+        "ano_2024": {
+          "beta": 0.7327,
+          "erro_padrao": 0.5158,
+          "z": 1.421,
+          "p": 0.1553979642616798,
+          "OR": 2.0808,
+          "IC95": [
+            0.7572,
+            5.7179
+          ]
+        },
+        "ano_2025": {
+          "beta": 1.9646,
+          "erro_padrao": 0.5502,
+          "z": 3.571,
+          "p": 0.00035604070115924456,
+          "OR": 7.1323,
+          "IC95": [
+            2.4259,
+            20.9692
           ]
         },
         "d_esfera_Federal": {
-          "beta": 0.2727,
-          "erro_padrao": 0.1126,
-          "z": 2.422,
-          "p": 0.015430645459998617,
-          "OR": 1.3136,
+          "beta": 0.3538,
+          "erro_padrao": 0.2507,
+          "z": 1.411,
+          "p": 0.15826902581918434,
+          "OR": 1.4244,
           "IC95": [
-            1.0534,
-            1.638
+            0.8714,
+            2.3285
           ]
         },
         "d_esfera_Municipal": {
-          "beta": -0.3356,
-          "erro_padrao": 0.0994,
-          "z": -3.376,
-          "p": 0.0007341652942535585,
-          "OR": 0.7149,
+          "beta": -0.31,
+          "erro_padrao": 0.2232,
+          "z": -1.389,
+          "p": 0.164813684192903,
+          "OR": 0.7334,
           "IC95": [
-            0.5884,
-            0.8687
+            0.4736,
+            1.1359
           ]
         },
         "d_regiao_Nordeste": {
-          "beta": 0.2111,
-          "erro_padrao": 0.0746,
-          "z": 2.829,
-          "p": 0.004670936403619079,
-          "OR": 1.235,
+          "beta": 0.2001,
+          "erro_padrao": 0.2208,
+          "z": 0.906,
+          "p": 0.3649104501453835,
+          "OR": 1.2215,
           "IC95": [
-            1.067,
-            1.4295
+            0.7924,
+            1.883
           ]
         },
         "d_regiao_Norte": {
-          "beta": 0.2702,
-          "erro_padrao": 0.1071,
-          "z": 2.523,
-          "p": 0.01163436151208639,
-          "OR": 1.3103,
+          "beta": 0.1184,
+          "erro_padrao": 0.2231,
+          "z": 0.531,
+          "p": 0.5955546637693092,
+          "OR": 1.1257,
           "IC95": [
-            1.0622,
-            1.6163
+            0.727,
+            1.743
           ]
         },
         "d_regiao_Sudeste": {
-          "beta": -0.275,
-          "erro_padrao": 0.0759,
-          "z": -3.623,
-          "p": 0.00029083009633037733,
-          "OR": 0.7596,
+          "beta": -0.2771,
+          "erro_padrao": 0.1932,
+          "z": -1.434,
+          "p": 0.15158669859019985,
+          "OR": 0.758,
           "IC95": [
-            0.6546,
-            0.8814
+            0.519,
+            1.107
           ]
         },
         "d_regiao_Sul": {
-          "beta": -0.2541,
-          "erro_padrao": 0.0741,
-          "z": -3.43,
-          "p": 0.0006040319835292797,
-          "OR": 0.7756,
+          "beta": -0.2839,
+          "erro_padrao": 0.1912,
+          "z": -1.485,
+          "p": 0.1374888030735477,
+          "OR": 0.7528,
           "IC95": [
-            0.6708,
-            0.8968
+            0.5176,
+            1.095
           ]
         },
         "alto_centrado": {
-          "beta": 0.462,
-          "erro_padrao": 0.0546,
-          "z": 8.457,
-          "p": 2.735142671061916e-17,
-          "OR": 1.5873,
+          "beta": 0.5222,
+          "erro_padrao": 0.1521,
+          "z": 3.434,
+          "p": 0.0005950347780778695,
+          "OR": 1.6857,
           "IC95": [
-            1.4261,
-            1.7667
+            1.2512,
+            2.2711
           ]
         },
         "is_complexa_x_alto": {
-          "beta": -0.6203,
-          "erro_padrao": 0.2533,
-          "z": -2.449,
-          "p": 0.014320309272277053,
-          "OR": 0.5378,
+          "beta": -0.6568,
+          "erro_padrao": 0.2923,
+          "z": -2.247,
+          "p": 0.024662956535872138,
+          "OR": 0.5185,
           "IC95": [
-            0.3274,
-            0.8835
+            0.2924,
+            0.9196
           ]
         }
       },
-      "pseudo_r2": 0.1055,
-      "auc": 0.763
+      "pseudo_r2": 0.1257,
+      "auc": 0.7784
     },
     "modelo3_continuo_sensibilidade": {
       "params": {
         "const": {
-          "beta": -7.6771,
-          "erro_padrao": 0.2041,
-          "z": -37.608,
-          "p": 1.615204074564687e-309,
-          "OR": 0.0005,
+          "beta": -8.5063,
+          "erro_padrao": 0.6735,
+          "z": -12.63,
+          "p": 1.4343118469939375e-36,
+          "OR": 0.0002,
           "IC95": [
-            0.0003,
-            0.0007
+            0.0001,
+            0.0008
           ]
         },
         "is_complexa": {
-          "beta": 0.3551,
-          "erro_padrao": 0.1235,
-          "z": 2.874,
-          "p": 0.004049484444310452,
-          "OR": 1.4263,
+          "beta": 0.363,
+          "erro_padrao": 0.1364,
+          "z": 2.662,
+          "p": 0.007766870144346069,
+          "OR": 1.4376,
           "IC95": [
-            1.1196,
-            1.817
+            1.1005,
+            1.8781
           ]
         },
         "vigencia_log": {
-          "beta": 0.3958,
-          "erro_padrao": 0.0289,
-          "z": 13.674,
-          "p": 1.4482377772769618e-42,
-          "OR": 1.4855,
+          "beta": 0.3817,
+          "erro_padrao": 0.1037,
+          "z": 3.679,
+          "p": 0.00023391246114730198,
+          "OR": 1.4647,
           "IC95": [
-            1.4036,
-            1.5723
+            1.1952,
+            1.7949
           ]
         },
         "valor_log": {
-          "beta": 0.2498,
-          "erro_padrao": 0.0087,
-          "z": 28.598,
-          "p": 7.1400198979062675e-180,
-          "OR": 1.2838,
+          "beta": 0.2553,
+          "erro_padrao": 0.0238,
+          "z": 10.731,
+          "p": 7.2679206664785e-27,
+          "OR": 1.2908,
           "IC95": [
-            1.262,
-            1.306
+            1.232,
+            1.3524
+          ]
+        },
+        "ano_2022": {
+          "beta": 0.7424,
+          "erro_padrao": 0.5968,
+          "z": 1.244,
+          "p": 0.2134830959605788,
+          "OR": 2.101,
+          "IC95": [
+            0.6523,
+            6.7676
+          ]
+        },
+        "ano_2023": {
+          "beta": 0.8454,
+          "erro_padrao": 0.538,
+          "z": 1.571,
+          "p": 0.11607716887538609,
+          "OR": 2.329,
+          "IC95": [
+            0.8114,
+            6.6853
+          ]
+        },
+        "ano_2024": {
+          "beta": 0.8445,
+          "erro_padrao": 0.5194,
+          "z": 1.626,
+          "p": 0.10394133736621602,
+          "OR": 2.3268,
+          "IC95": [
+            0.8408,
+            6.4395
+          ]
+        },
+        "ano_2025": {
+          "beta": 2.0969,
+          "erro_padrao": 0.556,
+          "z": 3.771,
+          "p": 0.00016231207931750733,
+          "OR": 8.141,
+          "IC95": [
+            2.7378,
+            24.2079
           ]
         },
         "d_esfera_Federal": {
-          "beta": 0.282,
-          "erro_padrao": 0.1126,
-          "z": 2.505,
-          "p": 0.012248543104396459,
-          "OR": 1.3258,
+          "beta": 0.3664,
+          "erro_padrao": 0.2507,
+          "z": 1.461,
+          "p": 0.1439666371762569,
+          "OR": 1.4425,
           "IC95": [
-            1.0633,
-            1.6531
+            0.8824,
+            2.358
           ]
         },
         "d_esfera_Municipal": {
-          "beta": -0.3755,
-          "erro_padrao": 0.0992,
-          "z": -3.784,
-          "p": 0.00015426531761210158,
-          "OR": 0.6869,
+          "beta": -0.3543,
+          "erro_padrao": 0.2222,
+          "z": -1.595,
+          "p": 0.11077846635378356,
+          "OR": 0.7016,
           "IC95": [
-            0.5655,
-            0.8344
+            0.4539,
+            1.0845
           ]
         },
         "d_regiao_Nordeste": {
-          "beta": 0.1802,
-          "erro_padrao": 0.0745,
-          "z": 2.42,
-          "p": 0.015538392170200368,
-          "OR": 1.1975,
+          "beta": 0.1697,
+          "erro_padrao": 0.2217,
+          "z": 0.765,
+          "p": 0.44412032356723796,
+          "OR": 1.1849,
           "IC95": [
-            1.0348,
-            1.3857
+            0.7673,
+            1.8299
           ]
         },
         "d_regiao_Norte": {
-          "beta": 0.2054,
-          "erro_padrao": 0.1069,
-          "z": 1.922,
-          "p": 0.054549535089482924,
-          "OR": 1.2281,
+          "beta": 0.0504,
+          "erro_padrao": 0.2234,
+          "z": 0.226,
+          "p": 0.8214514700530897,
+          "OR": 1.0517,
           "IC95": [
-            0.996,
-            1.5142
+            0.6788,
+            1.6294
           ]
         },
         "d_regiao_Sudeste": {
-          "beta": -0.2934,
-          "erro_padrao": 0.0758,
-          "z": -3.87,
-          "p": 0.0001089037375272278,
-          "OR": 0.7457,
+          "beta": -0.2946,
+          "erro_padrao": 0.1912,
+          "z": -1.54,
+          "p": 0.12351736999309851,
+          "OR": 0.7449,
           "IC95": [
-            0.6427,
-            0.8652
+            0.512,
+            1.0836
           ]
         },
         "d_regiao_Sul": {
-          "beta": -0.3117,
-          "erro_padrao": 0.074,
-          "z": -4.212,
-          "p": 2.529893695335798e-05,
-          "OR": 0.7322,
+          "beta": -0.3488,
+          "erro_padrao": 0.1842,
+          "z": -1.894,
+          "p": 0.05826311553489204,
+          "OR": 0.7055,
           "IC95": [
-            0.6333,
-            0.8465
+            0.4917,
+            1.0123
           ]
         },
         "is_complexa_x_maturidade": {
-          "beta": -0.0668,
-          "erro_padrao": 0.0407,
-          "z": -1.64,
-          "p": 0.10098760679861862,
-          "OR": 0.9354,
+          "beta": -0.0934,
+          "erro_padrao": 0.046,
+          "z": -2.03,
+          "p": 0.04238316044316781,
+          "OR": 0.9108,
           "IC95": [
-            0.8636,
-            1.0131
+            0.8322,
+            0.9968
           ]
         }
       },
-      "pseudo_r2": 0.1016
+      "pseudo_r2": 0.1211
     },
     "lr_tests": {
       "m1_m2": {
-        "chi2": 118.25,
+        "chi2": 123.68,
         "df": 2,
         "p": 0.0
       },
       "m2_m3": {
-        "chi2": 162.3,
+        "chi2": 166.73,
         "df": 6,
         "p": 0.0
       }
     },
     "iptw_att": {
-      "att_pp": 1.668,
+      "att_pp": 1.503,
       "ic95_pp": [
-        0.342,
-        3.1
+        0.142,
+        3.083
       ],
       "n_boot": 500
     },
     "hipoteses": {
-      "H1": "Compras complexas estao associadas a maior odds de eventos adversos (Modelo 1).",
-      "H2": "Maior vigencia esta associada a maior odds de eventos adversos (exposicao cumulativa).",
-      "H3": "Maior valor esta associado a maior odds de eventos adversos.",
-      "H4": "O efeito da complexidade e atenuado em orgaos de maior capacidade (interacao)."
+      "H1": "A marcacao tematica por termos de inovacao, tecnologia e sustentabilidade esta associada a maior odds de alteracoes contratuais registradas (Modelo 1).",
+      "H2": "Maior vigencia planejada esta associada a maior odds de alteracoes contratuais registradas; a leitura de exposicao cumulativa e interpretativa.",
+      "H3": "Maior valor esta associado a maior odds de alteracoes contratuais registradas; monitoramento e favoritismo sao mecanismos concorrentes.",
+      "H4": "O efeito da marcacao tematica e moderado pelo volume contratado anterior; a associacao se atenua e se inverte em unidades de maior volume."
     }
   },
   "artigo2_modelo": {

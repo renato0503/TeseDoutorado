@@ -1,0 +1,55 @@
+{
+  "sha256_amostra": "05db8fd48f512592039f792bd395075961b85e3111ca5e5fb461e93b0017026a",
+  "sem_topo_valor": {
+    "p99_valor": 3792119.5940000108,
+    "n": 68709,
+    "eventos": 1818,
+    "or": 1.674259342785135,
+    "ic95_agrupado": [
+      1.2622372298914908,
+      2.220774574320144
+    ],
+    "p": 0.0003491682399878194,
+    "probabilidades_padronizadas": [
+      0.02607318328280252,
+      0.041944096446871956
+    ]
+  },
+  "ponderacao": {
+    "n": 73354,
+    "marcados": 1187,
+    "diferencas_padronizadas": {
+      "vigencia_log": {
+        "antes": 0.484127337138058,
+        "depois": -0.03272667672291943
+      },
+      "valor_log": {
+        "antes": 0.5786215174753808,
+        "depois": -0.006762634870302921
+      }
+    },
+    "marcados_fora_p01_p99_comparacao": 60,
+    "n_efetivo_comparacao": 32856.03612854499
+  },
+  "regressao_textual_teste_temporal": {
+    "textos_com_semelhanca": 121,
+    "sem_textos_semelhantes": {
+      "n": 37192,
+      "eventos": 1110,
+      "auc": 0.7746281617796501,
+      "ap": 0.1069728883828026
+    },
+    "unidades_presentes_no_treino": {
+      "n": 20340,
+      "eventos": 587,
+      "auc": 0.8546679257139127,
+      "ap": 0.15422109733902048
+    },
+    "unidades_ausentes_do_treino": {
+      "n": 16973,
+      "eventos": 525,
+      "auc": 0.6580090791180285,
+      "ap": 0.06650166518679244
+    }
+  }
+}

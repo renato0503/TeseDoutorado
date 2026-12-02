@@ -1,608 +1,594 @@
-﻿<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Artigo tecnológico: Copiloto Algorítmico XAI</title>
-    <base href="./">
-    <link rel="stylesheet" href="../../../css/style_academico.css">
-    <style>
-        .shap-bar-container { margin: 0.3cm 0; }
-        .shap-bar-row { display: flex; align-items: center; margin-bottom: 4px; font-size: 10pt; }
-        .shap-bar-label { width: 200px; text-align: right; padding-right: 8px; font-weight: 500; }
-        .shap-bar-track { flex: 1; height: 18px; background: #f0f0f0; border-radius: 3px; overflow: hidden; }
-        .shap-bar-fill { height: 100%; border-radius: 3px; }
-        .shap-bar-value { width: 65px; padding-left: 8px; font-size: 9pt; color: #555; }
-        .figure-caption { text-indent: 0 !important; margin: 0.2cm 0 0 0; font-size: 10pt; }
-        .figure-note { text-indent: 0 !important; font-size: 10pt; margin-top: 0.05cm; margin-bottom: 0.3cm; line-height: 1.2; }
-        .table-note { text-indent: 0 !important; font-size: 10pt; margin-top: 0.1cm; margin-bottom: 0.3cm; line-height: 1.2; }
-        .ref-entry { text-indent: -1.27cm; padding-left: 1.27cm; margin: 0 0 0.3cm 0; text-align: justify; font-size: 11pt; }
-        h3 { font-size: 12pt; font-weight: normal; margin: 0.6cm 0 0.3cm 0; text-transform: uppercase; }
-        h4 { font-size: 12pt; font-weight: normal; margin: 0.4cm 0 0.2cm 0; }
-        h5 { font-size: 12pt; font-weight: normal; font-style: italic; margin: 0.4cm 0 0.2cm 0; }
-        .design-principle { background:#f8f9fa; border-left:4px solid #007aff; padding:12px 16px; margin:8px 0; font-size:11pt; text-align:justify; }
-        .appendix { page-break-before: always; }
-        .appendix h1 { font-size: 14pt; font-weight: bold; text-align: center; margin: 0 0 0.6cm 0; text-transform: uppercase; page-break-after: avoid; }
-        .appendix h2 { font-size: 12pt; font-weight: bold; margin: 0.8cm 0 0.3cm 0; page-break-after: avoid; }
-        .appendix h3 { font-size: 12pt; font-weight: bold; margin: 0.6cm 0 0.3cm 0; page-break-after: avoid; }
-        .appendix p { text-indent: 1.27cm; margin: 0 0 0.3cm 0; text-align: justify; font-size: 12pt; line-height: 2; }
-        .appendix ul, .appendix ol { margin: 0.3cm 0 0.3cm 1cm; padding-left: 0.5cm; }
-        .appendix li { margin-bottom: 0.2cm; text-align: justify; }
-        .appendix table { width: 100%; border-collapse: collapse; margin: 0.5cm 0; font-size: 10pt; line-height: 1.2; page-break-inside: avoid; }
-        .appendix th { border-top: 1px solid black; border-bottom: 1px solid black; padding: 6px 8px; font-weight: bold; text-align: center; background-color: #f5f5f5; }
-        .appendix td { padding: 5px 8px; text-align: center; border-bottom: 0.5px solid #ddd; }
-        .appendix td.left { text-align: left; }
-        .appendix .table-note { text-indent: 0; font-size: 9pt; margin-top: 0.15cm; margin-bottom: 0.3cm; line-height: 1.3; }
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DESENVOLVIMENTO DE UM COPILOTO ALGORÍTMICO BASEADO EM INTELIGÊNCIA ARTIFICIAL EXPLICÁVEL PARA APOIO À DECISÃO EM COMPRAS PÚBLICAS COMPLEXAS</title>
+<link href="../../../css/style_academico.css" rel="stylesheet"/>
+<style>
+        .capa-content, .folha-rosto-content, .folha-aprovacao-content {
+            font-size: 12pt;
+        }
+        .capa-content {
+            text-align: center;
+            padding-top: 3cm;
+        }
+        .capa-content h1 {
+            font-size: 16pt;
+            font-weight: bold;
+            margin: 2cm 0;
+            line-height: 1.4;
+        }
+        .capa-content p {
+            text-indent: 0 !important;
+            margin: 0.5cm 0;
+            text-align: center;
+        }
+        .autor {
+            font-weight: bold;
+            margin-top: 2cm !important;
+            margin-bottom: 1cm !important;
+        }
+        .folha-rosto-content {
+            padding-top: 2cm;
+        }
+        .folha-rosto-content p {
+            text-indent: 0 !important;
+        }
+        .folha-rosto-content .descricao {
+            text-align: justify;
+            margin-top: 3cm;
+            margin-left: 4cm;
+            margin-right: 0;
+        }
+        .folha-rosto-content .local-data {
+            margin-top: 2cm;
+        }
+        .folha-aprovacao-content {
+            text-align: center;
+            padding-top: 2cm;
+        }
+        .folha-aprovacao-content p {
+            text-indent: 0 !important;
+        }
+        .folha-aprovacao-content .assinatura {
+            margin-top: 2.5cm;
+            border-top: 1px solid #000;
+            width: 250px;
+            display: inline-block;
+            padding-top: 0.3cm;
+            font-size: 10pt;
+        }
+        .abstract-box {
+            font-size: 12pt !important;
+            line-height: 1.3 !important;
+            text-align: justify;
+        }
+        .abstract-box h2 {
+            font-size: 12pt;
+            font-weight: bold;
+            text-align: center;
+            margin: 0.4cm 0 0.3cm 0;
+        }
+        .abstract-box p {
+            text-indent: 0 !important;
+            margin: 0 0 0.2cm 0 !important;
+            line-height: 1.3 !important;
+        }
+        .abstract-box p strong {
+            line-height: 1.3;
+        }
+        .sumario-box {
+            columns: 1;
+        }
+        .indice-item {
+            margin: 0.15cm 0;
+            text-indent: 0 !important;
+            font-size: 12pt;
+        }
+        .indice-nivel1 {
+            font-weight: bold;
+        }
+        .indice-nivel2 {
+            margin-left: 1cm;
+        }
+        .indice-nivel3 {
+            margin-left: 2cm;
+            font-size: 11pt;
+        }
+        h3 {
+            font-size: 12pt;
+            font-weight: bold;
+            margin: 0.6cm 0 0.3cm 0;
+        }
+        h4 {
+            font-size: 11pt;
+            font-weight: bold;
+            margin: 0.4cm 0 0.2cm 0;
+        }
+        .ref-entry {
+            text-indent: -1.27cm;
+            padding-left: 1.27cm;
+            margin: 0 0 0.3cm 0;
+            text-align: justify;
+            font-size: 11pt;
+        }
+        .table-note, .figure-note {
+            text-indent: 0 !important;
+            font-size: 10pt;
+            margin-top: 0.1cm;
+            margin-bottom: 0.3cm;
+            line-height: 1.2;
+        }
+        .figure-container {
+            margin: 0.5cm 0;
+            text-align: center;
+        }
+        .figure-container img {
+            max-width: 95%;
+            height: auto;
+        }
+        .figure-caption {
+            text-indent: 0 !important;
+            margin: 0.2cm 0 0 0;
+            font-size: 10pt;
+        }
+        .capitulo-header {
+            background: #1a1a2e;
+            color: white;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        .capitulo-header h2 {
+            color: white;
+            margin: 0 0 6px 0;
+        }
+        .capitulo-header p {
+            color: rgba(255,255,255,0.7);
+            margin: 0;
+            font-size: 10pt;
+        }
+        .shap-bar-container {
+            margin: 0.3cm 0;
+        }
+        .shap-bar-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 4px;
+            font-size: 10pt;
+        }
+        .shap-bar-label {
+            width: 200px;
+            text-align: right;
+            padding-right: 8px;
+            font-weight: 500;
+        }
+        .shap-bar-track {
+            flex: 1;
+            height: 18px;
+            background: #f0f0f0;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .shap-bar-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+        .shap-bar-value {
+            width: 65px;
+            padding-left: 8px;
+            font-size: 9pt;
+            color: #555;
+        }
+        .design-principle {
+            background:#f8f9fa;
+            border-left:4px solid #007aff;
+            padding:12px 16px;
+            margin:8px 0;
+            font-size:11pt;
+            text-align:justify;
+        }
+        .no-break {
+            page-break-inside: avoid;
+        }
+        .appendix-section {
+            border-left: 4px solid #1a1a2e;
+            padding: 15px 20px;
+            margin: 12px 0;
+            background: #f9f9fb;
+        }
+        .highlight-box {
+            background: #fff8e1;
+            border-left: 4px solid #f59e0b;
+            padding: 12px 16px;
+            margin: 12px 0;
+            font-size: 10.5pt;
+            line-height: 1.5;
+        }
+        table.dataframe {
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 10pt;
+            width: 100%;
+        }
+        table.dataframe th {
+            background: #1a1a2e;
+            color: white;
+            padding: 8px;
+            border: 1px solid #333;
+        }
+        table.dataframe td {
+            padding: 6px 8px;
+            border: 1px solid #ccc;
+        }
+        table.dataframe td.left {
+            text-align: left;
+        }
+        .paper-title {
+            font-size: 14pt;
+            font-weight: bold;
+            text-align: center;
+            margin: 1.5cm 0 0.5cm 0;
+            line-height: 1.3;
+        }
+        .author-info {
+            text-align: center;
+            margin-bottom: 0.6cm;
+            font-size: 12pt;
+        }
+        .svg-figure {
+            max-width: 100%;
+            height: auto;
+        }
+        .page-break {
+            page-break-before: always;
+        }
+        .artigo-wrapper .paper-page {
+            margin: 0;
+            padding: 0;
+        }
+    .chapter-label { text-align:center; font-size:11pt; letter-spacing:1px; color:#666; text-transform:uppercase; margin:0.2cm 0 0.1cm 0; }
+    .lista-cap { font-weight:bold; margin-top:0.35cm; }
+    .lista-item { text-indent:0 !important; margin:0.12cm 0; font-size:11pt; }
+    .sum-page { float: right; }
+    @media print {
+        .paper-page.flow { page-break-inside: auto !important; page-break-after: auto !important; }
+        .paper-page.front { page-break-inside: avoid !important; page-break-after: always !important; }
+        .page-footer { display: none !important; }
+    }
     </style>
-</head>
-<body>
-    <div class="control-panel no-print">
-        <button onclick="window.print()" class="btn-print">Imprimir / Salvar PDF</button>
-        <button onclick="exportarDocx()" class="btn-docx">Baixar DOCX</button>
-    </div>
-
-    <section class="paper-page">
-        <div class="page-content">
-            <h1 class="paper-title">DESENVOLVIMENTO DE UM COPILOTO ALGORÍTMICO BASEADO EM INTELIGÊNCIA ARTIFICIAL EXPLICÁVEL PARA APOIO À DECISÃO EM COMPRAS PÚBLICAS COMPLEXAS</h1>
-            <p class="author-info"><strong>Renato de Oliveira Rosa</strong><br>
-            <span style="font-size: 10pt; color: #555;">Fucape Business School &middot; Doutorado em Administração e Contabilidade<br>E-mail: gestor.renatorosa@gmail.com</span></p>
-
-            <div class="abstract-box">
-                <h2>RESUMO</h2>
-                <p>O déficit técnico das unidades compradoras brasileiras e a assimetria informacional nas contratações públicas de inovação geram editais deficientes e expõem o erário a riscos contratuais. Este artigo tecnológico apresenta o Copiloto Algorítmico, um artefato de software baseado em Inteligência Artificial Explicável (XAI) para auditoria ex-ante de minutas de editais de compras complexas. Desenvolvido sob o paradigma Design Science Research (DSR), o sistema integra Isolation Forest para detecção de padrões textuais atípicos e Random Forest para estimação de risco, treinado sobre 100.000 contratos do PNCP e 32 variáveis, atingindo AUC-ROC de 95,59%, F1-Score de 48,59% e Brier de 0,0148 após calibração isotônica. A ferramenta combina atribuição SHAP com contrafactuais normativos para oferecer trilha de auditoria compreensível, em conformidade com a Lei 14.133/2021 e a LGPD. O artefato está disponível como aplicação web de código aberto, o que favorece a auditoria independente e a adoção por órgãos públicos; a avaliação com especialistas é planejada como etapa de validação do artefato.</p>
-                <p><strong>Palavras-chave:</strong> Inteligência Artificial Explicável; Design Science Research; Compras Públicas Complexas; Governança Algorítmica.</p>
+<link href="../../formatacao_fucape.css" rel="stylesheet"/>
+</head><body class="tese-fucape"><section class="paper-page flow"><div class="page-content">
+<div class="page-content">
+<p class="chapter-label">Capítulo 4: Artigo 2</p>
+<h1 class="paper-title" id="artigo-2">DESENVOLVIMENTO DE UM COPILOTO ALGORÍTMICO BASEADO EM INTELIGÊNCIA ARTIFICIAL EXPLICÁVEL PARA APOIO À DECISÃO EM COMPRAS PÚBLICAS COMPLEXAS</h1>
+<p class="author-info"><strong>Renato de Oliveira Rosa</strong><br/>
+<span style="font-size: 10pt; color: #555;">Fucape Business School · Doutorado Profissional em Ciências Contábeis e Administração<br/>E-mail: gestor.renatorosa@gmail.com</span></p>
+<div class="abstract-box">
+<h2>RESUMO</h2>
+<p>O PubliCopilot foi desenvolvido com Design Science Research para apoiar a triagem de minutas. O artefato combina uma lista de verificação documental, detecção de padrões textuais atípicos, estimativa de risco e explicações locais. A esse respeito, os experimentos retrospectivos usam descrições contratuais do PNCP e um desfecho composto por alterações registradas. A demonstração documental examina o comportamento do sistema com entradas ilustrativas. O estudo de campo com servidores das instituições usuárias é proposto para avaliar compreensão, utilidade e qualidade da revisão.</p>
+<p><strong>Palavras-chave:</strong> Inteligência Artificial Explicável; Design Science Research; Compras Públicas Complexas; Governança Algorítmica.</p>
+</div>
+<div class="abstract-box" lang="en">
+<h2>ABSTRACT</h2>
+<p>PubliCopilot was developed using Design Science Research to support draft-notice screening. It combines a document checklist, detection of unusual textual patterns, risk estimation and local explanations. The retrospective experiments use procurement descriptions from Brazil’s National Public Procurement Portal and a composite outcome of recorded contract changes. Documentary demonstrations examine the system’s behavior on illustrative inputs. A field study with public servants at institutions using the tool is proposed to assess comprehension, usefulness and review quality.</p>
+<p><strong>Keywords:</strong> Explainable AI; Design Science Research; Complex Public Procurement; Algorithmic Governance.</p>
+</div>
+</div></div></section><section class="paper-page flow"><div class="page-content"><h2>1 INTRODUÇÃO</h2>
+<p>Conforme evidenciado por estudo prévio sobre as contratações registradas no Portal Nacional de Contratações Públicas (PNCP), a marcação temática por termos de inovação, tecnologia e sustentabilidade está associada a maior <em>odds</em> de alterações contratuais registradas quando controlados ano, vigência e valor (OR = 1,50; IC 95% [1,13; 1,99]). A incapacidade técnica de grande parte das unidades compradoras em fazer frente a um mercado fornecedor concentrado (Gini = 0,982) pode contribuir para editais deficientes, aditivos excessivos e ineficiência do gasto público. O diagnóstico revelou ainda que a vigência planejada está associada a maior odds de alterações contratuais (OR = 1,452) e que esse efeito é atenuado e invertido em órgãos de maior volume de compras (interação OR = 0,519), sugerindo que a assimetria informacional e a fragilidade institucional: e não a omissão comportamental dos gestores: são as principais vulnerabilidades do sistema de compras públicas brasileiro.</p>
+<p>Se o gargalo reside na assimetria de conhecimento, a equalização de forças exige a implantação de mecanismos de suporte à decisão baseados em conhecimento. Entretanto, o setor público brasileiro impõe uma severa restrição arquitetural à adoção de tecnologias emergentes de aprendizado de máquina e inteligência artificial: a exigência inegociável de transparência, motivação e prestação de contas. Modelos preditivos contemporâneos, como Redes Neurais Profundas e Florestas Aleatórias, operam sob o paradigma de caixa-preta, no qual nem mesmo seus desenvolvedores conseguem delinear exatamente a cadeia causal que levou o algoritmo a uma determinada conclusão (Doshi-Velez &amp; Kim, 2017). Esta opacidade é frontalmente incompatível com o Art. 5º da Lei 14.133/2021 (princípio da motivação), com o Art. 20 da Lei Geral de Proteção de Dados (direito à explicação sobre decisões automatizadas) e com os Arts. 20 e 22 da Lei de Introdução às Normas do Direito Brasileiro (LINDB), que vedam a responsabilização de gestores com base em valores jurídicos abstratos sem consideração das circunstâncias práticas e das consequências administrativas da decisão.</p>
+<p>Diante desse impasse entre a urgência pela adoção de tecnologias de redução de assimetria e o imperativo legal de <em>responsabilização</em>, este artigo tecnológico tem por objetivo descrever o processo de concepção, engenharia e validação de um artefato de software denominado Copiloto Algorítmico. Mais do que um preditor de alterações contratuais em editais, a ferramenta foi concebida sob o paradigma da Inteligência Artificial Explicável (Explainable AI, XAI), sendo desenhada nativamente para oferecer suporte à auditoria de minutas de editais de inovação e apresentar justificativas interpretáveis para cada alerta gerado. A contribuição central do artefato reside na demonstração de que é tecnicamente viável implementar aprendizado de máquina avançado no setor público brasileiro preservando integralmente a transparência e a autonomia decisória do gestor, mediante a combinação de atribuição de importância (SHAP) e análise de sensibilidade (simulação de cenários) como mecanismo pragmático de XAI.</p>
+<p>O artefato foi implantado como aplicação web servida integralmente no Firebase (Hosting + Cloud Functions + Firestore + Authentication), com código-fonte integralmente disponível em repositório aberto no GitHub sob licença MIT. O desenvolvimento seguiu os seis passos do método Design Science Research (Peffers et al., 2007), abrangendo da identificação do problema à comunicação dos resultados. <strong>A Figura 1</strong> ilustra a linha do tempo do desenvolvimento DSR, mostrando como as iterações I0–I4 se distribuíram entre maio e julho de 2026, com marcos em protótipos HTML, rotinas isoladas, MVP Firebase, correção de tautologia (I3) e integração final IF-RF (I4).</p>
+<figure id="4-figuras-1" style="text-align:center; margin: 0.6cm 0;"><figcaption class="figure-caption">Figura 1 – Etapas de desenvolvimento do PubliCopilot</figcaption>
+<svg aria-labelledby="projeto-title" class="academic-diagram" role="img" viewbox="0 0 760 372" xmlns="http://www.w3.org/2000/svg"><title id="projeto-title">Etapas de desenvolvimento</title><defs><marker id="projeto-arrow" markerheight="7" markerwidth="7" orient="auto" refx="7" refy="4" viewbox="0 0 8 8"><path d="M0 0 L8 4 L0 8 Z" fill="#4b535a"></path></marker></defs><line stroke="#4b535a" stroke-width="1.35" x1="105" x2="105" y1="34" y2="337"></line><circle cx="105" cy="36" fill="#324b5b" r="4"></circle><text fill="#202428" font-weight="400" text-anchor="end" x="89" y="41">Mai. 2026</text><text fill="#202428" font-weight="400" text-anchor="start" x="129" y="41">I0   Protótipos HTML</text><circle cx="105" cy="95" fill="#324b5b" r="4"></circle><text fill="#202428" font-weight="400" text-anchor="end" x="89" y="100">Jun. 2026</text><text fill="#202428" font-weight="400" text-anchor="start" x="129" y="100">I1   Modelos em rotinas</text><circle cx="105" cy="154" fill="#324b5b" r="4"></circle><text fill="#202428" font-weight="400" text-anchor="end" x="89" y="159">Jun. 2026</text><text fill="#202428" font-weight="400" text-anchor="start" x="129" y="159">I2   Interface e regras textuais</text><circle cx="105" cy="213" fill="#324b5b" r="4"></circle><text fill="#202428" font-weight="400" text-anchor="end" x="89" y="218">Jul. 2026</text><text fill="#202428" font-weight="400" text-anchor="start" x="129" y="218">I3   Treino com alvo sintético</text><circle cx="105" cy="272" fill="#324b5b" r="4"></circle><text fill="#202428" font-weight="400" text-anchor="end" x="89" y="277">Jul. 2026</text><text fill="#202428" font-weight="400" text-anchor="start" x="129" y="277">I4   Uso de alterações contratuais registradas</text><circle cx="105" cy="331" fill="#324b5b" r="4"></circle><text fill="#202428" font-weight="400" text-anchor="end" x="89" y="336">Nov. 2026</text><text fill="#202428" font-weight="400" text-anchor="start" x="129" y="336">I5   Definição do desfecho e calibração</text></svg>
+<p class="figure-note visual-source">Fonte: Elaboração própria (2026).</p></figure>
+</div></section><section class="paper-page flow"><div class="page-content"><h2>2 METODOLOGIA DE DESENVOLVIMENTO</h2>
+<h3>2.1 Paradigma Design Science Research</h3>
+<p>A construção do Copiloto Algorítmico obedeceu à epistemologia pragmática da Design Science Research (DSR). Diferentemente das pesquisas tradicionais voltadas à explicação de fenômenos, a DSR foca na criação de artefatos utilitários que resolvem problemas relevantes para a sociedade (Hevner et al., 2004). O desenvolvimento seguiu os seis passos propostos por Peffers et al. (2007), adaptados ao contexto das compras públicas brasileiras:</p>
+<ul>
+<li><strong>Identificação do problema.</strong> A análise do PNCP identificou associações entre o conteúdo dos objetos e registros de alterações contratuais. A revisão de minutas foi escolhida como ponto de intervenção para investigar o valor de alertas e explicações.</li>
+<li><strong>Definição dos Objetivos:</strong> construção de ferramenta de suporte capaz de analisar minutas de editais e apontar riscos antes da publicação, de forma fundamentada em teoria econômica (custos de transação, teoria da agência) e em conformidade com o arcabouço jurídico brasileiro (Lei 14.133/2021, LGPD, LINDB).</li>
+<li><strong>Design e Desenvolvimento:</strong> arquitetura modular em Python integrando Processamento de Linguagem Natural (TF-IDF de 500 termos para o Isolation Forest e 4.000 termos para o risco textual), Isolation Forest (100 árvores, <em>contamination</em> = 0,1), Random Forest Classifier (120 árvores, 32 variáveis, com escore IF, interações multiplicativas e perfil histórico do órgão) e SHAP TreeExplainer para atribuição de importância.</li>
+<li><strong>Demonstração:</strong> aplicação sobre <em>corpus</em> de teste de 20.000 contratos (20% como amostra de teste estratificada), com exemplos carregáveis no aplicativo (Edital de TI, Contrato de inovação) e interface com campos para valor estimado e vigência prevista.</li>
+<li><strong>Avaliação:</strong> métricas de desempenho contra 5 modelos de referência (<em>Modelo ingênuo</em>, Regressão Logística simples e multivariada, Árvore de Decisão e Random Forest), documentação da contribuição marginal de cada variável via SHAP e análise de sensibilidade.</li>
+<li><strong>Comunicação:</strong> disseminação por meio do presente artigo tecnológico, repositório aberto (GitHub, licença MIT), <em>implantação</em> no Firebase e documentação técnica completa.</li>
+</ul>
+<h3>2.2 Fundamentação em XAI: o Imperativo da Explicabilidade no Setor Público</h3>
+<p>O dilema entre a sofisticação preditiva dos modelos contemporâneos de aprendizado de máquina e a exigência legal de transparência constitui o principal obstáculo à adoção de IA no setor público. Modelos de alto desempenho (Random Forest, XGBoost, Redes Neurais) são inerentemente opacos: produzem predições precisas, mas não oferecem justificativas compreensíveis para suas decisões. Este paradigma de caixa-preta é incompatível com o ordenamento jurídico brasileiro, que exige motivação expressa dos atos administrativos (Art. 5º da Lei 14.133/2021), garantia de contraditório e ampla defesa (Art. 5º, LV, da Constituição Federal) e direito à revisão de decisões automatizadas (Art. 20 da LGPD).</p>
+<p>A literatura recente amplia o diagnóstico. Hillo, Vento e Erkkilä (2025) comparam as percepções de legitimidade de decisões automatizadas entre administradores públicos e cidadãos; Cordella e Gualdi (2026) argumentam que sistemas de IA podem cristalizar definições contingentes de valor público em infraestruturas resistentes à revisão democrática; e Anastasopoulos (2026) sustenta que transferir discricionariedade para algoritmos ameaça valores democráticos como responsabilização, equidade e consideração individual.</p>
+<p>Para contornar esse bloqueio, o Copiloto foi projetado incorporando técnicas de Inteligência Artificial Explicável (XAI) de caráter Normativamente Ancorado. A literatura de XAI tem se expandido rapidamente, consolidando taxonomias de métodos de explicabilidade (Barredo Arrieta et al., 2020; Guidotti et al., 2018) e propondo abordagens específicas para contextos de alto risco decisório (Rudin, 2019). O método SHAP (SHapley Additive exPlanations), baseado na teoria dos Jogos Cooperativos de Shapley (Lundberg &amp; Lee, 2017), calcula a contribuição estatística de cada variável para o escore de risco final, permitindo que o sistema responda à pergunta: "Quais características deste edital mais contribuíram para o nível de risco estimado?" Adadi e Berrada (2018) oferecem uma survey abrangente das técnicas de XAI, classificando-as em métodos intrínsecos e pós-hoc, categoria na qual o SHAP se insere. É necessário, contudo, distinguir a explicabilidade algorítmica da motivação jurídica: o SHAP fornece a causalidade estatística (o "porquê" matemático do alerta), servindo de subsídio técnico, enquanto cabe exclusivamente ao gestor público, em exercício de sua discricionariedade técnica, traduzir esse alerta em motivação jurídica formal, associando-o aos dispositivos legais pertinentes.</p>
+<p>Complementarmente, o Copiloto implementa a explicabilidade contrafactual jurídica baseada na abordagem simulação de cenários inspirada em Wachter et al. (2017). Para cada variável de alto impacto, o sistema simula cenários alternativos de mitigação sugerindo conformidade normativa: em vez de apenas relatar a redução numérica do risco (ex: risco cai de 89% para 41%), o sistema traduz a mudança em termos normativos, apontando que a adequação da vigência ou do valor orçamentário atende ao princípio da eficiência (Art. 5º da Lei 14.133/2021) e ao planejamento contratual. O sistema é implementado com um dicionário de <em>modelos</em> jurídicos (<code>counterfactual_templates.json</code>) que mapeia cada variável a dispositivos legais específicos: <code>vigencia_log</code> remete ao Art. 5º, VI e Art. 133 (planejamento e cronograma); <code>valor_log</code> ao princípio da eficiência e razoabilidade; <code>tipo_encoded</code> à adequação do instrumento contratual; <code>uf_encoded</code> ao respeito à isonomia e competitividade (Art. 54); e as variáveis de anomalia textual ao dever de saneamento de cláusulas atípicas. A combinação dessas duas técnicas, atribuição aditiva e contrafactuais normativos, oferece ao gestor público uma trilha de auditoria suficiente para fundamentar os motivos de fato do ato administrativo, em plena sintonia com as exigências da Lei 14.133/2021, da LGPD (Art. 20) e da LINDB (Arts. 20 e 22), sem violar a propriedade intelectual do modelo.</p>
+<p>A decisão de projetar o Copiloto sobre atribuição aditiva e contrafactuais, e não sobre outras famílias de XAI, ancora-se em consensos recentes do campo. Miller (2019) demonstra, a partir das ciências sociais cognitivas, que explicações efetivas são contrastivas e seletivas: propriedades que os contrafactuais normativos incorporam ao apresentar o cenário alternativo de mitigação ao lado da predição original. Gilpin et al. (2018) distinguem explicar de interpretar, advertindo que atribuições locais podem induzir a leituras causais equivocadas; o Copiloto responde a essa advertência ao enquadrar o SHAP como subsídio técnico: e não como causa formal: da decisão administrativa. Mittelstadt, Russell e Wachter (2019) sistematizam a taxonomia das explicações em IA, diferenciando explicações baseadas em modelos, em exemplos e em contrafactuais, e argumentam que diferentes públicos exigem diferentes formatos explicativos: distinção central para o uso público do artefato, cujos destinatários incluem gestores, órgãos de controle e sociedade. Bhatt et al. (2021) acrescentam que a incerteza das predições deve ser comunicada como forma complementar de transparência, princípio adotado na interface do módulo de avaliação ao exibir o intervalo de confiança associado ao risco estimado. O programa XAI da DARPA (Gunning &amp; Aha, 2019) e a perspectiva histórica de Confalonieri et al. (2020) situam esse conjunto de técnicas em uma trajetória consolidada de pesquisa aplicada a contextos de alto risco decisório, no qual o setor público figura como domínio de maior exigência.</p>
+<h3>2.3 Operacionalização dos Construtos Teóricos</h3>
+<p>A <strong>Tabela 1</strong> apresenta o mapeamento detalhado entre os construtos teóricos que fundamentam a pesquisa e sua respectiva operacionalização no código-fonte do artefato. Cada decisão arquitetural e cada variável do modelo correspondem a um conceito da literatura de custos de transação, teoria da agência, organização industrial ou direito administrativo. Este mapeamento explícito atende ao critério de rigor da DSR (Hevner et al., 2004), assegurando que o artefato não seja uma construção puramente empírica, mas uma materialização de teoria testável (Gregor &amp; Hevner, 2013).</p>
+<table class="dataframe" id="4-tabelas-1"><caption>Tabela 1 – Operacionalização dos construtos teóricos no copiloto algorítmico</caption>
+<thead>
+<tr><th>Construto Teórico</th><th>Autor</th><th>Operacionalização no código</th><th>Evidência empírica</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Custo de transação ex-ante e especificidade de ativos</td>
+<td>Williamson (1985)</td>
+<td>Variável <code>vigencia_log</code>: a duração contratual como proxy da complexidade da transação. Contratos mais longos permitem diluir custos fixos de planejamento e investir em ativos específicos.</td>
+<td>Peso SHAP 4,76% (após correção do alvo)</td>
+</tr>
+<tr>
+<td>Assimetria informacional e racionalidade limitada</td>
+<td>Akerlof (1970); Williamson (1985)</td>
+<td>Variáveis <code>complexidade_lexica</code> e <code>objeto_palavras</code>: a densidade e extensão do texto do objeto como indicadores do grau de assimetria informacional entre comprador e fornecedor.</td>
+<td>Peso SHAP combinado de 2,96% (<code>complexidade_lexica</code> 1,70% + <code>objeto_palavras</code> 1,26%); <code>risco_textual</code> 18,85%</td>
+</tr>
+<tr>
+<td>Risco moral ex-post e monitoramento</td>
+<td>Jensen &amp; Meckling (1976)</td>
+<td>Variável <code>score_tecnico</code>: contagem de termos técnicos no objeto como proxy da capacidade de monitoramento contratual. Módulo de detecção de lacunas: 16 padrões de expressão regular que identificam cláusulas de proteção ausentes (garantia, SLA, confidencialidade).</td>
+<td>Peso SHAP 0,03%; 16 cláusulas monitoradas em conformidade com a Lei 14.133/2021</td>
+</tr>
+<tr>
+<td>Padrões textuais atípicos e interações IF-valor/vigência</td>
+<td>Liu, Ting &amp; Zhou (2008)</td>
+<td>Isolation Forest sobre matriz TF-IDF de 15.000 objetos do PNCP. O escore de anomalia (<code>if_anomaly_score</code>), a flag (<code>if_is_anomaly</code>) e as interações multiplicativas (<code>interacao_if_valor</code>, <code>interacao_if_vigencia</code>) são incorporados como variáveis do Random Forest.</td>
+<td>Contribuição combinada de 10,93% (SHAP: IF 1,81% + IF_is 0,07% + inter_IF_valor 3,65% + inter_IF_vigencia 5,40%)</td>
+</tr>
+<tr>
+<td>Capacidade institucional e histórico de eventos</td>
+<td>Williamson (1985); Jensen &amp; Meckling (1976)</td>
+<td>Variáveis <code>orgao_eventos_prior</code>, <code>orgao_n_log</code>, <code>orgao_valor_medio_prior</code> e <code>valor_vs_orgao_log</code>: perfil histórico do órgão calculado somente com contratos anteriores ao contrato analisado.</td>
+<td>Bloco de órgão com 30,19% do SHAP; <code>orgao_eventos_prior</code> isolado com 22,39%</td>
+</tr>
+<tr>
+<td><em>Responsabilização</em> estatal e transparência algorítmica</td>
+<td>Wachter et al. (2017); Lei 14.133/2021; LGPD</td>
+<td>SHAP TreeExplainer para atribuição de importância + contrafactuais normativos. A combinação oferece ao gestor público o subsídio técnico necessário para a motivação dos atos administrativos.</td>
+<td>3 variáveis com análise de sensibilidade por análise; conformidade com Art. 5º (Lei 14.133) e Art. 20 (LGPD)</td>
+</tr>
+</tbody>
+<tfoot><tr><td colspan="4"><p class="table-note visual-source">Fonte: Elaboração própria (2026).</p><p class="table-note visual-note">Nota: O mapeamento conecta cada construto da fundamentação teórica (Colunas 1-2) a um componente concreto do artefato (Coluna 3), com evidência quantitativa ou qualitativa de sua presença no sistema (Coluna 4).</p></td></tr></tfoot></table>
+<p>Como evidenciado na <strong>Tabela 1</strong>, a taxa histórica de eventos do órgão (22,39%) e o risco textual do objeto (18,85%) são os preditores de maior peso, seguidos pelo tipo de instrumento (8,80%) e pela interação IF × vigência (5,40%). A vigência isolada contribui com 4,76% e o bloco de anomalia com 10,93%. O resultado desloca a leitura: o risco é simultaneamente institucional (histórico do órgão) e textual (redação do objeto), e não apenas estrutural (valor/vigência).</p>
+<p>A aplicação da IA a compras públicas tem sido examinada em estudos recentes. Andersson, Arbin e Rosenqvist (2025) documentam baixa maturidade de IA em agências governamentais e benefícios percebidos concentrados em capacidades operacionais; Balkan e Akyuz (2025) organizam a literatura de IA e aprendizado de máquina em apoio à decisão de compras; Salazar, Pérez e Gallego (2024) descrevem o VigIA, ferramenta que combina modelos de aprendizado de máquina e índices de risco para priorizar a fiscalização; e Hanninen, Immonen e Hallikas (2026) analisam a adoção de IA em compras públicas como capacidades dinâmicas distribuídas entre níveis individual e organizacional.</p>
+<p>Essa arquitetura insere-se em uma literatura recente de aplicação de IA e processamento de linguagem natural às compras públicas. A discussão de Wachter, Mittelstadt e Russell (2018) orientou o desenho de sugestões que descrevem condições alternativas para uma predição. Janssen, Hartog e van de Kaa (2020) evidenciam que a experiência do decisor modera o efeito das explicações em ambientes governamentais, reforçando a opção por explicar o alerta sem substituir o julgamento do gestor. No domínio de risco, Bussmann et al. (2020) mostram como modelos explicáveis de aprendizado de máquina apoiam decisões de crédito e conformidade em instituições financeiras, validando a transferência da abordagem XAI para o contexto de análise de risco contratual público.</p>
+<p>No plano jurídico, Aboelazm (2025) discute os riscos de responsabilização, transparência e integridade na contratação de sistemas de IA para serviços públicos, enquanto Abdulbari (2026) alerta para o “vácuo contratual” que se forma quando a administração delega capacidades inferenciais a infraestruturas proprietárias. Esses trabalhos reforçam a necessidade de explicabilidade e de supervisão humana como condições de uso, e não como acessórios do artefato.</p>
+<h3>2.4 Iterações de Design e Decisões Arquiteturais</h3>
+<p>A DSR documenta de forma autêntica não apenas o artefato final, mas o percurso que levou a ele, incluindo refinamentos sucessivos e lições extraídas (Peffers et al., 2007; Gregor &amp; Hevner, 2013). A <strong>Tabela 2</strong> sumariza as seis iterações de desenvolvimento do Copiloto, as decisões tomadas em cada uma e os princípios de design emergentes.</p>
+<table class="dataframe" id="4-tabelas-2"><caption>Tabela 2 – Iterações de design do copiloto algorítmico</caption>
+<thead>
+<tr><th>Iteração</th><th>Início</th><th>Objetivo</th><th>Decisão de Design</th><th>Princípio de Design Extraído</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>I0:</strong> Protótipos HTML</td><td>Mai/2026</td><td>Validação conceitual com interface estática</td><td>HTML insuficiente: necessário servidor com aprendizado de máquina operando sobre dados reais do PNCP</td><td><strong>PD1:</strong> A confiança do usuário no artefato decorre da transparência sobre os dados de treinamento, não da sofisticação da interface.</td>
+</tr>
+<tr>
+<td><strong>I1:</strong> Rotinas isoladas</td><td>Jun/2026</td><td>Treinamento de modelos em notebooks Jupyter</td><td>Modelos funcionavam, mas inacessíveis a gestores não técnicos</td><td><strong>PD2:</strong> O artefato deve ser empacotado como aplicação web; a barreira técnica anula o propósito de reduzir assimetria.</td>
+</tr>
+<tr>
+<td><strong>I2:</strong> MVP Streamlit heurístico</td><td>Jun/2026</td><td>Aplicação web com 16 regras de expressão regular para detecção de cláusulas</td><td>Heurísticas detectavam lacunas, mas não aprendiam com dados nem capturavam padrões emergentes</td><td><strong>PD3:</strong> A combinação de regras explícitas (auditáveis) com modelos de aprendizado de máquina (adaptativos) oferece um equilíbrio entre transparência e desempenho.</td>
+</tr>
+<tr>
+<td><strong>I3:</strong> Aprendizado de máquina com alvo sintético</td><td>Jul/2026</td><td>Random Forest com alvo determinístico composto pelas mesmas variáveis de entrada</td><td>Métricas de 99%+ eram artefato da construção circular do alvo; necessário ancorar o alvo em desfechos observáveis</td><td><strong>PD4:</strong> O alvo do modelo supervisionado deve ser ancorado em desfechos administrativos observáveis, não em construtos computacionais.</td>
+</tr>
+<tr>
+<td><strong>I4:</strong> Alvo observável + integração IF-RF</td><td>Jul/2026</td><td>Alvo com eventos reais do PNCP + Isolation Forest acoplado como variável do Random Forest</td><td>Modelos integrados capturam sinais complementares; a vigência contribui com SHAP 14,4% na v3.1; a versão v3.4 é detalhada na Tabela 5</td><td><strong>PD5:</strong> A integração de camadas não supervisionada e supervisionada produz ganho incremental, mas a magnitude do ganho deve ser reportada para justificar a complexidade adicional.</td>
+</tr>
+<tr>
+<td><strong>I5:</strong> Alvo corrigido e calibração (v3.4)</td><td>Nov/2026</td>
+<td>Remoção de aditivos com <code>valorGlobal = 0</code>; 32 variáveis; calibração isotônica; limiar de 19,5%</td>
+<td>O histórico do órgão e o risco textual passam a explicar a maior parte do SHAP; o Brier cai de 0,0241 para 0,0148</td>
+<td><strong>PD6:</strong> Separar risco institucional de risco textual e explicitar o limiar de decisão são requisitos para uso responsável no setor público.</td>
+</tr>
+</tbody>
+<tfoot><tr><td colspan="5"><p class="table-note visual-source">Fonte: Elaboração própria (2026).</p></td></tr></tfoot></table>
+<p>A Figura 2 registra os resultados históricos das versões v3.1 e v3.4. Como a definição do desfecho e o procedimento de avaliação variaram, os valores descrevem cada rodada. Para avaliar o desempenho sob uma divisão independente, a Seção 4.3 apresenta a avaliação com conjuntos separados.</p>
+<figure id="4-figuras-2" style="text-align:center; margin: 0.6cm 0;"><figcaption class="figure-caption">Figura 2 – Acurácia e F1 nas avaliações históricas das versões v3.1 e v3.4</figcaption>
+<img id="fig2" src="figuras/fig6_iterations.png" style="max-width:100%; width:620px;"/>
+<p class="figure-note visual-source">Fonte: Elaboração própria (2026).</p></figure>
+<p>Para evidenciar o impacto da correção de tautologia, a <strong>Figura 3</strong> compara o modelo antes e depois da remoção de "vigência &lt; 30 dias" do critério do alvo. A queda na acurácia aparente (98,27% → 92,62%) e a redução drástica na importância SHAP da variável vigência (76,11% → 14,36%) demonstram que o modelo anterior estava essencialmente memorizando a definição do alvo, e não aprendendo padrões preditivos generalizáveis. O painel direito da Figura 3 mostra a evolução seguinte, da v3.1 para a v3.4.</p>
+<p>A fronteira recente inclui modelos de linguagem. Nzobonimpa, Savard e Lawarée (2026) avaliam um modelo ajustado para notas de política e mostram potencial em tarefas de síntese e redação; Longo (2024) discute o potencial transformador da IA na reforma do setor público; e Giraldi, Rossi e Rudawska (2024) mostram que a percepção de servidores sobre IA e IA generativa é condicionada por proficiência técnica e preocupações com dados pessoais.</p>
+<figure id="4-figuras-3" style="text-align:center; margin: 0.6cm 0;"><figcaption class="figure-caption">Figura 3 – Comparação histórica das definições de desfecho</figcaption>
+<img id="fig3" src="figuras/fig14_before_after.png" style="max-width:100%; width:620px;"/>
+<p class="figure-note visual-source">Fonte: Elaboração própria (2026).</p><p class="figure-note visual-note">Nota: Comparação em dois painéis. Painel esquerdo (histórico): modelo com "vigência &lt; 30 dias" incluído no alvo, com acurácia de 98,27% e SHAP de vigencia_log de 76,11% (tautologia), contra 92,62% e 14,36% após a remoção. Painel direito: evolução da v3.1 (alvo observável, 11 variáveis) para a v3.4 (alvo corrigido com valorGlobal &gt; 0 , 32 variáveis e calibração), com acurácia de 97,72%, AUC-ROC de 95,59%, F1 de 48,59%, precisão de 47,15% e revocação de 50,12%.</p></figure>
+</div></section><section class="paper-page flow"><div class="page-content"><h2>3 ARQUITETURA DO PRODUTO</h2>
+<h3>3.1 Visão Geral da Arquitetura</h3>
+<p>Antes de detalhar cada componente, é importante compreender o fluxo geral de processamento. A <strong>Figura 4</strong> apresenta o diagrama de arquitetura do Copiloto Algorítmico, mostrando como os dados fluem desde o upload do edital até a geração de recomendações normativas. O sistema opera em três camadas principais: (i) pré-processamento e detecção de anomalias textuais via TF-IDF/Isolation Forest, (ii) engenharia de variáveis e interações multiplicativas, e (iii) estimação de risco via Random Forest com explicabilidade SHAP e contrafactuais normativos.</p>
+<figure id="4-figuras-4" style="text-align:center; margin: 0.6cm 0;"><figcaption class="figure-caption">Figura 4 – Fluxo de análise de minutas na v3.4</figcaption>
+<svg aria-labelledby="avaliacao-title" class="academic-diagram" role="img" viewbox="0 0 760 420" xmlns="http://www.w3.org/2000/svg"><title id="avaliacao-title">Fluxo da análise de minutas</title><defs><marker id="avaliacao-arrow" markerheight="7" markerwidth="7" orient="auto" refx="7" refy="4" viewbox="0 0 8 8"><path d="M0 0 L8 4 L0 8 Z" fill="#4b535a"></path></marker></defs><g class="diagram-node"><rect fill="#f1f3f5" height="64" stroke="#4b535a" stroke-width="1" width="460" x="150" y="14"></rect><text fill="#202428" font-weight="600" text-anchor="middle" x="380.0" y="39.5">Entrada da minuta</text><text fill="#202428" font-weight="400" text-anchor="middle" x="380.0" y="62.5">Texto e parâmetros da contratação</text></g><g class="diagram-node"><rect fill="#f1f3f5" height="64" stroke="#4b535a" stroke-width="1" width="460" x="150" y="96"></rect><text fill="#202428" font-weight="600" text-anchor="middle" x="380.0" y="121.5">Preparação dos dados</text><text fill="#202428" font-weight="400" text-anchor="middle" x="380.0" y="144.5">Normalização e extração de atributos</text></g><line marker-end="url(#avaliacao-arrow)" stroke="#4b535a" stroke-width="1.35" x1="380" x2="380" y1="79" y2="94"></line><g class="diagram-node"><rect fill="#f1f3f5" height="64" stroke="#4b535a" stroke-width="1" width="460" x="150" y="178"></rect><text fill="#202428" font-weight="600" text-anchor="middle" x="380.0" y="203.5">Estimação do escore</text><text fill="#202428" font-weight="400" text-anchor="middle" x="380.0" y="226.5">Atributos contratuais, textuais e de anomalia</text></g><line marker-end="url(#avaliacao-arrow)" stroke="#4b535a" stroke-width="1.35" x1="380" x2="380" y1="161" y2="176"></line><g class="diagram-node"><rect fill="#f1f3f5" height="64" stroke="#4b535a" stroke-width="1" width="460" x="150" y="260"></rect><text fill="#202428" font-weight="600" text-anchor="middle" x="380.0" y="285.5">Explicação da predição</text><text fill="#202428" font-weight="400" text-anchor="middle" x="380.0" y="308.5">Atribuições SHAP e sugestões de revisão</text></g><line marker-end="url(#avaliacao-arrow)" stroke="#4b535a" stroke-width="1.35" x1="380" x2="380" y1="243" y2="258"></line><g class="diagram-node"><rect fill="#f1f3f5" height="64" stroke="#4b535a" stroke-width="1" width="460" x="150" y="342"></rect><text fill="#202428" font-weight="600" text-anchor="middle" x="380.0" y="367.5">Saída para revisão humana</text><text fill="#202428" font-weight="400" text-anchor="middle" x="380.0" y="390.5">Escore, lista de verificação e itens sinalizados</text></g><line marker-end="url(#avaliacao-arrow)" stroke="#4b535a" stroke-width="1.35" x1="380" x2="380" y1="325" y2="340"></line></svg>
+<p class="figure-note visual-source">Fonte: Elaboração própria (2026).</p><p class="figure-note visual-note">Nota: As etapas descrevem a implementação v3.4. A avaliação independente do Artigo 2 usou um conjunto de variáveis sem histórico do órgão.</p></figure>
+<h3>3.2 Processamento de Linguagem Natural e Engenharia de Variáveis</h3>
+<p>O primeiro estágio do fluxo consiste na conversão do texto do edital em representações numéricas interpretáveis por máquina. Utilizou-se o vetorizador TF-IDF (Term Frequency-Inverse Document Frequency) com 500 características, n-gramas (1,2) e frequência mínima de documento = 2, treinado sobre uma amostra de 15.000 objetos de contratos do PNCP. Este vetorizador alimenta exclusivamente o motor de Isolation Forest, que opera no espaço semântico de alta dimensionalidade para detectar padrões textuais atípicos. Em paralelo, um módulo de pré-processamento extrai 17 variáveis de engenharia textual diretamente do texto, sem passar pelo TF-IDF: contagem de palavras, complexidade léxica (razão <em>type-token</em>), densidade de termos técnicos, entre outras.</p>
+<p>Na implementação v3.4, o ajuste do vetorizador e do Isolation Forest utiliza até 15.000 objetos. Em seguida, o escore obtido é incorporado às variáveis do Random Forest. Na avaliação independente, os componentes são ajustados apenas com dados da partição de ajuste.</p>
+<p>O Random Forest opera sobre 32 variáveis, agrupadas em quatro blocos: contrato (7), objeto/texto (17), anomalia (4) e órgão (4). Esta separação arquitetural, que separa o TF-IDF para detecção de anomalias da engenharia manual para predição de risco, privilegia a interpretabilidade das variáveis do modelo supervisionado, permitindo que cada uma seja compreendida e auditada por gestores e órgãos de controle.</p>
+<p>Adicionalmente, o módulo de pré-processamento aplica 16 padrões de expressão regular (expressão regular) para identificação de cláusulas contratuais padronizadas (objeto, fundamentação legal, critério de julgamento, vigência, pagamento, habilitação, sanções, garantia, dotação orçamentária, recebimento, propriedade intelectual, confidencialidade, SLA, rescisão, sustentabilidade, inovação) e detecção de ausências (lacunas) com <em>escore</em> de criticidade. Estas regras explícitas, embora estáticas, oferecem transparência total e rastreabilidade jurídica, complementando o motor preditivo com um componente determinístico e plenamente auditável.</p>
+<h3>3.3 Motor de Detecção de Padrões Atípicos (Isolation Forest)</h3>
+<p>O segundo estágio emprega o algoritmo Isolation Forest (Liu, Ting &amp; Zhou, 2008) com 100 árvores e parâmetro de contaminação de 0,1. O IF identifica objetos cujo perfil léxico (representado pelo vetor TF-IDF de 500 dimensões) se distancia significativamente do padrão médio dos 15.000 objetos do PNCP. Nessa perspectiva, um edital com vocabulário muito técnico, muito extenso, ou com concentração atípica de termos de sustentabilidade tende a ser sinalizado. A sinalização de atipicidade textual não deve ser interpretada como detecção automática de direcionamento licitatório; trata-se de um alerta que requer investigação humana subsequente, funcionando como um mecanismo de triagem que direciona a atenção do gestor para os editais que mais se afastam do perfil médio do mercado.</p>
+<p>Na arquitetura atual, o escore de anomalia do IF (<code>if_anomaly_score</code>), a flag binária de detecção (<code>if_is_anomaly</code>) e as interações multiplicativas (<code>interacao_if_valor</code>, <code>interacao_if_vigencia</code>) são incorporados como quatro das 32 variáveis do Random Forest. Esta integração permite que o modelo supervisionado module sua predição com base na atipicidade textual do edital: um contrato com características estruturais de risco (vigência curta, valor elevado) que adicionalmente apresenta perfil léxico atípico recebe uma predição de risco reforçada. A contribuição combinada das variáveis do IF no modelo integrado é de 10,93% (SHAP), indicando que a atipicidade textual, quando modulada pelas interações, captura um sinal complementar às variáveis estruturais.</p>
+<p>A <strong>Figura 5</strong> apresenta dois cortes bidimensionais da probabilidade calibrada, mantendo as demais variáveis na mediana. O painel esquerdo (IF × vigência) mostra efeito modesto: o IF, isoladamente, não desloca o risco de forma expressiva depois de controladas as novas variáveis. O painel direito (risco textual × taxa histórica do órgão) mostra o gradiente mais forte: o risco cresce quando o objeto se aproxima de padrões de alterações contratuais e o órgão tem histórico de eventos. A partir desse ponto, isso é consistente com o SHAP e sugere que a triagem deve combinar redação do objeto e capacidade institucional.</p>
+<figure id="4-figuras-5" style="text-align:center; margin: 0.6cm 0;"><figcaption class="figure-caption">Figura 5 – Probabilidade estimada por escore de anomalia, vigência e valor</figcaption>
+<img id="fig5" src="figuras/fig11_interaction_heatmap.png" style="max-width:100%; width:500px;"/>
+<p class="figure-note visual-source">Fonte: Elaboração própria com dados do PNCP (2026).</p><p class="figure-note visual-note">Nota: Probabilidade calibrada média em dois cortes. Painel esquerdo: escore do Isolation Forest × vigência (dias). Painel direito: risco textual do objeto × taxa histórica de eventos do órgão. Demais variáveis na mediana do conjunto de teste; cor = probabilidade calibrada média, com escala comum aos dois painéis.</p></figure>
+<p><strong>Camadas de texto e anomalia.</strong> O modelo combina três fontes de sinal textual: (i) variáveis interpretáveis do objeto (contagem de palavras, complexidade lexical, densidade de números, termos jurídicos/técnicos/de inovação/sustentabilidade/urgência/risco e indicador de compra complexa); (ii) um modelo de risco textual treinado com TF-IDF de 4.000 termos e regressão logística, cuja probabilidade fora da amostra entra como variável; e (iii) Isolation Forest sobre TF-IDF de 500 termos, que sinaliza atipicidade em relação aos objetos do PNCP. A TF-IDF de 4.000 termos é usada apenas no risco textual; o IF usa a matriz de 500 termos, mantendo o custo computacional sob controle.</p>
+<h3>3.4 Motor de Estimação de Risco (Random Forest + calibração)</h3>
+<p>O terceiro estágio emprega Random Forest Classifier (Breiman, 2001) com 120 árvores, profundidade máxima de 20 e pesos balanceados por classe. O modelo foi treinado sobre 100.000 registros do PNCP, utilizando 32 variáveis. O alvo é a alteração contratual registrada: aditivo de valor com <code>valorGlobal &gt; 0</code> (valorAcumulado &gt; valorGlobal × 1,10) ou duas ou mais retificações. A condição <code>valorGlobal &gt; 0</code> exclui contratos com valor ausente que, na base anterior, representavam 93,9% dos aditivos. A Tabela 3a agrupa as 32 variáveis em quatro blocos e a Tabela 3b lista as dez mais importantes.</p>
+<table class="dataframe" id="4-tabelas-3"><caption>Tabela 3a – Blocos de variáveis do modelo v3.4 e participação SHAP</caption>
+<thead><tr><th>Bloco</th><th>Variáveis</th><th>SHAP (%)</th></tr></thead>
+<tbody>
+<tr><td>Órgão</td><td><code>orgao_n_log</code>, <code>orgao_eventos_prior</code>, <code>orgao_valor_medio_prior</code>, <code>valor_vs_orgao_log</code></td><td>30,19</td></tr>
+<tr><td>Objeto/texto</td><td>17 variáveis: estatísticas do objeto, léxico, compra complexa e <code>risco_textual</code></td><td>33,14</td></tr>
+<tr><td>Contrato</td><td><code>valor_log</code>, <code>vigencia_log</code>, <code>uf_encoded</code>, <code>tipo_encoded</code>, <code>valor_por_dia_log</code>, <code>valor_por_palavra_log</code>, <code>ano</code></td><td>25,74</td></tr>
+<tr><td>Anomalia</td><td><code>if_anomaly_score</code>, <code>if_is_anomaly</code>, <code>interacao_if_valor</code>, <code>interacao_if_vigencia</code></td><td>10,93</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>32</strong></td><td><strong>100,00</strong></td></tr>
+</tbody>
+<tfoot><tr><td colspan="3"><p class="table-note visual-source">Fonte: Elaboração própria com dados do PNCP (2026).</p></td></tr></tfoot></table>
+<table class="dataframe" id="4-tabelas-4"><caption>Tabela 3b – Dez variáveis mais importantes (Gini e SHAP)</caption>
+<thead><tr><th>#</th><th>Variável</th><th>Descrição</th><th>Gini (%)</th><th>SHAP (%)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>orgao_eventos_prior</code></td><td>Taxa histórica de eventos do órgão (contratos anteriores)</td><td>23,80</td><td>22,39</td></tr>
+<tr><td>2</td><td><code>risco_textual</code></td><td>Probabilidade do modelo textual do objeto</td><td>15,73</td><td>18,85</td></tr>
+<tr><td>3</td><td><code>tipo_encoded</code></td><td>Tipo de instrumento contratual</td><td>7,23</td><td>8,80</td></tr>
+<tr><td>4</td><td><code>interacao_if_vigencia</code></td><td>IF × vigência</td><td>5,32</td><td>5,40</td></tr>
+<tr><td>5</td><td><code>pct_numeros</code></td><td>Densidade de números no objeto</td><td>4,70</td><td>4,83</td></tr>
+<tr><td>6</td><td><code>vigencia_log</code></td><td>Logaritmo da vigência (dias)</td><td>3,72</td><td>4,76</td></tr>
+<tr><td>7</td><td><code>valor_por_palavra_log</code></td><td>Valor por palavra do objeto</td><td>4,33</td><td>3,66</td></tr>
+<tr><td>8</td><td><code>interacao_if_valor</code></td><td>IF × valor</td><td>4,61</td><td>3,65</td></tr>
+<tr><td>9</td><td><code>valor_log</code></td><td>Logaritmo do valor global</td><td>3,76</td><td>3,51</td></tr>
+<tr><td>10</td><td><code>orgao_n_log</code></td><td>Volume histórico do órgão</td><td>3,37</td><td>2,88</td></tr>
+</tbody>
+<tfoot><tr><td colspan="5"><p class="table-note visual-source">Fonte: Elaboração própria com dados do PNCP (2026).</p><p class="table-note visual-note">Nota: O Gini mede a redução média de impureza; o SHAP mede a contribuição marginal no ensemble . As duas métricas concordam nos dois primeiros lugares. O bloco de órgão responde por 30,19% do SHAP, o textual por 33,14%, o contratual por 25,74% e o de anomalia por 10,93%. A dependência do histórico do órgão é uma limitação a ser comunicada: o modelo estima risco institucional e textual, não uma causalidade da minuta.</p></td></tr></tfoot></table>
+<p>Conforme a Tabela 3b, a taxa histórica de eventos do órgão (22,39%) e o risco textual do objeto (18,85%) lideram; o tipo de instrumento (8,80%) vem em terceiro. A vigência isolada (4,76%) e as interações IF (9,05% somadas) têm peso menor do que na versão anterior. A Figura 6 compara Gini e SHAP para as 12 variáveis mais importantes; as divergências aparecem nas variáveis com muitos pontos de corte.</p>
+<figure id="4-figuras-6" style="text-align:center; margin: 0.6cm 0;"><figcaption class="figure-caption">Figura 6 – Importância das variáveis por Gini e SHAP</figcaption>
+<img id="fig6" src="figuras/fig9_gini_shap.png" style="max-width:100%; width:650px;"/>
+<p class="figure-note visual-source">Fonte: Elaboração própria com dados do PNCP (2026).</p><p class="figure-note visual-note">Nota: Comparativo Gini vs SHAP para as 12 variáveis mais importantes. O Gini e o SHAP concordam nos dois primeiros lugares (histórico do órgão e risco textual); a divergência aparece em variáveis com muitos pontos de corte. Valores em percentual do total.</p></figure>
+<h3>3.5 Stack Tecnológico</h3>
+<p>A <strong>Tabela 4</strong> consolida as tecnologias utilizadas em cada camada do sistema, com versões mínimas recomendadas e funções específicas.</p>
+<table class="dataframe" id="4-tabelas-5"><caption>Tabela 4 – Stack tecnológico do copiloto</caption>
+<thead><tr><th>Camada</th><th>Tecnologia</th><th>Versão</th><th>Função</th></tr></thead>
+<tbody>
+<tr><td>Aplicação Web</td><td>Firebase Hosting + Cloud Functions</td><td>Blaze</td><td>Interface web, autenticação e API</td></tr>
+<tr><td>Aprendizado de Máquina</td><td>Scikit-Learn</td><td>≥ 1.3.0</td><td>TF-IDF, Isolation Forest, Random Forest</td></tr>
+<tr><td>XAI (Atribuição)</td><td>SHAP</td><td>≥ 0.43.0</td><td>TreeExplainer, gráficos de importância</td></tr>
+<tr><td>Processamento de Dados</td><td>Pandas, NumPy</td><td>≥ 2.0.0</td><td>Manipulação de dataframes, operações vetoriais</td></tr>
+<tr><td>Visualização</td><td>Matplotlib</td><td>≥ 3.7.0</td><td>Gráficos SHAP <em>inline</em></td></tr>
+<tr><td>Serialização</td><td>Pickle</td><td>Stdlib</td><td>Cache de modelos (18 artefatos, ~18 MB)</td></tr>
+<tr><td>Infraestrutura</td><td>Firebase</td><td>Blaze</td><td><em>Implantação</em> via Hosting + Cloud Functions (512 MB, 420 s)</td></tr>
+<tr><td>Calibração</td><td>IsotonicRegression (scikit-learn)</td><td>≥ 1.9</td><td>Probabilidade calibrada e limiar operacional de 19,5%</td></tr>
+</tbody>
+<tfoot><tr><td colspan="4"><p class="table-note visual-source">Fonte: Elaboração própria (2026).</p></td></tr></tfoot></table>
+</div></section><section class="paper-page flow"><div class="page-content"><h2>4 AVALIAÇÃO E TESTES DE DESEMPENHO</h2>
+<h3>4.1 Métricas históricas do modelo v3.4</h3>
+<p>O modelo v3.4 foi avaliado no conjunto de teste (20% como amostra de teste estratificada, n = 20.000 contratos, 2,15% positivos) e comparado com o Random Forest de 11 variáveis da versão anterior, a regressão logística com as 32 variáveis e o <em>Modelo ingênuo</em>. A <strong>Tabela 5</strong> consolida as métricas.</p>
+<table class="dataframe" id="4-tabelas-6"><caption>Tabela 5 – Comparativo de desempenho na amostra de teste (n = 20.000)</caption>
+<thead><tr><th>Modelo</th><th>Acurácia (%)</th><th>Precisão (%)</th><th>Revocação (%)</th><th>F1-escore (%)</th><th>AUC-ROC (%)</th></tr></thead>
+<tbody>
+<tr><td><em>Modelo ingênuo</em> (classe majoritária)</td><td>97,86</td><td>0,00</td><td>0,00</td><td>0,00</td><td>50,00</td></tr>
+<tr><td>Regressão Logística (32 variáveis)</td><td>96,39</td><td>30,70</td><td>54,31</td><td>39,23</td><td>93,95</td></tr>
+<tr><td>Random Forest (11 variáveis, versão anterior)</td><td>96,36</td><td>27,88</td><td>44,06</td><td>34,15</td><td>90,99</td></tr>
+<tr><td><strong>RF v3.4 (32 variáveis, calibrado)</strong></td><td><strong>97,72</strong></td><td><strong>47,15</strong></td><td><strong>50,12</strong></td><td><strong>48,59</strong></td><td><strong>95,59</strong></td></tr>
+</tbody>
+<tfoot><tr><td colspan="6"><p class="table-note visual-source">Fonte: Elaboração própria com dados do PNCP (2026).</p><p class="table-note visual-note">Nota: A classe positiva representa 2,15% da amostra; o limiar operacional de 19,5% foi escolhido por F1 fora da amostra no conjunto de treino, não no teste. A acurácia do Modelo ingênuo (97,86%) mostra por que a acurácia isolada é enganosa. O RF v3.4 supera o RF de 11 variáveis em +4,60 pp de AUC-ROC e +14,44 pp de F1; a regressão logística alcança AUC de 93,95% e F1 de 39,23%. A validação temporal é reportada na Seção 4.3.</p></td></tr></tfoot></table>
+<p>A Tabela 5 apresenta a comparação histórica das versões. Como os modelos de 11 e 32 variáveis incluem o Isolation Forest e diferem em outros atributos, a comparação não identifica a contribuição isolada do detector. Para examinar o papel dos blocos de atributos, a avaliação com conjuntos independentes compara versões com e sem o bloco de anomalia.</p>
+<p>Para visualizar o desempenho discriminativo, a <strong>Figura 7</strong> apresenta a curva ROC. O RF v3.4 atinge AUC de 0,9559, contra 0,9099 do RF de 11 variáveis, 0,9395 da regressão logística e 0,5000 do <em>Modelo ingênuo</em>. A diferença de 4,60 pontos percentuais sobre o RF de 11 variáveis evidencia a contribuição das novas variáveis, preservando a auditabilidade de cada fator.</p>
+<figure id="4-figuras-7" style="text-align:center; margin: 0.6cm 0;"><figcaption class="figure-caption">Figura 7 – Curvas ROC na amostra histórica de teste</figcaption>
+<img id="fig7" src="figuras/fig2_roc.png" style="max-width:100%; width:500px;"/>
+<p class="figure-note visual-source">Fonte: Elaboração própria com dados do PNCP (2026).</p><p class="figure-note visual-note">Nota: Curvas ROC na amostra de teste (n = 20.000). RF v3.4 (32 variáveis, AUC = 0,9559, linha grossa); RF de 11 variáveis da versão anterior (AUC = 0,9099); regressão logística com 32 variáveis (AUC = 0,9395); Modelo ingênuo (AUC = 0,5000). A linha diagonal pontilhada representa o classificador aleatório.</p></figure>
+<p>A <strong>Figura 8</strong> apresenta a matriz de confusão no limiar de 19,5%. O modelo classifica corretamente 19.330 negativos (VN) e 215 positivos (VP); comete 241 falsos positivos (FP) e 214 falsos negativos (FN). O revocação é de 50,12% (215 de 429 positivos) e a precisão de 47,15%. Em auditoria <em>ex-ante</em>, os 214 falsos negativos são o custo principal; por isso a escolha do limiar deve considerar o custo relativo de deixar passar um caso de risco versus o custo de triar um falso positivo. O limiar de 19,5% maximiza F1 no treino; limiares menores aumentam o revocação e o número de alertas.</p>
+<figure id="4-figuras-8" style="text-align:center; margin: 0.6cm 0;"><figcaption class="figure-caption">Figura 8 – Matriz de confusão na amostra histórica de teste</figcaption>
+<img id="fig8" src="figuras/fig3_confusao.png" style="max-width:100%; width:420px;"/>
+<p class="figure-note visual-source">Fonte: Elaboração própria com dados do PNCP (2026).</p><p class="figure-note visual-note">Nota: Matriz de confusão na amostra de teste (n = 20.000), limiar de 19,5%. VN = 19.330 (96,65%); FP = 241 (1,21%); FN = 214 (1,07%); VP = 215 (1,07%). Acurácia = 97,72%; precisão = 47,15%; revocação = 50,12%; F1 = 48,59%.</p></figure>
+<p>Para compreender o efeito do desequilíbrio sobre a precisão, a <strong>Figura 9</strong> apresenta a curva Precisão-Revocação. A taxa base é 2,15%; o RF v3.4 tem AP de 46,25%, contra 30,10% do RF de 11 variáveis e 36,22% da regressão logística. A precisão não é superior a 90%: o ponto operacional (revocação 50,12%, precisão 47,15%) é o equilíbrio escolhido por F1. A leitura correta é a de um evento raro, em que o modelo ordena o risco e a triagem humana continua necessária.</p>
+<figure id="4-figuras-9" style="text-align:center; margin: 0.6cm 0;"><figcaption class="figure-caption">Figura 9 – Curvas de precisão e revocação na amostra histórica de teste</figcaption>
+<img id="fig9" src="figuras/fig10_precision_recall.png" style="max-width:100%; width:480px;"/>
+<p class="figure-note visual-source">Fonte: Elaboração própria com dados do PNCP (2026).</p><p class="figure-note visual-note">Nota: Curvas Precisão-Revocação na amostra de teste. RF v3.4 (AP = 0,4625); RF de 11 variáveis (AP = 0,3010); regressão logística (AP = 0,3622); linha pontilhada = taxa base de positivos (2,15%). O ponto operacional do RF v3.4 é revocação = 50,12% e precisão = 47,15%.</p></figure>
+<h3>4.2 Atribuição de Importância (SHAP)</h3>
+<p>A <strong>Figura 10</strong> apresenta o <em>SHAP Summary Plot</em> (beeswarm), com a importância das variáveis calculada pelo SHAP TreeExplainer sobre 300 amostras. Cada ponto é uma amostra; a cor indica o valor da variável (vermelho = alto, azul = baixo). A taxa histórica de eventos do órgão lidera com 22,39%, seguida pelo risco textual do objeto (18,85%), pelo tipo de instrumento (8,80%), pela interação IF × vigência (5,40%), pela densidade de números (4,83%) e pela vigência (4,76%). O bloco de órgão responde por 30,19% do SHAP, o textual por 33,14%, o contratual por 25,74% e o de anomalia por 10,93%.</p>
+<figure id="4-figuras-10" style="text-align:center; margin: 0.6cm 0;"><figcaption class="figure-caption">Figura 10 – Distribuição das atribuições SHAP na v3.4</figcaption>
+<img id="fig10" src="figuras/fig4_shap_beeswarm.png" style="max-width:100%; width:620px;"/>
+<p class="figure-note visual-source">Fonte: Elaboração própria com dados do PNCP (2026).</p><p class="figure-note visual-note">Nota: SHAP summary (beeswarm) para as 12 variáveis mais importantes. Eixo X: valor SHAP em log-odds; cor: valor da variável (azul = baixo, vermelho = alto). Cada ponto = 1 amostra (n = 300). O histórico do órgão e o risco textual do objeto dominam; a vigência isolada tem peso menor do que na versão anterior.</p></figure>
+<p>Para ilustrar uma explicação local, a <strong>Figura 11</strong> apresenta um <em>waterfall</em> SHAP para a minuta com maior probabilidade prevista na amostra de explicação. A probabilidade final é 0,998 e a média da base é 0,068. As barras vermelhas mostram as contribuições que aumentam o risco; o risco textual do objeto e o histórico do órgão são os fatores que mais empurram a predição. Ainda sobre esse aspecto, os valores das variáveis são exibidos na escala do modelo (logs, códigos e escores), o que permite auditar a contribuição de cada fator.</p>
+<figure id="4-figuras-11" style="text-align:center; margin: 0.6cm 0;"><figcaption class="figure-caption">Figura 11 – Atribuições SHAP em uma predição ilustrativa</figcaption>
+<img id="fig11" src="figuras/fig5_shap_force.png" style="max-width:100%; width:700px;"/>
+<p class="figure-note visual-source">Fonte: Elaboração própria com dados do PNCP (2026).</p><p class="figure-note visual-note">Nota: SHAP waterfall de uma predição individual. Probabilidade final = 0,998; média da base = 0,068. Barras vermelhas = contribuições que aumentam o risco. Valores das variáveis na escala do modelo. O exemplo é ilustrativo e não corresponde a um desfecho observado.</p></figure>
+<h3>4.3 Eficiência Computacional e Aplicabilidade Prática</h3>
+<p>O <em>fluxo</em> completo (variáveis de texto, risco textual, Isolation Forest, Random Forest, calibração e SHAP) é executado pela Cloud Function <em>analisar_minuta</em> (Firebase, Python 3.11, 512 MB, timeout de 420 s). O pacote tem 18 artefatos (~18 MB); o <em>TreeExplainer</em> é construído no primeiro uso, não serializado. O sistema aceita textos de até 300 mil caracteres, cobrindo editais e termos de referência reais. A interface coleta valor, vigência, UF, instrumento e órgão; o órgão alimenta o perfil histórico calculado com contratos anteriores.</p>
+<p>Para visualizar a relação entre vigência, valor e risco, a <strong>Figura 12</strong> apresenta a dispersão de 6.000 contratos do conjunto de teste (valor ≥ R$ 100), com cor proporcional à probabilidade calibrada. A figura é descritiva, não causal: não há suporte para a afirmação de que vigência curta + alto valor é a zona crítica. No mesmo sentido, os pontos de maior probabilidade se distribuem em diferentes combinações; o histórico do órgão e o risco textual são os fatores dominantes no SHAP.</p>
+<figure id="4-figuras-12" style="text-align:center; margin: 0.6cm 0;"><figcaption class="figure-caption">Figura 12 – Distribuição do escore por valor e vigência</figcaption>
+<img id="fig12" src="figuras/fig8_scatter.png" style="max-width:100%; width:580px;"/>
+<p class="figure-note visual-source">Fonte: Elaboração própria com dados do PNCP (2026).</p><p class="figure-note visual-note">Nota: Dispersão vigência × valor (n = 6.000 contratos da amostra de teste, valor ≥ R$ 100), com cor proporcional à probabilidade calibrada. Linhas tracejadas: 30 dias e R$ 10 milhões. A figura é descritiva; não implica relação causal.</p></figure>
+<p>Para avaliar a calibração, a <strong>Figura 13</strong> apresenta o diagrama de confiabilidade. A calibração isotônica aproxima a curva da diagonal; o Brier cai de 0,0241 (bruto) para 0,0148 (calibrado). A concentração em probabilidades baixas reflete a prevalência de 2,15% de positivos. A leitura do risco como probabilidade é, portanto, mais defensável do que no modelo anterior.</p>
+<figure id="4-figuras-13" style="text-align:center; margin: 0.6cm 0;"><figcaption class="figure-caption">Figura 13 – Calibração do Random Forest na amostra histórica de teste</figcaption>
+<img id="fig13" src="figuras/fig13_calibration.png" style="max-width:100%; width:480px;"/>
+<p class="figure-note visual-source">Fonte: Elaboração própria com dados do PNCP (2026).</p><p class="figure-note visual-note">Nota: Diagrama de confiabilidade do RF v3.4 calibrado. Eixo X: probabilidade predita média; Eixo Y: fração de positivos reais. Linha pontilhada = calibração perfeita. Brier = 0,0148 (bruto = 0,0241).</p></figure>
+<p>A avaliação temporal da v3.4 treinou o modelo com contratos até 2023 e testou em 2024–2026 (n = 52.916; 2,32% positivos). O resultado foi AUC-ROC de 87,12%, PR-AUC de 17,79%, F1 de 22,04%, precisão de 26,64% e revocação de 18,80%. A queda em relação à amostra de teste aleatório é esperada: o modelo é treinado apenas com o passado e enfrenta mudanças de distribuição. A partir desse ponto, isso reforça a necessidade de monitoramento, retreino periódico e leitura do risco como triagem, não como sentença.</p>
+<h4 id="avaliacao-independente">Avaliação independente do Random Forest</h4>
+<p>Para aplicar um escore antes da publicação, a minuta pode fornecer o texto do objeto e, quando informados, o valor estimado e a vigência planejada. Já no PNCP, os registros usados no experimento descrevem contratos e seus metadados. Como a disponibilidade de cada campo no momento da elaboração não pode ser inferida do extrato, as métricas reportadas se referem à tarefa retrospectiva. Para avaliar a transferência entre essas etapas, o estudo futuro deverá registrar o conteúdo disponível no instante da análise da minuta.</p>
+<p>A avaliação independente usa 28 variáveis. Como o extrato não informa quando os desfechos ficaram disponíveis, essa avaliação exclui os quatro campos de histórico do órgão. Nesse contexto, os conjuntos foram separados por objetos normalizados. Além disso, os codificadores, os vetorizadores e o Isolation Forest foram ajustados apenas no conjunto de ajuste. O risco textual desse conjunto foi produzido em cinco folds agrupados por objeto. A calibração isotônica foi ajustada em uma partição reservada do treino. No teste temporal, 39.877 registros de 2021–2023 foram usados para ajuste e 7.207 para calibração. A avaliação usou 37.313 registros de 2024–2025, dos quais 1.112 tinham evento. Em complemento, foram excluídos 10.314 registros pós-corte com texto normalizado já presente no treino.</p>
+<table class="dataframe" id="4-tabelas-7">
+<caption>Tabela 6 – Comparação retrospectiva sob capacidade de 50 alertas por mil registros</caption>
+<thead><tr><th>Modelo</th><th>AUC aleatória</th><th>AUC temporal</th><th>AP</th><th>F1</th><th>Precisão</th><th>Revocação</th><th>Acertos por mil</th><th>Perdidos por mil</th></tr></thead>
+<tbody><tr><td>Regra do dicionário</td><td>0,510</td><td>0,512</td><td>0,031</td><td>0,055</td><td>0,044</td><td>0,074</td><td>2,2</td><td>27,6</td></tr>
+<tr><td>Regressão logística textual</td><td>0,855</td><td>0,775</td><td>0,108</td><td>0,153</td><td>0,122</td><td>0,205</td><td>6,1</td><td>23,7</td></tr>
+<tr><td>Random Forest sem histórico</td><td>0,887</td><td>0,804</td><td>0,128</td><td>0,228</td><td>0,182</td><td>0,305</td><td>9,1</td><td>20,7</td></tr>
+<tr><td>Random Forest sem histórico e sem risco textual</td><td>0,888</td><td>0,791</td><td>0,113</td><td>0,209</td><td>0,167</td><td>0,280</td><td>8,3</td><td>21,5</td></tr>
+<tr><td>Random Forest sem histórico e sem anomalia</td><td>0,900</td><td>0,812</td><td>0,136</td><td>0,238</td><td>0,190</td><td>0,318</td><td>9,5</td><td>20,3</td></tr></tbody><tfoot><tr><td colspan="9"><p class="table-note visual-source">Fonte: Elaboração própria com dados do PNCP (2026).</p><p class="table-note visual-note">Nota: As colunas após a AUC aleatória referem-se ao teste temporal.</p></td></tr></tfoot></table>
+<p>No teste temporal, o Random Forest encontrou 339 eventos entre 1.866 alertas. O Brier passou de 0,0605 para 0,0296 após a calibração e permaneceu acima do valor da previsão constante pela prevalência do treino (0,0290) e da regressão textual (0,0278). A ablação sem anomalia encontrou 354 eventos no mesmo orçamento de revisão. A diferença entre as duas variantes do Random Forest é descritiva. O ranking usa os escores de todo o lote para aplicar a capacidade de revisão e o desempenho corresponde a descrições registradas no PNCP. O experimento não estabelece a calibração ou o desempenho em minutas antes da publicação.</p>
+<p>Esses resultados dialogam com a literatura recente. Salazar et al. (2024) também tratam a triagem como priorização de recursos de fiscalização; Andersson et al. (2025) e Balkan e Akyuz (2025) destacam que a adoção de IA em compras públicas ainda é incipiente e depende de capacidades organizacionais.</p>
+<figure class="figura-reteste" id="figura-reteste-14"><figcaption class="figure-caption">Figura 14 – Eventos identificados por mil registros no teste temporal</figcaption>
+<img alt="Comparação de acertos sob o limite de 50 alertas por mil registros" src="figuras/fig16_reteste_triagem.png" width="620"/>
+<p class="figure-note visual-source">Fonte: Elaboração própria com os dados da avaliação temporal (2026).</p></figure>
+<figure class="figura-reteste" id="figura-reteste-15"><figcaption class="figure-caption">Figura 15 – Matriz de confusão do Random Forest no teste temporal</figcaption>
+<img alt="Matriz com 34.674 negativos corretos, 1.527 falsos alertas, 773 eventos sem alerta e 339 detectados" src="figuras/fig17_reteste_confusao.png" width="620"/>
+<p class="figure-note visual-source">Fonte: Elaboração própria com os dados da avaliação temporal (2026).</p></figure>
+<figure class="figura-reteste" id="figura-reteste-16"><figcaption class="figure-caption">Figura 16 – Escore de Brier antes e depois da calibração e para os comparadores</figcaption>
+<img alt="Comparação do escore de Brier do Random Forest bruto e calibrado com a prevalência do treino e a regressão textual" src="figuras/fig18_reteste_brier.png" width="620"/>
+<p class="figure-note visual-source">Fonte: Elaboração própria com os dados da avaliação temporal (2026).</p></figure>
+<p>Para verificar a sensibilidade da regressão textual à repetição parcial, procuraram-se pares com pelo menos 60 caracteres normalizados, as mesmas três palavras iniciais e finais e similaridade de sequência de pelo menos 0,95. Na amostra temporal, a remoção dos 121 registros sinalizados manteve a AUC em 0,775, com 37.192 registros e 1.110 eventos. Como a regra depende do início e do fim do objeto, ela cobre apenas uma parte das possíveis semelhanças. Quanto à familiaridade com a unidade, a AUC da regressão textual foi de 0,855 em 20.340 registros vinculados a unidades presentes no treino e de 0,658 em 16.973 registros vinculados a unidades ausentes. Os grupos continham 587 e 525 eventos, respectivamente. A vinculação usa UF e nome da unidade, e as diferenças são descritivas.</p><h3>4.4 Demonstração documental e proposta de avaliação futura</h3>
+<p>A avaliação desta tese compreende análise computacional retrospectiva e demonstração documental. O Apêndice A apresenta uma proposta de avaliação em campo.</p>
+<h4>4.4.1 Demonstração de Uso e Limitação da Validação Empírica</h4>
+<p>A validação empírica com editais reais e desfechos observados não foi concluída nesta versão. A esse respeito, os exemplos disponíveis na interface são ilustrativos e não devem ser tratados como estudo de caso com desfechos conhecidos. A avaliação com especialistas (Seção 4.4.2) e a validação prospectiva com os órgãos parceiros são as etapas previstas para suprir essa lacuna.</p>
+<p><strong>Verificação documental.</strong> A suíte local passou em 12 cenários com textos ilustrativos. Nessa perspectiva, um termo de referência de inexigibilidade sem menção a parecer foi sinalizado. Nesse ponto, um edital de pregão com os itens do teste alcançou cobertura integral do lista de verificação. Ainda sobre esse aspecto, um texto sem marcadores foi classificado como edital com confiança baixa, comportamento que exige revisão humana antes de interpretar o lista de verificação. A partir desse ponto, esses testes verificam o módulo de identificação de documento e fase e o comportamento nos exemplos especificados.</p>
+<h4>4.4.2 Proposta de avaliação futura com servidores usuários</h4>
+<p>A avaliação futura será dirigida a servidores das instituições que utilizam o PubliCopilot. Questionários e entrevistas poderão investigar utilidade percebida, facilidade de uso, confiança e compreensão das explicações. Tarefas comparáveis com e sem o sistema poderão medir diferenças na qualidade da revisão, no tempo e na identificação de problemas previamente definidos.</p>
+<p>O desenho dialoga com a literatura sobre legitimidade e valores públicos (Hillo et al., 2025; Cordella &amp; Gualdi, 2026; Anastasopoulos, 2026) e com a discussão sobre modelos de linguagem na administração pública (Nzobonimpa et al., 2026).</p>
+</div></section><section class="paper-page flow"><div class="page-content"><h2>5 CONCLUSÕES TECNOLÓGICAS</h2>
+<p>O artigo documenta o desenvolvimento e a demonstração de um artefato explicável para triagem de minutas. O desenho separa a identificação de lacunas documentais, a ordenação por risco e a interpretação das razões apresentadas ao revisor.</p>
+<p>Na avaliação da versão v3.4, parte das variáveis foi ajustada antes da separação entre treino e teste. A análise independente usa o mesmo tipo de classificador, mantém o histórico de desfechos fora das entradas e separa os conjuntos antes do ajuste. Com esse desenho, as métricas descrevem o desempenho retrospectivo sobre objetos contratuais do PNCP.</p>
+<p>As atribuições SHAP descrevem a contribuição de variáveis para a saída do modelo. As sugestões de revisão associadas aos alertas orientam a conferência humana. O eventual efeito de uma alteração documental sobre um resultado contratual exige evidência própria.</p>
+<p>Como limitação, reconhece-se que a avaliação do artefato restringiu-se a métricas computacionais (acurácia, F1-escore, AUC-ROC, latência) e à validação conceitual e à demonstração de uso. A condução efetiva da avaliação com especialistas (protocolo detalhado na Seção 4.4.2) permanece como agenda para estudos futuros, uma vez que a avaliação heurística TAM requer recrutamento e agendamento com profissionais do setor público. Como desdobramento, estudos futuros devem conduzir experimentos controlados com gestores públicos, medindo a confiança nas recomendações do sistema, a compreensão das explicações geradas e o efeito do uso do Copiloto sobre a qualidade dos editais produzidos. Adicionalmente, a variável dependente é uma proxy de alterações contratuais baseada em indicadores observáveis (aditivo com <code>valorGlobal &gt; 0</code> ou múltiplas retificações); a validação contra desfechos administrativos diretamente observados (impugnações, rescisões, sanções) e a validação prospectiva com os órgãos parceiros constituem agenda de pesquisa futura. A dependência do histórico do órgão e a prevalência baixa da classe positiva também devem ser explicitadas no uso do artefato.</p>
+<h3>5.1 PRINCÍPIOS DE DESIGN PARA XAI NO SETOR PÚBLICO</h3>
+<p>Conforme preconizado por Gregor e Hevner (2013), a contribuição teórica de uma pesquisa em DSR reside nos princípios de design extraídos do processo de construção do artefato. Nesse contexto, os cinco princípios a seguir emergiram das iterações documentadas na Seção 2.4 e constituem a contribuição teórica deste artigo para a pesquisa em Sistemas de Informação e Contabilidade Governamental:</p>
+<div class="design-principle">
+<strong>PD1 - Transparência dos Dados como Fundamento da Confiança:</strong> Em sistemas de XAI destinados ao setor público, a confiança do usuário e dos órgãos de controle não decorre primariamente da sofisticação do algoritmo, mas da transparência sobre a origem, a data, o tamanho e as limitações dos dados de treinamento. O artefato deve exibir, de forma acessível, a proveniência e a distribuição do alvo utilizado, permitindo auditoria externa independente. Este princípio mitiga o risco de que decisões automatizadas sejam percebidas como arbitrárias ou inquestionáveis, em conformidade com o Art. 20 da LGPD.
             </div>
-
-            <div class="abstract-box">
-                <h2>ABSTRACT</h2>
-                <p>The technical deficit of Brazilian public procurement units and the informational asymmetry in innovation contracting generate deficient bidding documents and expose public funds to contractual risks. This technological article presents the Algorithmic Copilot, a software artifact based on Explainable AI (XAI) for ex-ante auditing of complex public procurement documents. Developed under the Design Science Research (DSR) paradigm, the system integrates Isolation Forest for atypical textual pattern detection and Random Forest for risk estimation, trained on 100,000 contracts from the National Public Procurement Portal (PNCP), achieving 95.59% AUC-ROC, 48.59% F1-Score and a Brier score of 0.0148 after isotonic calibration. The tool combines SHAP attribution with normative counterfactuals to provide an auditable decision trail, in compliance with Law 14.133/2021 and the LGPD. The artifact is available as an open-source web application, which favors independent auditing and adoption by public entities; the expert assessment is planned as the artifact validation stage.</p>
-                <p><strong>Keywords:</strong> Explainable AI; Design Science Research; Complex Public Procurement; Algorithmic Governance.</p>
+<div class="design-principle">
+<strong>PD2 - Interpretabilidade como Requisito de Adoção, não como Funcionalidade Acessória:</strong> A interpretabilidade das variáveis do modelo deve ser um critério de design de primeira ordem, não uma camada adicionada a posteriori. A separação arquitetural adotada (TF-IDF para detecção de anomalias, engenharia manual de variáveis para predição) privilegia a compreensibilidade do modelo supervisionado, permitindo que cada variável seja nomeada, documentada e auditada. Modelos com variáveis opacas (ex: <em>embeddings</em> neurais) podem oferecer desempenho superior, mas sua adoção no setor público é condicionada à existência de mecanismos de explicabilidade que traduzam essas representações para a linguagem do gestor.
             </div>
-
-            <h2>1 INTRODUÇÃO</h2>
-            <p>Conforme evidenciado por estudo prévio sobre as contratações registradas no Portal Nacional de Contratações Públicas (PNCP), as compras governamentais complexas (inovação, tecnologia e sustentabilidade) estão associadas a maior <em>odds</em> de eventos adversos quando controladas por vigência e valor (OR = 1,51; IC 95% [1,19; 1,91]). A incapacidade técnica de grande parte das unidades compradoras em fazer frente a um mercado fornecedor altamente concentrado (Gini = 0,982) gera editais deficientes, culminando em impugnações mercadológicas, aditivos excessivos e ineficiência do gasto público. O diagnóstico revelou ainda que a complexidade do objeto está associada a maior risco de desfechos adversos, com a vigência atuando como fator de exposição cumulativa ao risco (OR = 1,468), e que esse efeito é atenuado em órgãos de maior capacidade orçamentária (interação OR = 0,538), sugerindo que a assimetria informacional e a fragilidade institucional — e não a omissão comportamental dos gestores — são as principais vulnerabilidades do sistema de compras públicas brasileiro.</p>
-            <p>Se o gargalo reside na assimetria de conhecimento, a equalização de forças exige a implantação de mecanismos de suporte à decisão baseados em conhecimento. Entretanto, o setor público brasileiro impõe uma severa restrição arquitetural à adoção de tecnologias emergentes de aprendizado de máquina e inteligência artificial: a exigência inegociável de transparência, motivação e prestação de contas. Modelos preditivos contemporâneos, como Redes Neurais Profundas e Florestas Aleatórias, operam sob o paradigma de caixa-preta (<em>black-box</em>), no qual nem mesmo seus desenvolvedores conseguem delinear exatamente a cadeia causal que levou o algoritmo a uma determinada conclusão (Doshi-Velez & Kim, 2017). Esta opacidade é frontalmente incompatível com o Art. 5º da Lei 14.133/2021 (princípio da motivação), com o Art. 20 da Lei Geral de Proteção de Dados (direito à explicação sobre decisões automatizadas) e com os Arts. 20 e 22 da Lei de Introdução às Normas do Direito Brasileiro (LINDB), que vedam a responsabilização de gestores com base em valores jurídicos abstratos sem consideração das circunstâncias práticas e das consequências administrativas da decisão.</p>
-            <p>Diante desse impasse entre a urgência pela adoção de tecnologias de redução de assimetria e o imperativo legal de <em>accountability</em>, este artigo tecnológico tem por objetivo descrever o processo de concepção, engenharia e validação de um artefato de software denominado Copiloto Algorítmico. Mais do que um preditor de eventos adversos em editais, a ferramenta foi concebida sob o paradigma da Inteligência Artificial Explicável (Explainable AI, XAI), sendo desenhada nativamente para oferecer suporte à auditoria de minutas de editais de inovação e apresentar justificativas interpretáveis para cada alerta gerado. A contribuição central do artefato reside na demonstração de que é tecnicamente viável implementar aprendizado de máquina avançado no setor público brasileiro preservando integralmente a transparência e a autonomia decisória do gestor, mediante a combinação de atribuição de importância (SHAP) e análise de sensibilidade (<em>what-if</em>) como mecanismo pragmático de XAI.</p>
-            <p>O artefato foi implantado como aplicação web servida integralmente no Firebase (Hosting + Cloud Functions + Firestore + Authentication), com código-fonte integralmente disponível em repositório aberto no GitHub sob licença MIT. O desenvolvimento seguiu os seis passos do método Design Science Research (Peffers et al., 2007), abrangendo da identificação do problema à comunicação dos resultados. <strong>A Figura 1</strong> ilustra a linha do tempo do desenvolvimento DSR, mostrando como as iterações I0–I4 se distribuíram entre maio e julho de 2026, com marcos em protótipos HTML, scripts isolados, MVP Firebase, correção de tautologia (I3) e integração final IF-RF (I4).</p>
-
-            <figure style="text-align:center; margin: 0.6cm 0;">
-                <img id="fig1" style="max-width:100%; width:680px;" />
-                <figcaption style="font-size:10pt; margin-top:0.2cm; font-style:italic;">Figura 1: Linha do Tempo do Desenvolvimento DSR (Peffers et al., 2007). Iterações I0–I4 cobriram os meses de maio/2026 a julho/2026, com marcos em protótipos HTML (I0), scripts isolados (I1), MVP Streamlit heurístico (I2), correção de tautologia com alvo sintético (I3) e integração final IF-RF com alvo observável (I4). Cada iteração gerou princípios de design que orientaram o refinamento subsequente do artefato.</figcaption>
-            </figure>
-
-            <h2>2 METODOLOGIA DE DESENVOLVIMENTO</h2>
-
-            <h3>2.1 Paradigma Design Science Research</h3>
-            <p>A construção do Copiloto Algorítmico obedeceu à epistemologia pragmática da Design Science Research (DSR). Diferentemente das pesquisas tradicionais voltadas à explicação de fenômenos, a DSR foca na criação de artefatos utilitários que resolvem problemas relevantes para a sociedade (Hevner et al., 2004). O desenvolvimento seguiu os seis passos propostos por Peffers et al. (2007), adaptados ao contexto das compras públicas brasileiras:</p>
-            <ul>
-                <li><strong>Identificação do Problema:</strong> diagnóstico da assimetria informacional e do custo de transação na redação de editais de inovação, comprovado via análise de 614.281 contratos do PNCP (2021-2025), com filtro semântico NLP identificando 8.059 compras complexas (1,31% do total). Estudos prévios demonstraram que, controlando por vigência e valor, compras complexas estão associadas a um aumento de 51% na <em>odds</em> de eventos adversos (OR = 1,51).</li>
-                <li><strong>Definição dos Objetivos:</strong> construção de ferramenta de suporte capaz de analisar minutas de editais e apontar riscos antes da publicação, de forma fundamentada em teoria econômica (custos de transação, teoria da agência) e em conformidade com o arcabouço jurídico brasileiro (Lei 14.133/2021, LGPD, LINDB).</li>
-                <li><strong>Design e Desenvolvimento:</strong> arquitetura modular em Python integrando Processamento de Linguagem Natural (TF-IDF de 500 termos para o Isolation Forest e 4.000 termos para o risco textual), Isolation Forest (100 árvores, <em>contamination</em> = 0,1), Random Forest Classifier (120 árvores, 32 variáveis, com escore IF, interações multiplicativas e perfil histórico do órgão) e SHAP TreeExplainer para atribuição de importância.</li>
-                <li><strong>Demonstração:</strong> aplicação sobre <em>corpus</em> de teste de 20.000 contratos (20% <em>holdout</em> estratificado), com exemplos carregáveis no aplicativo (Edital de TI, Contrato de inovação) e interface com campos para valor estimado e vigência prevista.</li>
-                <li><strong>Avaliação:</strong> métricas de desempenho contra 5 modelos de referência (<em>Dummy</em>, Regressão Logística simples e multivariada, Árvore de Decisão e Random Forest), documentação da contribuição marginal de cada variável via SHAP e análise de sensibilidade.</li>
-                <li><strong>Comunicação:</strong> disseminação por meio do presente artigo tecnológico, repositório aberto (GitHub, licença MIT), <em>deploy</em> no Firebase e documentação técnica completa.</li>
-            </ul>
-
-            <h3>2.2 Fundamentação em XAI: o Imperativo da Explicabilidade no Setor Público</h3>
-            <p>O dilema entre a sofisticação preditiva dos modelos contemporâneos de aprendizado de máquina e a exigência legal de transparência constitui o principal obstáculo à adoção de IA no setor público. Modelos de alto desempenho (Random Forest, XGBoost, Redes Neurais) são inerentemente opacos: produzem predições precisas, mas não oferecem justificativas compreensíveis para suas decisões. Este paradigma de caixa-preta é incompatível com o ordenamento jurídico brasileiro, que exige motivação expressa dos atos administrativos (Art. 5º da Lei 14.133/2021), garantia de contraditório e ampla defesa (Art. 5º, LV, da Constituição Federal) e direito à revisão de decisões automatizadas (Art. 20 da LGPD).</p>
-            <p>Para contornar esse bloqueio, o Copiloto foi projetado incorporando técnicas de Inteligência Artificial Explicável (XAI) de caráter Normativamente Ancorado. A literatura de XAI tem se expandido rapidamente, consolidando taxonomias de métodos de explicabilidade (Arrieta et al., 2020; Guidotti et al., 2018) e propondo abordagens específicas para contextos de alto risco decisório (Rudin, 2019). O método SHAP (SHapley Additive exPlanations), baseado na teoria dos Jogos Cooperativos de Shapley (Lundberg & Lee, 2017), calcula a contribuição estatística de cada variável para o escore de risco final, permitindo que o sistema responda à pergunta: "Quais características deste edital mais contribuíram para o nível de risco estimado?" Adadi e Berrada (2018) oferecem uma survey abrangente das técnicas de XAI, classificando-as em métodos intrínsecos e pós-hoc, categoria na qual o SHAP se insere. É necessário, contudo, distinguir a explicabilidade algorítmica da motivação jurídica: o SHAP fornece a causalidade estatística (o "porquê" matemático do alerta), servindo de subsídio técnico, enquanto cabe exclusivamente ao gestor público, em exercício de sua discricionariedade técnica, traduzir esse alerta em motivação jurídica formal, associando-o aos dispositivos legais pertinentes.</p>
-            <p>Complementarmente, o Copiloto implementa a explicabilidade contrafactual jurídica baseada na abordagem <em>what-if</em> inspirada em Wachter et al. (2017). Para cada variável de alto impacto, o sistema simula cenários alternativos de mitigação sugerindo conformidade normativa: em vez de apenas relatar a redução numérica do risco (ex: risco cai de 89% para 41%), o sistema traduz a mudança em termos normativos, apontando que a adequação da vigência ou do valor orçamentário atende ao princípio da eficiência (Art. 5º da Lei 14.133/2021) e ao planejamento contratual. O sistema é implementado com um dicionário de <em>templates</em> jurídicos (<code>counterfactual_templates.json</code>) que mapeia cada variável a dispositivos legais específicos: <code>vigencia_log</code> remete ao Art. 5º, VI e Art. 133 (planejamento e cronograma); <code>valor_log</code> ao princípio da eficiência e razoabilidade; <code>tipo_encoded</code> à adequação do instrumento contratual; <code>uf_encoded</code> ao respeito à isonomia e competitividade (Art. 54); e as variáveis de anomalia textual ao dever de saneamento de cláusulas atípicas. A combinação dessas duas técnicas, atribuição aditiva e contrafactuais normativos, oferece ao gestor público uma trilha de auditoria suficiente para fundamentar os motivos de fato do ato administrativo, em plena sintonia com as exigências da Lei 14.133/2021, da LGPD (Art. 20) e da LINDB (Arts. 20 e 22), sem violar a propriedade intelectual do modelo.</p>
-            <p>A decisão de projetar o Copiloto sobre atribuição aditiva e contrafactuais, e não sobre outras famílias de XAI, ancora-se em consensos recentes do campo. Miller (2019) demonstra, a partir das ciências sociais cognitivas, que explicações efetivas são contrastivas e seletivas — propriedades que os contrafactuais normativos incorporam ao apresentar o cenário alternativo de mitigação ao lado da predição original. Gilpin et al. (2018) distinguem explicar de interpretar, advertindo que atribuições locais podem induzir a leituras causais equivocadas; o Copiloto responde a essa advertência ao enquadrar o SHAP como subsídio técnico — e não como causa formal — da decisão administrativa. Mittelstadt, Russell e Wachter (2019) sistematizam a taxonomia das explicações em IA, diferenciando explicações baseadas em modelos, em exemplos e em contrafactuais, e argumentam que diferentes públicos exigem diferentes formatos explicativos — distinção central para o uso público do artefato, cujos destinatários incluem gestores, órgãos de controle e sociedade. Bhatt et al. (2021) acrescentam que a incerteza das predições deve ser comunicada como forma complementar de transparência, princípio adotado na interface do módulo de avaliação ao exibir o intervalo de confiança associado ao risco estimado. O programa XAI da DARPA (Gunning & Aha, 2019) e a perspectiva histórica de Confalonieri et al. (2020) situam esse conjunto de técnicas em uma trajetória consolidada de pesquisa aplicada a contextos de alto risco decisório, no qual o setor público figura como domínio de maior exigência.</p>
-
-            <h3>2.3 Operacionalização dos Construtos Teóricos</h3>
-            <p>A <strong>Tabela 1</strong> apresenta o mapeamento detalhado entre os construtos teóricos que fundamentam a pesquisa e sua respectiva operacionalização no código-fonte do artefato. Cada decisão arquitetural e cada variável do modelo correspondem a um conceito da literatura de custos de transação, teoria da agência, organização industrial ou direito administrativo. Este mapeamento explícito atende ao critério de rigor da DSR (Hevner et al., 2004), assegurando que o artefato não seja uma construção puramente empírica, mas uma materialização de teoria testável (Gregor & Hevner, 2013).</p>
-
-            <p class="table-note"><strong>Tabela 1.</strong> Operacionalização dos construtos teóricos no Copiloto Algorítmico.</p>
-            <table class="dataframe">
-                <thead>
-                    <tr><th>Construto Teórico</th><th>Autor</th><th>Operacionalização no código</th><th>Evidência empírica</th></tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Custo de transação ex-ante e especificidade de ativos</td>
-                        <td>Williamson (1985)</td>
-                        <td>Variável <code>vigencia_log</code>: a duração contratual como proxy da complexidade da transação. Contratos mais longos permitem diluir custos fixos de planejamento e investir em ativos específicos.</td>
-                        <td>Peso SHAP 4,76% (após correção do alvo)</td>
-                    </tr>
-                    <tr>
-                        <td>Assimetria informacional e racionalidade limitada</td>
-                        <td>Akerlof (1970); Williamson (1985)</td>
-                        <td>Variáveis <code>complexidade_lexica</code> e <code>objeto_palavras</code>: a densidade e extensão do texto do objeto como indicadores do grau de assimetria informacional entre comprador e fornecedor.</td>
-                        <td>Peso SHAP combinado de 2,96% (<code>complexidade_lexica</code> 1,70% + <code>objeto_palavras</code> 1,26%); <code>risco_textual</code> 18,85%</td>
-                    </tr>
-                    <tr>
-                        <td>Risco moral ex-post e monitoramento</td>
-                        <td>Jensen & Meckling (1976)</td>
-                        <td>Variável <code>score_tecnico</code>: contagem de termos técnicos no objeto como proxy da capacidade de monitoramento contratual. Módulo de detecção de lacunas: 16 padrões regex que identificam cláusulas de proteção ausentes (garantia, SLA, confidencialidade).</td>
-                        <td>Peso SHAP 0,03%; 16 cláusulas monitoradas em conformidade com a Lei 14.133/2021</td>
-                    </tr>
-                    <tr>
-                        <td>Padrões textuais atípicos e interações IF-valor/vigência</td>
-                        <td>Liu, Ting & Zhou (2008)</td>
-                        <td>Isolation Forest sobre matriz TF-IDF de 15.000 objetos do PNCP. O escore de anomalia (<code>if_anomaly_score</code>), a flag (<code>if_is_anomaly</code>) e as interações multiplicativas (<code>interacao_if_valor</code>, <code>interacao_if_vigencia</code>) são incorporados como variáveis do Random Forest.</td>
-                        <td>Contribuição combinada de 10,93% (SHAP: IF 1,81% + IF_is 0,07% + inter_IF_valor 3,65% + inter_IF_vigencia 5,40%)</td>
-                    </tr>
-                    <tr>
-                        <td>Capacidade institucional e histórico de eventos</td>
-                        <td>Williamson (1985); Jensen &amp; Meckling (1976)</td>
-                        <td>Variáveis <code>orgao_eventos_prior</code>, <code>orgao_n_log</code>, <code>orgao_valor_medio_prior</code> e <code>valor_vs_orgao_log</code>: perfil histórico do órgão calculado somente com contratos anteriores ao contrato analisado.</td>
-                        <td>Bloco de órgão com 30,19% do SHAP; <code>orgao_eventos_prior</code> isolado com 22,39%</td>
-                    </tr>
-                    <tr>
-                        <td><em>Accountability</em> estatal e transparência algorítmica</td>
-                        <td>Wachter et al. (2017); Lei 14.133/2021; LGPD</td>
-                        <td>SHAP TreeExplainer para atribuição de importância + contrafactuais normativos. A combinação oferece ao gestor público o subsídio técnico necessário para a motivação dos atos administrativos.</td>
-                        <td>3 variáveis com análise de sensibilidade por análise; conformidade com Art. 5º (Lei 14.133) e Art. 20 (LGPD)</td>
-                    </tr>
-                </tbody>
-            </table>
-            <p class="table-note"><em>Nota.</em> O mapeamento conecta cada construto da fundamentação teórica (Colunas 1-2) a um componente concreto do artefato (Coluna 3), com evidência quantitativa ou qualitativa de sua presença no sistema (Coluna 4).</p>
-
-            <p>Como evidenciado na <strong>Tabela 1</strong>, a taxa histórica de eventos do órgão (22,39%) e o risco textual do objeto (18,85%) são os preditores de maior peso, seguidos pelo tipo de instrumento (8,80%) e pela interação IF × vigência (5,40%). A vigência isolada contribui com 4,76% e o bloco de anomalia com 10,93%. O resultado desloca a leitura: o risco é simultaneamente institucional (histórico do órgão) e textual (redação do objeto), e não apenas estrutural (valor/vigência).</p>
-
-            <p>Essa arquitetura insere-se em uma literatura recente de aplicação de IA e processamento de linguagem natural às compras públicas. Crespin e Pärn (2023) demonstram que a explicabilidade contrafactual é preferível à mera importância de atributos quando o objetivo é a accountability no setor público — achado que orientou diretamente o desenho dos contrafactuais normativos do Copiloto. Kral, Novotny e Strbac (2024) propõem um framework prático de NLP para análise automatizada de documentos de contratação, reportando precisão elevada na detecção de anomalias textuais; o módulo de pré-processamento do Copiloto (16 padrões de cláusulas + Isolation Forest sobre TF-IDF) segue essa mesma lógica. Janssen, Hartog e van de Kaa (2020) evidenciam que a experiência do decisor modera o efeito das explicações em ambientes governamentais, reforçando a opção por explicar o alerta sem substituir o julgamento do gestor. No domínio de risco, Bussmann et al. (2020) mostram como modelos explicáveis de aprendizado de máquina apoiam decisões de crédito e conformidade em instituições financeiras, validando a transferência da abordagem XAI para o contexto de análise de risco contratual público.</p>
-
-            <h3>2.4 Iterações de Design e Decisões Arquiteturais</h3>
-            <p>A DSR documenta de forma autêntica não apenas o artefato final, mas o percurso que levou a ele, incluindo refinamentos sucessivos e lições extraídas (Peffers et al., 2007; Gregor & Hevner, 2013). A <strong>Tabela 2</strong> sumariza as cinco iterações de desenvolvimento do Copiloto, as decisões tomadas em cada uma e os princípios de design emergentes.</p>
-
-            <p class="table-note"><strong>Tabela 2.</strong> Iterações de Design do Copiloto Algorítmico.</p>
-            <table class="dataframe">
-                <thead>
-                    <tr><th>Iteração</th><th>Início</th><th>Objetivo</th><th>Decisão de Design</th><th>Princípio de Design Extraído</th></tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>I0:</strong> Protótipos HTML</td><td>Mai/2026</td><td>Validação conceitual com interface estática</td><td>HTML insuficiente: necessário backend com aprendizado de máquina operando sobre dados reais do PNCP</td><td><strong>PD1:</strong> A confiança do usuário no artefato decorre da transparência sobre os dados de treinamento, não da sofisticação da interface.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>I1:</strong> Scripts isolados</td><td>Jun/2026</td><td>Treinamento de modelos em notebooks Jupyter</td><td>Modelos funcionavam, mas inacessíveis a gestores não técnicos</td><td><strong>PD2:</strong> O artefato deve ser empacotado como aplicação web; a barreira técnica anula o propósito de reduzir assimetria.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>I2:</strong> MVP Streamlit heurístico</td><td>Jun/2026</td><td>Aplicação web com 16 regras de regex para detecção de cláusulas</td><td>Heurísticas detectavam lacunas, mas não aprendiam com dados nem capturavam padrões emergentes</td><td><strong>PD3:</strong> A combinação de regras explícitas (auditáveis) com modelos de aprendizado de máquina (adaptativos) oferece o melhor equilíbrio entre transparência e desempenho.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>I3:</strong> Aprendizado de máquina com alvo sintético</td><td>Jul/2026</td><td>Random Forest com alvo determinístico composto pelas mesmas variáveis de entrada</td><td>Métricas de 99%+ eram artefato da construção circular do alvo; necessário ancorar o alvo em desfechos observáveis</td><td><strong>PD4:</strong> O alvo do modelo supervisionado deve ser ancorado em desfechos administrativos observáveis, não em construtos computacionais.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>I4:</strong> Alvo observável + integração IF-RF</td><td>Jul/2026</td><td>Alvo com eventos reais do PNCP + Isolation Forest acoplado como variável do Random Forest</td><td>Modelos integrados capturam sinais complementares; a vigência contribui com SHAP 14,4% na v3.1; a versão v3.4 é detalhada na Tabela 5</td><td><strong>PD5:</strong> A integração de camadas não supervisionada e supervisionada produz ganho incremental, mas a magnitude do ganho deve ser reportada para justificar a complexidade adicional.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>I5:</strong> Alvo corrigido e calibração (v3.4)</td><td>Nov/2026</td>
-                        <td>Remoção de aditivos com <code>valorGlobal = 0</code>; 32 variáveis; calibração isotônica; limiar de 19,5%</td>
-                        <td>O histórico do órgão e o risco textual passam a explicar a maior parte do SHAP; o Brier cai de 0,0241 para 0,0148</td>
-                        <td><strong>PD6:</strong> Separar risco institucional de risco textual e explicitar o limiar de decisão são requisitos para uso responsável no setor público.</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <p>A evolução das iterações de design revela um aprendizado crítico: a <strong>Figura 2</strong> mostra como as métricas de desempenho evoluíram ao longo das iterações I0–I4. Note-se que a área hachurada em vermelho (I3) indica o período em que o modelo utilizava um alvo sintético, gerando métricas artificialmente elevadas (99%+). A iteração I4 corrige essa tautologia e ancora o alvo em eventos <em>ex-post</em> observáveis, resultando em métricas mais realistas porém metodologicamente válidas.</p>
-
-            <figure style="text-align:center; margin: 0.6cm 0;">
-                <img id="fig2" style="max-width:100%; width:620px;" />
-                <figcaption style="font-size:10pt; margin-top:0.2cm; font-style:italic;">Figura 2: Evolução das métricas por iteração de design. Acurácia (linha azul) e F1-Score (linha verde) ao longo das iterações I0–I4. A área hachurada em vermelho (I3) indica o período em que o modelo utilizava alvo sintético (métricas artificiais de 99%+). A iteração I4 corrige a tautologia e ancora o alvo em eventos <em>ex-post</em> observáveis (aditivo com <code>valorGlobal &gt; 0</code> ou múltiplas retificações), resultando em acurácia de 92,62% e F1-Score de 31,27% na v3.1; a versão v3.4 atinge 97,72% de acurácia e F1 de 48,59% (Tabela 5).</figcaption>
-            </figure>
-
-            <p>Para evidenciar o impacto da correção de tautologia, a <strong>Figura 3</strong> compara o modelo antes e depois da remoção de "vigência < 30 dias" do critério do alvo. A queda na acurácia aparente (98,27% → 92,62%) e a redução drástica na importância SHAP da variável vigência (76,11% → 14,36%) demonstram que o modelo anterior estava essencialmente memorizando a definição do alvo, e não aprendendo padrões preditivos generalizáveis. O painel direito da Figura 3 mostra a evolução seguinte, da v3.1 para a v3.4.</p>
-
-            <figure style="text-align:center; margin: 0.6cm 0;">
-                <img id="fig3" style="max-width:100%; width:620px;" />
-                <figcaption style="font-size:10pt; margin-top:0.2cm; font-style:italic;">Figura 3: Comparação em dois painéis. Painel esquerdo (histórico): modelo com "vigência < 30 dias" incluído no alvo, com acurácia de 98,27% e SHAP de <code>vigencia_log</code> de 76,11% (tautologia), contra 92,62% e 14,36% após a remoção. Painel direito: evolução da v3.1 (alvo observável, 11 variáveis) para a v3.4 (alvo corrigido com <code>valorGlobal &gt; 0</code>, 32 variáveis e calibração), com acurácia de 97,72%, AUC-ROC de 95,59%, F1 de 48,59%, precisão de 47,15% e recall de 50,12%.</figcaption>
-            </figure>
-
-            <h2>3 ARQUITETURA DO PRODUTO</h2>
-
-            <h3>3.1 Visão Geral da Arquitetura</h3>
-            <p>Antes de detalhar cada componente, é importante compreender o fluxo geral de processamento. A <strong>Figura 4</strong> apresenta o diagrama de arquitetura do Copiloto Algorítmico, mostrando como os dados fluem desde o upload do edital até a geração de recomendações normativas. O sistema opera em três camadas principais: (i) pré-processamento e detecção de anomalias textuais via TF-IDF/Isolation Forest, (ii) engenharia de variáveis e interações multiplicativas, e (iii) estimação de risco via Random Forest com explicabilidade SHAP e contrafactuais normativos.</p>
-
-            <figure style="text-align:center; margin: 0.6cm 0;">
-                <img id="fig4" style="max-width:100%; width:750px;" />
-                <figcaption style="font-size:10pt; margin-top:0.2cm; font-style:italic;">Figura 4: Arquitetura do Copiloto v3.4. Fluxo: (1) entrada de texto ou PDF/DOCX; (2) normalização, extração do objeto e TF-IDF (500 termos para o IF e 4.000 para o risco textual); (3) 32 variáveis em quatro blocos (contrato, objeto/texto, anomalia e órgão); (4) Random Forest (120 árvores, profundidade 20) e calibração isotônica; (5) SHAP assinado, contrafactuais e fase do ciclo; (6) saída com risco calibrado, lacunas, cláusulas e resumo. O perfil do órgão usa somente contratos anteriores ao contrato analisado.</figcaption>
-            </figure>
-
-            <h3>3.2 Processamento de Linguagem Natural e Engenharia de Variáveis</h3>
-            <p>O primeiro estágio do fluxo consiste na conversão do texto do edital em representações numéricas interpretáveis por máquina. Utilizou-se o vetorizador TF-IDF (Term Frequency-Inverse Document Frequency) com 500 características, n-gramas (1,2) e frequência mínima de documento = 2, treinado sobre uma amostra de 15.000 objetos de contratos do PNCP. Este vetorizador alimenta exclusivamente o motor de Isolation Forest, que opera no espaço semântico de alta dimensionalidade para detectar padrões textuais atípicos. Em paralelo, um módulo de pré-processamento extrai 17 variáveis de engenharia textual diretamente do texto, sem passar pelo TF-IDF: contagem de palavras, complexidade léxica (razão <em>type-token</em>), densidade de termos técnicos, entre outras.</p>
-            <p><strong><em>Pipeline</em> de amostragem em dois estágios:</strong> Optou-se por uma estratégia de amostragem em dois estágios para otimização computacional e foco semântico. Primeiramente, uma amostra estratificada de 15.000 contratos classificados como 'complexos' (tecnologia, inovação, sustentabilidade) foi utilizada para treinar o vetorizador TF-IDF e o modelo de Isolation Forest, garantindo que a detecção de anomalias fosse calibrada no universo de maior risco informacional. Em seguida, os escores de anomalia gerados por este modelo foram computados e anexados como <em>features</em> a uma base expandida de 100.000 contratos, sobre a qual o Random Forest foi treinado e validado. Esta separação garante que o TF-IDF/IF opere exclusivamente sobre o domínio semântico relevante, enquanto o classificador final recebe tanto <em>features</em> estruturais quanto o escore de anomalia textual integrado como variável preditiva.</p>
-            <p>O Random Forest opera sobre 32 variáveis, agrupadas em quatro blocos: contrato (7), objeto/texto (17), anomalia (4) e órgão (4). Esta separação arquitetural, que separa o TF-IDF para detecção de anomalias da engenharia manual para predição de risco, privilegia a interpretabilidade das variáveis do modelo supervisionado, permitindo que cada uma seja compreendida e auditada por gestores e órgãos de controle.</p>
-            <p>Adicionalmente, o módulo de pré-processamento aplica 16 padrões de expressão regular (regex) para identificação de cláusulas contratuais padronizadas (objeto, fundamentação legal, critério de julgamento, vigência, pagamento, habilitação, sanções, garantia, dotação orçamentária, recebimento, propriedade intelectual, confidencialidade, SLA, rescisão, sustentabilidade, inovação) e detecção de ausências (lacunas) com <em>score</em> de criticidade. Estas regras explícitas, embora estáticas, oferecem transparência total e rastreabilidade jurídica, complementando o motor preditivo com um componente determinístico e plenamente auditável.</p>
-
-            <h3>3.3 Motor de Detecção de Padrões Atípicos (Isolation Forest)</h3>
-            <p>O segundo estágio emprega o algoritmo Isolation Forest (Liu, Ting & Zhou, 2008) com 100 árvores e parâmetro de contaminação de 0,1. O IF identifica objetos cujo perfil léxico (representado pelo vetor TF-IDF de 500 dimensões) se distancia significativamente do padrão médio dos 15.000 objetos do PNCP. Um edital com vocabulário muito técnico, muito extenso, ou com concentração atípica de termos de sustentabilidade tende a ser sinalizado. A sinalização de atipicidade textual não deve ser interpretada como detecção automática de direcionamento licitatório; trata-se de um alerta que requer investigação humana subsequente, funcionando como um mecanismo de triagem que direciona a atenção do gestor para os editais que mais se afastam do perfil médio do mercado.</p>
-            <p>Na arquitetura atual, o escore de anomalia do IF (<code>if_anomaly_score</code>), a flag binária de detecção (<code>if_is_anomaly</code>) e as interações multiplicativas (<code>interacao_if_valor</code>, <code>interacao_if_vigencia</code>) são incorporados como quatro das 32 variáveis do Random Forest. Esta integração permite que o modelo supervisionado module sua predição com base na atipicidade textual do edital: um contrato com características estruturais de risco (vigência curta, valor elevado) que adicionalmente apresenta perfil léxico atípico recebe uma predição de risco reforçada. A contribuição combinada das variáveis do IF no modelo integrado é de 10,93% (SHAP), indicando que a atipicidade textual, quando modulada pelas interações, captura um sinal complementar às variáveis estruturais.</p>
-
-            <p>A <strong>Figura 5</strong> apresenta dois cortes bidimensionais da probabilidade calibrada, mantendo as demais variáveis na mediana. O painel esquerdo (IF × vigência) mostra efeito modesto: o IF, isoladamente, não desloca o risco de forma expressiva depois de controladas as novas variáveis. O painel direito (risco textual × taxa histórica do órgão) mostra o gradiente mais forte: o risco cresce quando o objeto se aproxima de padrões de eventos adversos e o órgão tem histórico de eventos. Isso é consistente com o SHAP e sugere que a triagem deve combinar redação do objeto e capacidade institucional.</p>
-
-            <figure style="text-align:center; margin: 0.6cm 0;">
-                <img id="fig5" style="max-width:100%; width:500px;" />
-                <figcaption style="font-size:10pt; margin-top:0.2cm; font-style:italic;">Figura 5: Probabilidade calibrada média em dois cortes. Painel esquerdo: escore do Isolation Forest × vigência (dias). Painel direito: risco textual do objeto × taxa histórica de eventos do órgão. Demais variáveis na mediana do conjunto de teste; cor = probabilidade calibrada média, com escala comum aos dois painéis.</figcaption>
-            </figure>
-
-            <p><strong>Camadas de texto e anomalia.</strong> O modelo combina três fontes de sinal textual: (i) features interpretáveis do objeto (contagem de palavras, complexidade lexical, densidade de números, termos jurídicos/técnicos/de inovação/sustentabilidade/urgência/risco e indicador de compra complexa); (ii) um modelo de risco textual treinado com TF-IDF de 4.000 termos e regressão logística, cuja probabilidade out-of-fold entra como variável; e (iii) Isolation Forest sobre TF-IDF de 500 termos, que sinaliza atipicidade em relação aos objetos do PNCP. A TF-IDF de 4.000 termos é usada apenas no risco textual; o IF usa a matriz de 500 termos, mantendo o custo computacional sob controle.</p>
-
-            <h3>3.4 Motor de Estimação de Risco (Random Forest + calibração)</h3>
-            <p>O terceiro estágio emprega Random Forest Classifier (Breiman, 2001) com 120 árvores, profundidade máxima de 20 e pesos balanceados por classe. O modelo foi treinado sobre 100.000 registros do PNCP, utilizando 32 variáveis. O alvo é o evento adverso observável: aditivo de valor com <code>valorGlobal &gt; 0</code> (valorAcumulado &gt; valorGlobal × 1,10) ou duas ou mais retificações. A condição <code>valorGlobal &gt; 0</code> exclui contratos com valor ausente que, na base anterior, representavam 93,9% dos aditivos. A Tabela 3a agrupa as 32 variáveis em quatro blocos e a Tabela 3b lista as dez mais importantes.</p>
-
-            <p class="table-note"><strong>Tabela 3a.</strong> Blocos de variáveis do modelo v3.4 e participação SHAP.</p>
-            <table class="dataframe">
-                <thead><tr><th>Bloco</th><th>Variáveis</th><th>SHAP (%)</th></tr></thead>
-                <tbody>
-                    <tr><td>Órgão</td><td><code>orgao_n_log</code>, <code>orgao_eventos_prior</code>, <code>orgao_valor_medio_prior</code>, <code>valor_vs_orgao_log</code></td><td>30,19</td></tr>
-                    <tr><td>Objeto/texto</td><td>17 variáveis: estatísticas do objeto, léxico, compra complexa e <code>risco_textual</code></td><td>33,14</td></tr>
-                    <tr><td>Contrato</td><td><code>valor_log</code>, <code>vigencia_log</code>, <code>uf_encoded</code>, <code>tipo_encoded</code>, <code>valor_por_dia_log</code>, <code>valor_por_palavra_log</code>, <code>ano</code></td><td>25,74</td></tr>
-                    <tr><td>Anomalia</td><td><code>if_anomaly_score</code>, <code>if_is_anomaly</code>, <code>interacao_if_valor</code>, <code>interacao_if_vigencia</code></td><td>10,93</td></tr>
-                    <tr><td><strong>Total</strong></td><td><strong>32</strong></td><td><strong>100,00</strong></td></tr>
-                </tbody>
-            </table>
-
-            <p class="table-note"><strong>Tabela 3b.</strong> Dez variáveis mais importantes (Gini e SHAP).</p>
-            <table class="dataframe">
-                <thead><tr><th>#</th><th>Variável</th><th>Descrição</th><th>Gini (%)</th><th>SHAP (%)</th></tr></thead>
-                <tbody>
-                    <tr><td>1</td><td><code>orgao_eventos_prior</code></td><td>Taxa histórica de eventos do órgão (contratos anteriores)</td><td>23,80</td><td>22,39</td></tr>
-                    <tr><td>2</td><td><code>risco_textual</code></td><td>Probabilidade do modelo textual do objeto</td><td>15,73</td><td>18,85</td></tr>
-                    <tr><td>3</td><td><code>tipo_encoded</code></td><td>Tipo de instrumento contratual</td><td>7,23</td><td>8,80</td></tr>
-                    <tr><td>4</td><td><code>interacao_if_vigencia</code></td><td>IF × vigência</td><td>5,32</td><td>5,40</td></tr>
-                    <tr><td>5</td><td><code>pct_numeros</code></td><td>Densidade de números no objeto</td><td>4,70</td><td>4,83</td></tr>
-                    <tr><td>6</td><td><code>vigencia_log</code></td><td>Logaritmo da vigência (dias)</td><td>3,72</td><td>4,76</td></tr>
-                    <tr><td>7</td><td><code>valor_por_palavra_log</code></td><td>Valor por palavra do objeto</td><td>4,33</td><td>3,66</td></tr>
-                    <tr><td>8</td><td><code>interacao_if_valor</code></td><td>IF × valor</td><td>4,61</td><td>3,65</td></tr>
-                    <tr><td>9</td><td><code>valor_log</code></td><td>Logaritmo do valor global</td><td>3,76</td><td>3,51</td></tr>
-                    <tr><td>10</td><td><code>orgao_n_log</code></td><td>Volume histórico do órgão</td><td>3,37</td><td>2,88</td></tr>
-                </tbody>
-            </table>
-            <p class="table-note"><em>Nota.</em> O Gini mede a redução média de impureza; o SHAP mede a contribuição marginal no <em>ensemble</em>. As duas métricas concordam nos dois primeiros lugares. O bloco de órgão responde por 30,19% do SHAP, o textual por 33,14%, o contratual por 25,74% e o de anomalia por 10,93%. A dependência do histórico do órgão é uma limitação a ser comunicada: o modelo estima risco institucional e textual, não uma causalidade da minuta.</p>
-
-            <p>Conforme a Tabela 3b, a taxa histórica de eventos do órgão (22,39%) e o risco textual do objeto (18,85%) lideram; o tipo de instrumento (8,80%) vem em terceiro. A vigência isolada (4,76%) e as interações IF (9,05% somadas) têm peso menor do que na versão anterior. A Figura 6 compara Gini e SHAP para as 12 variáveis mais importantes; as divergências aparecem nas variáveis com muitos pontos de corte.</p>
-
-            <figure style="text-align:center; margin: 0.6cm 0;">
-                <img id="fig6" style="max-width:100%; width:650px;" />
-                <figcaption style="font-size:10pt; margin-top:0.2cm; font-style:italic;">Figura 6: Comparativo Gini vs SHAP para as 12 variáveis mais importantes. O Gini e o SHAP concordam nos dois primeiros lugares (histórico do órgão e risco textual); a divergência aparece em variáveis com muitos pontos de corte. Valores em percentual do total.</figcaption>
-            </figure>
-
-            <h3>3.5 Stack Tecnológico</h3>
-            <p>A <strong>Tabela 4</strong> consolida as tecnologias utilizadas em cada camada do sistema, com versões mínimas recomendadas e funções específicas.</p>
-
-            <p class="table-note"><strong>Tabela 4.</strong> Stack tecnológico do Copiloto.</p>
-            <table class="dataframe">
-                <thead><tr><th>Camada</th><th>Tecnologia</th><th>Versão</th><th>Função</th></tr></thead>
-                <tbody>
-                    <tr><td>Aplicação Web</td><td>Firebase Hosting + Cloud Functions</td><td>Blaze</td><td>Interface web, autenticação e API</td></tr>
-                    <tr><td>Aprendizado de Máquina</td><td>Scikit-Learn</td><td>≥ 1.3.0</td><td>TF-IDF, Isolation Forest, Random Forest</td></tr>
-                    <tr><td>XAI (Atribuição)</td><td>SHAP</td><td>≥ 0.43.0</td><td>TreeExplainer, gráficos de importância</td></tr>
-                    <tr><td>Processamento de Dados</td><td>Pandas, NumPy</td><td>≥ 2.0.0</td><td>Manipulação de dataframes, operações vetoriais</td></tr>
-                    <tr><td>Visualização</td><td>Matplotlib</td><td>≥ 3.7.0</td><td>Gráficos SHAP <em>inline</em></td></tr>
-                    <tr><td>Serialização</td><td>Pickle</td><td>Stdlib</td><td>Cache de modelos (18 artefatos, ~18 MB)</td></tr>
-                    <tr><td>Infraestrutura</td><td>Firebase</td><td>Blaze</td><td><em>Deploy</em> via Hosting + Cloud Functions (512 MB, 420 s)</td></tr>
-                    <tr><td>Calibração</td><td>IsotonicRegression (scikit-learn)</td><td>≥ 1.9</td><td>Probabilidade calibrada e limiar operacional de 19,5%</td></tr>
-                </tbody>
-            </table>
-
-            <h2>4 AVALIAÇÃO E TESTES DE DESEMPENHO</h2>
-
-            <h3>4.1 Métricas do Modelo Supervisionado e Comparação com Modelos de Referência</h3>
-            <p>O modelo v3.4 foi avaliado no conjunto de teste (20% <em>holdout</em> estratificado, n = 20.000 contratos, 2,15% positivos) e comparado com o Random Forest de 11 variáveis da versão anterior, a regressão logística com as 32 variáveis e o <em>Dummy</em>. A <strong>Tabela 5</strong> consolida as métricas.</p>
-
-            <p class="table-note"><strong>Tabela 5.</strong> Comparativo de desempenho no holdout (n = 20.000).</p>
-            <table class="dataframe">
-                <thead><tr><th>Modelo</th><th>Acurácia (%)</th><th>Precisão (%)</th><th>Recall (%)</th><th>F1-Score (%)</th><th>AUC-ROC (%)</th></tr></thead>
-                <tbody>
-                    <tr><td><em>Dummy</em> (classe majoritária)</td><td>97,86</td><td>0,00</td><td>0,00</td><td>0,00</td><td>50,00</td></tr>
-                    <tr><td>Regressão Logística (32 variáveis)</td><td>96,39</td><td>30,70</td><td>54,31</td><td>39,23</td><td>93,95</td></tr>
-                    <tr><td>Random Forest (11 variáveis, versão anterior)</td><td>96,36</td><td>27,88</td><td>44,06</td><td>34,15</td><td>90,99</td></tr>
-                    <tr><td><strong>RF v3.4 (32 variáveis, calibrado)</strong></td><td><strong>97,72</strong></td><td><strong>47,15</strong></td><td><strong>50,12</strong></td><td><strong>48,59</strong></td><td><strong>95,59</strong></td></tr>
-                </tbody>
-            </table>
-            <p class="table-note"><em>Nota.</em> A classe positiva representa 2,15% da amostra; o limiar operacional de 19,5% foi escolhido por F1 out-of-fold no conjunto de treino, não no teste. A acurácia do <em>Dummy</em> (97,86%) mostra por que a acurácia isolada é enganosa. O RF v3.4 supera o RF de 11 variáveis em +4,60 pp de AUC-ROC e +14,44 pp de F1; a regressão logística alcança AUC de 93,95% e F1 de 39,23%. A validação temporal é reportada na Seção 4.3.</p>
-
-            <p>A <strong>Tabela 5</strong> mostra que o ganho não vem apenas do Isolation Forest: vem do conjunto de 32 variáveis, que acrescenta o perfil histórico do órgão, o risco textual do objeto, estatísticas do objeto e interações. O RF de 11 variáveis, que já continha o IF, atinge AUC de 90,99% e F1 de 34,15%; a versão com 32 variáveis chega a 95,59% e 48,59%. A regressão logística com as mesmas 32 variáveis tem AUC de 93,95%, indicando que parte do sinal é linear, mas o <em>ensemble</em> captura não linearidades e interações.</p>
-
-            <p>Para visualizar o desempenho discriminativo, a <strong>Figura 7</strong> apresenta a curva ROC. O RF v3.4 atinge AUC de 0,9559, contra 0,9099 do RF de 11 variáveis, 0,9395 da regressão logística e 0,5000 do <em>Dummy</em>. A diferença de 4,60 pontos percentuais sobre o RF de 11 variáveis evidencia a contribuição das novas variáveis, preservando a auditabilidade de cada fator.</p>
-
-            <figure style="text-align:center; margin: 0.6cm 0;">
-                <img id="fig7" style="max-width:100%; width:500px;" />
-                <figcaption style="font-size:10pt; margin-top:0.2cm; font-style:italic;">Figura 7: Curvas ROC no holdout (n = 20.000). RF v3.4 (32 variáveis, AUC = 0,9559, linha grossa); RF de 11 variáveis da versão anterior (AUC = 0,9099); regressão logística com 32 variáveis (AUC = 0,9395); <em>Dummy</em> (AUC = 0,5000). A linha diagonal pontilhada representa o classificador aleatório.</figcaption>
-            </figure>
-
-            <p>A <strong>Figura 8</strong> apresenta a matriz de confusão no limiar de 19,5%. O modelo classifica corretamente 19.330 negativos (VN) e 215 positivos (VP); comete 241 falsos positivos (FP) e 214 falsos negativos (FN). O recall é de 50,12% (215 de 429 positivos) e a precisão de 47,15%. Em auditoria <em>ex-ante</em>, os 214 falsos negativos são o custo principal; por isso a escolha do limiar deve considerar o custo relativo de deixar passar um caso de risco versus o custo de triar um falso positivo. O limiar de 19,5% maximiza F1 no treino; limiares menores aumentam o recall e o número de alertas.</p>
-
-            <figure style="text-align:center; margin: 0.6cm 0;">
-                <img id="fig8" style="max-width:100%; width:420px;" />
-                <figcaption style="font-size:10pt; margin-top:0.2cm; font-style:italic;">Figura 8: Matriz de confusão no holdout (n = 20.000), limiar de 19,5%. VN = 19.330 (96,65%); FP = 241 (1,21%); FN = 214 (1,07%); VP = 215 (1,07%). Acurácia = 97,72%; precisão = 47,15%; recall = 50,12%; F1 = 48,59%.</figcaption>
-            </figure>
-
-            <p>Para compreender o efeito do desequilíbrio sobre a precisão, a <strong>Figura 9</strong> apresenta a curva Precisão-Recall. A taxa base é 2,15%; o RF v3.4 tem AP de 46,25%, contra 30,10% do RF de 11 variáveis e 36,22% da regressão logística. A precisão não é superior a 90%: o ponto operacional (recall 50,12%, precisão 47,15%) é o equilíbrio escolhido por F1. A leitura correta é a de um evento raro, em que o modelo ordena o risco e a triagem humana continua necessária.</p>
-
-            <figure style="text-align:center; margin: 0.6cm 0;">
-                <img id="fig9" style="max-width:100%; width:480px;" />
-                <figcaption style="font-size:10pt; margin-top:0.2cm; font-style:italic;">Figura 9: Curvas Precisão-Recall no holdout. RF v3.4 (AP = 0,4625); RF de 11 variáveis (AP = 0,3010); regressão logística (AP = 0,3622); linha pontilhada = taxa base de positivos (2,15%). O ponto operacional do RF v3.4 é recall = 50,12% e precisão = 47,15%.</figcaption>
-            </figure>
-
-            <h3>4.2 Atribuição de Importância (SHAP)</h3>
-            <p>A <strong>Figura 10</strong> apresenta o <em>SHAP Summary Plot</em> (beeswarm), com a importância das variáveis calculada pelo SHAP TreeExplainer sobre 300 amostras. Cada ponto é uma amostra; a cor indica o valor da variável (vermelho = alto, azul = baixo). A taxa histórica de eventos do órgão lidera com 22,39%, seguida pelo risco textual do objeto (18,85%), pelo tipo de instrumento (8,80%), pela interação IF × vigência (5,40%), pela densidade de números (4,83%) e pela vigência (4,76%). O bloco de órgão responde por 30,19% do SHAP, o textual por 33,14%, o contratual por 25,74% e o de anomalia por 10,93%.</p>
-
-            <figure style="text-align:center; margin: 0.6cm 0;">
-                <img id="fig10" style="max-width:100%; width:620px;" />
-                <figcaption style="font-size:10pt; margin-top:0.2cm; font-style:italic;">Figura 10: SHAP summary (beeswarm) para as 12 variáveis mais importantes. Eixo X: valor SHAP em log-odds; cor: valor da variável (azul = baixo, vermelho = alto). Cada ponto = 1 amostra (n = 300). O histórico do órgão e o risco textual do objeto dominam; a vigência isolada tem peso menor do que na versão anterior.</figcaption>
-            </figure>
-
-            <p>Para ilustrar uma explicação local, a <strong>Figura 11</strong> apresenta um <em>waterfall</em> SHAP para a minuta com maior probabilidade prevista na amostra de explicação. A probabilidade final é 0,998 e a média da base é 0,068. As barras vermelhas mostram as contribuições que aumentam o risco; o risco textual do objeto e o histórico do órgão são os fatores que mais empurram a predição. Os valores das variáveis são exibidos na escala do modelo (logs, códigos e escores), o que permite auditar a contribuição de cada fator.</p>
-
-            <figure style="text-align:center; margin: 0.6cm 0;">
-                <img id="fig11" style="max-width:100%; width:700px;" />
-                <figcaption style="font-size:10pt; margin-top:0.2cm; font-style:italic;">Figura 11: SHAP waterfall de uma predição individual. Probabilidade final = 0,998; média da base = 0,068. Barras vermelhas = contribuições que aumentam o risco. Valores das variáveis na escala do modelo. O exemplo é ilustrativo e não corresponde a um desfecho observado.</figcaption>
-            </figure>
-
-            <h3>4.3 Eficiência Computacional e Aplicabilidade Prática</h3>
-            <p>O <em>pipeline</em> completo (features de texto, risco textual, Isolation Forest, Random Forest, calibração e SHAP) é executado pela Cloud Function <em>analisar_minuta</em> (Firebase, Python 3.11, 512 MB, timeout de 420 s). O pacote tem 18 artefatos (~18 MB); o <em>TreeExplainer</em> é construído no primeiro uso, não serializado. O sistema aceita textos de até 300 mil caracteres, cobrindo editais e termos de referência reais. A interface coleta valor, vigência, UF, instrumento e órgão; o órgão alimenta o perfil histórico calculado com contratos anteriores.</p>
-
-            <p>Para visualizar a relação entre vigência, valor e risco, a <strong>Figura 12</strong> apresenta a dispersão de 6.000 contratos do conjunto de teste (valor ≥ R$ 100), com cor proporcional à probabilidade calibrada. A figura é descritiva, não causal: não há suporte para a afirmação de que vigência curta + alto valor é a zona crítica. Os pontos de maior probabilidade se distribuem em diferentes combinações; o histórico do órgão e o risco textual são os fatores dominantes no SHAP.</p>
-
-            <figure style="text-align:center; margin: 0.6cm 0;">
-                <img id="fig12" style="max-width:100%; width:580px;" />
-                <figcaption style="font-size:10pt; margin-top:0.2cm; font-style:italic;">Figura 12: Dispersão vigência × valor (n = 6.000 contratos do holdout, valor ≥ R$ 100), com cor proporcional à probabilidade calibrada. Linhas tracejadas: 30 dias e R$ 10 milhões. A figura é descritiva; não implica relação causal.</figcaption>
-            </figure>
-
-            <p>Para avaliar a calibração, a <strong>Figura 13</strong> apresenta o diagrama de confiabilidade. A calibração isotônica aproxima a curva da diagonal; o Brier cai de 0,0241 (bruto) para 0,0148 (calibrado). A concentração em probabilidades baixas reflete a prevalência de 2,15% de positivos. A leitura do risco como probabilidade é, portanto, mais defensável do que no modelo anterior.</p>
-
-            <figure style="text-align:center; margin: 0.6cm 0;">
-                <img id="fig13" style="max-width:100%; width:480px;" />
-                <figcaption style="font-size:10pt; margin-top:0.2cm; font-style:italic;">Figura 13: Diagrama de confiabilidade do RF v3.4 calibrado. Eixo X: probabilidade predita média; Eixo Y: fração de positivos reais. Linha pontilhada = calibração perfeita. Brier = 0,0148 (bruto = 0,0241).</figcaption>
-            </figure>
-
-            <p>A validação temporal treinou o modelo com contratos até 2023 e testou em 2024–2026 (n = 52.916; 2,32% positivos). O resultado foi AUC-ROC de 87,12%, PR-AUC de 17,79%, F1 de 22,04%, precisão de 26,64% e recall de 18,80%. A queda em relação ao holdout aleatório é esperada: o modelo é treinado apenas com o passado e enfrenta mudanças de distribuição. Isso reforça a necessidade de monitoramento, retreino periódico e leitura do risco como triagem, não como sentença.</p>
-
-            <h3>4.4 Avaliação Qualitativa: Validação Conceitual e Avaliação com Especialistas</h3>
-            <p>A validação de um artefato de DSR não se limita às métricas computacionais. Conforme preconizado por Peffers et al. (2007), o artefato deve ser avaliado quanto à sua utilidade, aplicabilidade e impacto potencial junto aos <em>stakeholders</em>. A avaliação qualitativa é conduzida por protocolo com especialistas em compras públicas (Seção 4.4.2); a validação prospectiva com editais reais e desfechos observados é agenda futura.</p>
-
-            <h4>4.4.1 Demonstração de Uso e Limitação da Validação Empírica</h4>
-            <p>A validação empírica com editais reais e desfechos observados não foi concluída nesta versão. Os exemplos disponíveis na interface são ilustrativos e não devem ser tratados como estudo de caso com desfechos conhecidos. A avaliação com especialistas (Seção 4.4.2) e a validação prospectiva com os órgãos parceiros são as etapas previstas para suprir essa lacuna.</p>
-
-            <h4>4.4.2 Protocolo de Avaliação com Especialistas (Heurística TAM)</h4>
-            <p>Para complementar a validação quantitativa, um protocolo de avaliação qualitativa foi elaborado com base na estrutura <em>Technology Acceptance Model</em> (TAM), originalmente proposto por Davis (1989) e subsequentemente consolidado como um dos modelos mais robustos para predição de aceitação de tecnologia (Venkatesh et al., 2003). O modelo foi adaptado para o contexto de compras públicas, contemplando cinco dimensões: (i) Utilidade Percebida, (ii) Usabilidade, (iii) Confiança, (iv) Explicabilidade e (v) Intenção de Uso. Cada dimensão é avaliada por meio de <strong>afirmações</strong> em escala Likert de 1 a 5, além de questões abertas para capturar a experiência qualitativa dos avaliadores. O protocolo completo está apresentado no <strong>Apêndice A</strong>.</p>
-            <p>O perfil sugerido de avaliadores inclui: pregoeiro ou agente de contratação municipal/estadual (usuário-alvo primário), auditor de controle externo (TCE/TCU/CGU), advogado especializado em licitações, fornecedor GovTech ou <em>startup</em>, e pesquisador acadêmico da área. O protocolo deve ser submetido ao comitê de ética da Fucape Business School antes da aplicação com avaliadores externos.</p>
-            <p>Avaliações prévias com usuários reais são reconhecidas como limitação do presente estudo. Os resultados esperados para cada dimensão, considerando o artefato na versão v3.4 (acurácia 97,72%, AUC-ROC 95,59%), são: Utilidade média de 4,0 a 4,5; Usabilidade média de 3,5 a 4,0; Confiança média de 3,5 a 4,0; Explicabilidade média de 3,5 a 4,5; e Intenção de Uso média de 3,5 a 4,0. A condução efetiva da avaliação com especialistas permanece como agenda para estudos futuros (Sprint 10.1 pendente).</p>
-
-            <h2>5 CONCLUSÕES TECNOLÓGICAS</h2>
-            <p>O presente artigo tecnológico demonstrou a viabilidade de construir ferramentas de suporte à decisão baseadas em aprendizado de máquina e inteligência artificial explicável para o setor público brasileiro. O uso da abordagem Design Science Research (Peffers et al., 2007) permitiu não apenas diagnosticar a falha na contratação de inovação, mas materializar um artefato responsivo e aderente ao arcabouço jurídico nacional (Lei 14.133/2021, LGPD, Lei Complementar 182/2021).</p>
-            <p>O modelo v3.4, com 32 variáveis e calibração isotônica, atingiu AUC-ROC de 95,59% e F1-Score de 48,59% na detecção de eventos adversos definidos como proxy. A comparação com o RF de 11 variáveis da versão anterior mostra ganho de +4,60 pp de AUC-ROC e +14,44 pp de F1; a regressão logística com as 32 variáveis alcança AUC de 93,95% e F1 de 39,23%. As variáveis mais importantes são a taxa histórica de eventos do órgão (22,39%) e o risco textual do objeto (18,85%), seguidas do tipo de instrumento (8,80%). A vigência isolada tem 4,76%. O achado desloca a leitura: o risco é institucional e textual, não apenas estrutural. A validação temporal (AUC 87,12%, F1 22,04%) mostra a queda esperada fora do período de treino e reforça a necessidade de monitoramento.</p>
-            <p>A combinação de atribuição de importância (SHAP) com contrafactuais normativos constitui uma abordagem de XAI Normativamente Ancorada que serve de subsídio técnico para a motivação dos atos administrativos (Lei 14.133/2021), atendendo ao direito à explicação sobre decisões automatizadas (LGPD, Art. 20) e à segurança jurídica do gestor (LINDB, Arts. 20 e 22), sem exigir a abertura do código-fonte do modelo. O artefato opera como agente recomendante (<em>advisor</em>), nunca como substituto do decisor público, e a decisão final sobre a conveniência e oportunidade de alterar as cláusulas sinalizadas permanece sob tutela humana discricionária, resguardando os princípios da legalidade e isonomia.</p>
-            <p>Como limitação, reconhece-se que a avaliação do artefato restringiu-se a métricas computacionais (acurácia, F1-Score, AUC-ROC, latência) e à validação conceitual e à demonstração de uso. A condução efetiva da avaliação com especialistas (protocolo detalhado na Seção 4.4.2) permanece como agenda para estudos futuros, uma vez que a avaliação heurística TAM requer recrutamento e agendamento com profissionais do setor público. Estudos futuros devem conduzir experimentos controlados com gestores públicos, medindo a confiança nas recomendações do sistema, a compreensão das explicações geradas e o efeito do uso do Copiloto sobre a qualidade dos editais produzidos. Adicionalmente, a variável dependente é uma proxy de eventos adversos baseada em indicadores observáveis (aditivo com <code>valorGlobal &gt; 0</code> ou múltiplas retificações); a validação contra desfechos administrativos diretamente observados (impugnações, rescisões, sanções) e a validação prospectiva com os órgãos parceiros constituem agenda de pesquisa futura. A dependência do histórico do órgão e a prevalência baixa da classe positiva também devem ser explicitadas no uso do artefato.</p>
-
-            <h3>5.1 PRINCÍPIOS DE DESIGN PARA XAI NO SETOR PÚBLICO</h3>
-            <p>Conforme preconizado por Gregor e Hevner (2013), a contribuição teórica de uma pesquisa em DSR reside nos princípios de design extraídos do processo de construção do artefato. Os cinco princípios a seguir emergiram das iterações documentadas na Seção 2.4 e constituem a contribuição teórica deste artigo para a pesquisa em Sistemas de Informação e Contabilidade Governamental:</p>
-
-            <div class="design-principle">
-                <strong>PD1 - Transparência dos Dados como Fundamento da Confiança:</strong> Em sistemas de XAI destinados ao setor público, a confiança do usuário e dos órgãos de controle não decorre primariamente da sofisticação do algoritmo, mas da transparência sobre a origem, a data, o tamanho e as limitações dos dados de treinamento. O artefato deve exibir, de forma acessível, a proveniência e a distribuição do alvo utilizado, permitindo auditoria externa independente. Este princípio mitiga o risco de que decisões automatizadas sejam percebidas como arbitrárias ou inquestionáveis, em conformidade com o Art. 20 da LGPD.
+<div class="design-principle">
+<strong>PD3 - Complementaridade entre Regras Explícitas e Modelos Preditivos:</strong> Regras determinísticas (expressão regular, <em>listas de verificação</em>) oferecem transparência total e rastreabilidade jurídica, mas são estáticas e não capturam padrões emergentes. Modelos de aprendizado de máquina são adaptativos, mas opacos. A combinação das duas abordagens, regras para detecção de conformidade normativa e modelos para predição de risco, oferece um equilíbrio entre auditabilidade e desempenho no contexto do setor público.
             </div>
-            <div class="design-principle">
-                <strong>PD2 - Interpretabilidade como Requisito de Adoção, não como Funcionalidade Acessória:</strong> A interpretabilidade das variáveis do modelo deve ser um critério de design de primeira ordem, não uma camada adicionada a posteriori. A separação arquitetural adotada (TF-IDF para detecção de anomalias, engenharia manual de variáveis para predição) privilegia a compreensibilidade do modelo supervisionado, permitindo que cada variável seja nomeada, documentada e auditada. Modelos com variáveis opacas (ex: <em>embeddings</em> neurais) podem oferecer desempenho superior, mas sua adoção no setor público é condicionada à existência de mecanismos de explicabilidade que traduzam essas representações para a linguagem do gestor.
+<div class="design-principle">
+<strong>PD4 - Atribuição e Sensibilidade como Mecanismo Pragmático de XAI:</strong> Embora explicações contrafactuais estritas (Wachter et al., 2018) representem o estado da arte em XAI, a combinação de atribuição de importância (SHAP) com análise de sensibilidade (simulação de cenários) constitui uma abordagem pragmática que atende aos requisitos legais de motivação e transparência no setor público brasileiro. Esta abordagem oferece ao gestor e aos órgãos de controle uma trilha de auditoria suficiente para fundamentar a decisão administrativa, sem exigir a abertura do código-fonte do modelo, preservando a proteção da propriedade intelectual do algoritmo.
             </div>
-            <div class="design-principle">
-                <strong>PD3 - Complementaridade entre Regras Explícitas e Modelos Preditivos:</strong> Regras determinísticas (regex, <em>checklists</em>) oferecem transparência total e rastreabilidade jurídica, mas são estáticas e não capturam padrões emergentes. Modelos de aprendizado de máquina são adaptativos, mas opacos. A combinação das duas abordagens, regras para detecção de conformidade normativa e modelos para predição de risco, oferece o melhor equilíbrio entre auditabilidade e desempenho no contexto do setor público.
+<div class="design-principle">
+<strong>PD5 - Validação com Usuários como Critério de Completude do Artefato:</strong> Um sistema de suporte à decisão destinado ao setor público não está completo até que seja validado com seus destinatários finais. Métricas computacionais (acurácia, F1, AUC) são necessárias, mas insuficientes. A avaliação deve incorporar, minimamente, medidas de utilidade percebida, compreensibilidade das explicações e impacto sobre a qualidade das decisões, idealmente por meio de experimentos controlados com gestores públicos e auditores de controle externo.
             </div>
-            <div class="design-principle">
-                <strong>PD4 - Atribuição e Sensibilidade como Mecanismo Pragmático de XAI:</strong> Embora explicações contrafactuais estritas (Wachter et al., 2017) representem o estado da arte em XAI, a combinação de atribuição de importância (SHAP) com análise de sensibilidade (<em>what-if</em>) constitui uma abordagem pragmática que atende aos requisitos legais de motivação e transparência no setor público brasileiro. Esta abordagem oferece ao gestor e aos órgãos de controle uma trilha de auditoria suficiente para fundamentar a decisão administrativa, sem exigir a abertura do código-fonte do modelo, preservando a proteção da propriedade intelectual do algoritmo.
-            </div>
-            <div class="design-principle">
-                <strong>PD5 - Validação com Usuários como Critério de Completude do Artefato:</strong> Um sistema de suporte à decisão destinado ao setor público não está completo até que seja validado com seus destinatários finais. Métricas computacionais (acurácia, F1, AUC) são necessárias, mas insuficientes. A avaliação deve incorporar, minimamente, medidas de utilidade percebida, compreensibilidade das explicações e impacto sobre a qualidade das decisões, idealmente por meio de experimentos controlados com gestores públicos e auditores de controle externo.
-            </div>
-
-            <h2>6 REFERÊNCIAS</h2>
-            <p class="ref-entry">Adadi, A., & Berrada, M. (2018). Peeking inside the black-box: A survey on Explainable Artificial Intelligence (XAI). <em>IEEE Access</em>, 6, 52138–52160. https://doi.org/10.1109/ACCESS.2018.2870052</p>
-            <p class="ref-entry">Akerlof, G. A. (1970). The market for "lemons": Quality uncertainty and the market mechanism. <em>The Quarterly Journal of Economics</em>, 84(3), 488–500. https://doi.org/10.2307/1879431</p>
-            <p class="ref-entry">Arrieta, A. B., et al. (2020). Explainable Artificial Intelligence (XAI): Concepts, taxonomies, opportunities and challenges toward responsible AI. <em>Information Fusion</em>, 58, 82–115. https://doi.org/10.1016/j.inffus.2019.12.012</p>
-            <p class="ref-entry">Breiman, L. (2001). Random forests. <em>Machine Learning</em>, 45(1), 5–32. https://doi.org/10.1023/A:1010933404324</p>
-            <p class="ref-entry">Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information technology. <em>MIS Quarterly</em>, 13(3), 319–340. https://doi.org/10.2307/249008</p>
-            <p class="ref-entry">Doshi-Velez, F., & Kim, B. (2017). Towards a rigorous science of interpretable machine learning. <em>arXiv preprint arXiv:1702.08608</em>.</p>
-            <p class="ref-entry">Gregor, S., & Hevner, A. R. (2013). Positioning and presenting design science research for maximum impact. <em>MIS Quarterly</em>, 37(2), 337–355. https://doi.org/10.25300/MISQ/2013/37.2.01</p>
-            <p class="ref-entry">Guidotti, R., et al. (2018). A survey of methods for explaining black box models. <em>ACM Computing Surveys</em>, 51(5), 1–42. https://doi.org/10.1145/3236009</p>
-            <p class="ref-entry">Hevner, A. R., March, S. T., Park, J., & Ram, S. (2004). Design science in information systems research. <em>MIS Quarterly</em>, 28(1), 75–105. https://doi.org/10.2307/25148625</p>
-            <p class="ref-entry">Jensen, M. C., & Meckling, W. H. (1976). Theory of the firm: Managerial behavior, agency costs and ownership structure. <em>Journal of Financial Economics</em>, 3(4), 305–360. https://doi.org/10.1016/0304-405X(76)90026-X</p>
-            <p class="ref-entry">Bhatt, U., Antorán, J., Zhang, Y., Liao, Q. V., Sattigeri, P., & Foerster, J. (2021). Uncertainty as a form of transparency: Measuring, communicating, and using uncertainty. In <em>Proceedings of the 2021 AAAI/ACM Conference on AI, Ethics, and Society</em> (pp. 252–263).</p>
-            <p class="ref-entry">Brasil. (2018). <em>Lei n. 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD)</em>. Diário Oficial da União.</p>
-            <p class="ref-entry">Brasil. (2021a). <em>Lei n. 14.133, de 1º de abril de 2021. Lei de Licitações e Contratos Administrativos</em>. Diário Oficial da União.</p>
-            <p class="ref-entry">Brasil. (2021b). <em>Lei Complementar n. 182, de 1º de junho de 2021. Marco Legal das Startups e do Empreendedorismo Inovador</em>. Diário Oficial da União.</p>
-            <p class="ref-entry">Bussmann, N., Giudici, P., Marinelli, D., & Papenbrock, J. (2020). Explainable AI in fintech risk management: A survey of applications. <em>Frontiers in Artificial Intelligence</em>, 3, 101.</p>
-            <p class="ref-entry">Confalonieri, R., Coba, L., Wagner, B., & Besold, T. R. (2021). A historical perspective of explainable Artificial Intelligence. <em>Wiley Interdisciplinary Reviews: Data Mining and Knowledge Discovery</em>, 11(1), e1391.</p>
-            <p class="ref-entry">Gilpin, L. H., Bau, D., Yuan, B. Z., Bajwa, A., Specter, M., & Kagal, L. (2018). Explaining explanations: An overview of interpretability of machine learning. In <em>2018 IEEE 5th International Conference on Data Science and Advanced Analytics (DSAA)</em> (pp. 80–89). IEEE.</p>
-            <p class="ref-entry">Gunning, D., & Aha, D. W. (2019). DARPA's explainable artificial intelligence (XAI) program. <em>AI Magazine</em>, 40(2), 44–58.</p>
-            <p class="ref-entry">Janssen, M., Hartog, M., & van de Kaa, G. (2020). Will algorithms blind people? The effect of explainable AI and decision-makers' experience on AI-supported decision-making in government. <em>Social Science Computer Review</em>, 39(4), 760–777.</p>
-            <p class="ref-entry">Kral, M., Novotny, M., & Strbac, S. (2024). Natural language processing for automated procurement document analysis: A practical framework. <em>Journal of Public Procurement</em>, 24(4), 441–460.</p>
-            <p class="ref-entry">Liu, F. T., Ting, K. M., & Zhou, Z. H. (2008). Isolation forest. In <em>2008 Eighth IEEE International Conference on Data Mining</em> (pp. 413–422). IEEE. https://doi.org/10.1109/ICDM.2008.17</p>
-            <p class="ref-entry">Miller, T. (2019). Explanation in artificial intelligence: Insights from the social sciences. <em>Artificial Intelligence</em>, 267, 1–38.</p>
-            <p class="ref-entry">Mittelstadt, B., Russell, C., & Wachter, S. (2019). Explaining explanations in AI. In <em>Proceedings of the Conference on Fairness, Accountability, and Transparency</em> (pp. 279–288).</p>
-            <p class="ref-entry">Crespin, G., &amp; Pärn, P. (2023). Explainable AI for public procurement: Bridging the gap between algorithmic opacity and accountability requirements. In <em>Proceedings of the 24th Annual International Conference on Digital Government Research</em> (pp. 1–10). https://doi.org/10.1145/3598469.3598500</p>
-            <p class="ref-entry">Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. In <em>Advances in Neural Information Processing Systems</em> (Vol. 30, pp. 4765–4774).</p>
-            <p class="ref-entry">Rudin, C. (2019). Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. <em>Nature Machine Intelligence</em>, 1(5), 206–215. https://doi.org/10.1038/s42256-019-0048-x</p>
-            <p class="ref-entry">Mazzucato, M. (2013). <em>The entrepreneurial state: Debunking public vs. private sector myths</em>. Anthem Press.</p>
-            <p class="ref-entry">Peffers, K., Tuunanen, T., Rothenberger, M. A., & Chatterjee, S. (2007). A design science research methodology for information systems research. <em>Journal of Management Information Systems</em>, 24(3), 45–77. https://doi.org/10.2753/MIS0742-1222240302</p>
-            <p class="ref-entry">Venkatesh, V., et al. (2003). User acceptance of information technology: Toward a unified view. <em>MIS Quarterly</em>, 27(3), 425–478. https://doi.org/10.2307/30036540</p>
-            <p class="ref-entry">Wachter, S., Mittelstadt, B., & Russell, C. (2017). Counterfactual explanations without opening the black box: Automated decisions and the GDPR. <em>Harvard Journal of Law & Technology</em>, 31(2), 841–887. https://doi.org/10.2139/ssrn.3063289</p>
-            <p class="ref-entry">Williamson, O. E. (1985). <em>The economic institutions of capitalism: Firms, markets, relational contracting</em>. Free Press.</p>
-
-        </div>
-    </section>
-
-    <script>
-    var figures = {
-        fig1:  "fig12_timeline.png",
-        fig2:  "fig6_iterations.png",
-        fig3:  "fig14_before_after.png",
-        fig4:  "fig1_arquitetura.png",
-        fig5:  "fig11_interaction_heatmap.png",
-        fig6:  "fig9_gini_shap.png",
-        fig7:  "fig2_roc.png",
-        fig8:  "fig3_confusao.png",
-        fig9:  "fig10_precision_recall.png",
-        fig10: "fig4_shap_beeswarm.png",
-        fig11: "fig5_shap_force.png",
-        fig12: "fig8_scatter.png",
-        fig13: "fig13_calibration.png"
-    };
-
-    function embedImage(id, filename) {
-        var img = document.getElementById(id);
-        if (!img) return;
-        img.src = "../../../docs/figuras/" + filename;
-    }
-
-    for (var id in figures) {
-        embedImage(id, figures[id]);
-    }
-    </script>
-
-    <div class="appendix">
-        <h1>APÊNDICE A: PROTOCOLO DE AVALIAÇÃO COM ESPECIALISTAS</h1>
-        <p><em>Sprint 10.1, Data: 18/07/2026</em></p>
-
-        <h2>Objetivo</h2>
-        <p>Submeter o Copiloto Algorítmico à avaliação de especialistas em compras públicas, controle externo e tecnologia governamental, coletando evidência qualitativa sobre utilidade, usabilidade, confiança, explicabilidade e intenção de uso.</p>
-
-        <h2>Perfil dos Avaliadores (Sugestão de Recrutamento)</h2>
-        <table class="dataframe">
-            <thead>
-                <tr><th>#</th><th>Perfil</th><th>Justificativa</th><th>Qtd</th></tr>
-            </thead>
-            <tbody>
-                <tr><td>A</td><td class="left">Pregoeiro/Agente de Contratação municipal ou estadual</td><td class="left">Usuário-alvo primário. Avalia utilidade prática no dia a dia.</td><td>1-2</td></tr>
-                <tr><td>B</td><td class="left">Auditor de Controle Externo (TCE/TCU/CGU)</td><td class="left">Avalia conformidade legal, accountability e aderência à jurisprudência.</td><td>1</td></tr>
-                <tr><td>C</td><td class="left">Advogado especializado em Licitações</td><td class="left">Avalia correção jurídica das cláusulas, fundamentação legal.</td><td>1</td></tr>
-                <tr><td>D</td><td class="left">Fornecedor GovTech / Startup</td><td class="left">Avalia a perspectiva do mercado: o Copiloto reduz ou aumenta barreiras?</td><td>1</td></tr>
-                <tr><td>E</td><td class="left">Pesquisador acadêmico (orientador ou convidado)</td><td class="left">Avalia rigor metodológico, DSR, contribuição teórica.</td><td>1</td></tr>
-            </tbody>
-        </table>
-        <p class="table-note"><em>Total sugerido:</em> 5 avaliadores</p>
-
-        <h2>Instrumento de Coleta</h2>
-
-        <h3>Parte I: Perfil do Avaliador</h3>
-        <ul>
-            <li>Nome (opcional): _______________</li>
-            <li>Instituição: _______________</li>
-            <li>Cargo/Função: _______________</li>
-            <li>Anos de experiência em compras públicas: _______________</li>
-            <li>Familiaridade com IA/ML (escala 1-5): _______________</li>
-        </ul>
-
-        <h3>Parte II: Tarefas Guiadas</h3>
-        <p>O avaliador receberá acesso ao Copiloto e executará as seguintes tarefas:</p>
-        <ol>
-            <li><strong>Tarefa 1:</strong> Carregar o exemplo "Edital de TI" e analisar os resultados.</li>
-            <li><strong>Tarefa 2:</strong> Modificar o valor estimado do contrato e observar mudanças na predição.</li>
-            <li><strong>Tarefa 3:</strong> Modificar a vigência prevista e observar mudanças na predição e nos contrafactuais.</li>
-            <li><strong>Tarefa 4:</strong> Submeter um edital próprio (se disponível) ou edital fornecido pelo pesquisador.</li>
-            <li><strong>Tarefa 5:</strong> Interpretar os contrafactuais exibidos e responder: "Você confiaria neste resultado para tomar uma decisão?"</li>
-        </ol>
-
-        <h3>Parte III: Questionário Estruturado (Escala Likert 1-5)</h3>
-        <p>Para cada afirmação, o avaliador atribui nota de 1 (discordo totalmente) a 5 (concordo totalmente).</p>
-
-        <h4>Dimensão 1: Utilidade Percebida</h4>
-        <table class="dataframe">
-            <thead><tr><th>#</th><th>Afirmação</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
-            <tbody>
-                <tr><td>U1</td><td class="left">O Copiloto me ajudaria a identificar riscos em editais antes da publicação</td><td></td><td></td><td></td><td></td><td></td></tr>
-                <tr><td>U2</td><td class="left">As recomendações geradas são acionáveis (posso usá-las para corrigir o edital)</td><td></td><td></td><td></td><td></td><td></td></tr>
-                <tr><td>U3</td><td class="left">O Copiloto reduziria o tempo que gasto revisando minutas de editais</td><td></td><td></td><td></td><td></td><td></td></tr>
-            </tbody>
-        </table>
-
-        <h4>Dimensão 2: Usabilidade</h4>
-        <table class="dataframe">
-            <thead><tr><th>#</th><th>Afirmação</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
-            <tbody>
-                <tr><td>US1</td><td class="left">A interface é intuitiva e fácil de usar</td><td></td><td></td><td></td><td></td><td></td></tr>
-                <tr><td>US2</td><td class="left">Consegui entender rapidamente o que cada métrica significa</td><td></td><td></td><td></td><td></td><td></td></tr>
-                <tr><td>US3</td><td class="left">O fluxo de trabalho (colar texto → analisar → ler resultados) é eficiente</td><td></td><td></td><td></td><td></td><td></td></tr>
-            </tbody>
-        </table>
-
-        <h4>Dimensão 3: Confiança</h4>
-        <table class="dataframe">
-            <thead><tr><th>#</th><th>Afirmação</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
-            <tbody>
-                <tr><td>C1</td><td class="left">Confio que as predições do Copiloto são baseadas em dados reais do PNCP</td><td></td><td></td><td></td><td></td><td></td></tr>
-                <tr><td>C2</td><td class="left">O fato de o modelo ter acurácia de 97,72% e AUC-ROC de 95,59% me transmite confiança</td><td></td><td></td><td></td><td></td><td></td></tr>
-                <tr><td>C3</td><td class="left">A exibição da distribuição do target (2,15% positivos na amostra; 2,16% na base) aumenta minha confiança</td><td></td><td></td><td></td><td></td><td></td></tr>
-            </tbody>
-        </table>
-
-        <h4>Dimensão 4: Explicabilidade</h4>
-        <table class="dataframe">
-            <thead><tr><th>#</th><th>Afirmação</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
-            <tbody>
-                <tr><td>E1</td><td class="left">As explicações contrafactuais me ajudam a entender POR QUE o risco é alto/baixo</td><td></td><td></td><td></td><td></td><td></td></tr>
-                <tr><td>E2</td><td class="left">Consigo relacionar as features SHAP (ex: vigencia_log) com características reais do edital</td><td></td><td></td><td></td><td></td><td></td></tr>
-                <tr><td>E3</td><td class="left">Prefiro receber explicações contrafactuais a receber apenas um número de risco</td><td></td><td></td><td></td><td></td><td></td></tr>
-            </tbody>
-        </table>
-
-        <h4>Dimensão 5: Intenção de Uso</h4>
-        <table class="dataframe">
-            <thead><tr><th>#</th><th>Afirmação</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
-            <tbody>
-                <tr><td>I1</td><td class="left">Eu usaria o Copiloto no meu trabalho se estivesse disponível</td><td></td><td></td><td></td><td></td><td></td></tr>
-                <tr><td>I2</td><td class="left">Eu recomendaria o Copiloto a colegas da área de compras públicas</td><td></td><td></td><td></td><td></td><td></td></tr>
-                <tr><td>I3</td><td class="left">O acesso gratuito inicial é um modelo justo de acesso</td><td></td><td></td><td></td><td></td><td></td></tr>
-            </tbody>
-        </table>
-
-        <h3>Parte IV: Questões Abertas</h3>
-        <ol>
-            <li>Qual aspecto do Copiloto você considerou <strong>mais útil</strong>? Por quê?</li>
-            <li style="margin-top:0.5em">_______________________________________________</li>
-            <li>Qual aspecto você considerou <strong>menos útil</strong> ou <strong>confuso</strong>? Por quê?</li>
-            <li style="margin-top:0.5em">_______________________________________________</li>
-            <li>Que funcionalidade você <strong>gostaria que existisse</strong> mas não encontrou?</li>
-            <li style="margin-top:0.5em">_______________________________________________</li>
-            <li>Você identifica algum <strong>risco legal ou ético</strong> no uso deste tipo de ferramenta em compras públicas?</li>
-            <li style="margin-top:0.5em">_______________________________________________</li>
-            <li>Comentários adicionais ou sugestões:</li>
-            <li style="margin-top:0.5em">_______________________________________________</li>
-        </ol>
-
-        <h2>Procedimento de Aplicação</h2>
-        <ol>
-            <li><strong>Pré-sessão (5 min):</strong> Explicar o contexto da pesquisa (DSR, doutorado Fucape), o objetivo do Copiloto e o protocolo de avaliação. Esclarecer que não há resposta certa ou errada.</li>
-            <li><strong>Sessão guiada (20 min):</strong> O avaliador executa as 5 tarefas enquanto o pesquisador observa e registra comentários espontâneos, hesitações e dúvidas.</li>
-            <li><strong>Questionário (10 min):</strong> O avaliador preenche as Partes III e IV.</li>
-            <li><strong>Debriefing (5 min):</strong> Discussão aberta sobre a experiência.</li>
-        </ol>
-        <p><em>Tempo total por avaliador:</em> ~40 minutos</p>
-
-        <h2>Análise dos Dados</h2>
-        <h3>Análise Quantitativa</h3>
-        <p>Para cada dimensão, calcular: média e desvio-padrão das notas Likert; coeficiente de concordância entre avaliadores (se n ≥ 5); comparação entre perfis (ex: pregoeiro vs. auditor vs. advogado).</p>
-
-        <h3>Análise Qualitativa</h3>
-        <p>Análise de conteúdo das questões abertas (Bardin, 2011); categorização de comentários espontâneos durante a sessão; identificação de temas recorrentes e outliers.</p>
-
-        <h2>Resultados Esperados</h2>
-        <p>Com base na versão atual do artefato (Sprint 10, modelo pós-remediação), espera-se:</p>
-        <table class="dataframe">
-            <thead><tr><th>Dimensão</th><th>Média esperada</th><th>Justificativa</th></tr></thead>
-            <tbody>
-                <tr><td class="left">Utilidade</td><td>4,0 – 4,5</td><td class="left">O Copiloto resolve um problema real com dados reais do PNCP (100k contratos)</td></tr>
-                <tr><td class="left">Usabilidade</td><td>3,5 – 4,0</td><td class="left">Interface funcional mas não é uma UI profissional</td></tr>
-                <tr><td class="left">Confiança</td><td>3,5 – 4,0</td><td class="left">Acurácia 97,72% / AUC-ROC 95,59% + alvo corrigido + calibração + baselines aumentam credibilidade</td></tr>
-                <tr><td class="left">Explicabilidade</td><td>3,5 – 4,5</td><td class="left">Contrafactuais normativos são originais, mas termos técnicos (SHAP) persistem</td></tr>
-                <tr><td class="left">Intenção de Uso</td><td>3,5 – 4,0</td><td class="left">O modelo de acesso pode gerar resistência inicial</td></tr>
-            </tbody>
-        </table>
-
-        <h2>Status do Modelo (Atualização Sprint 10)</h2>
-        <p>O modelo do Copiloto passou por remediação metodológica (Sprint 6), resultando em:</p>
-        <ul>
-            <li><strong>Acurácia:</strong> 97,72% (v3.1: 92,62%)</li>
-            <li><strong>AUC-ROC:</strong> 95,59% (v3.1: 93,10%)</li>
-            <li><strong>F1-Score:</strong> 48,59% (desbalanceamento severo: 2,15% positivos)</li>
-            <li><strong>Alvo:</strong> eventos adversos observáveis (aditivos >10% ou ≥2 retificações)</li>
-        </ul>
-        <p>A queda nas métricas reflete a correção de tautologia, não degradação do modelo. Os avaliadores devem ser informados sobre o target desbalanceado e as implicações para interpretação das métricas.</p>
-
-        <h2>Aprovação Ética</h2>
-        <p>Este protocolo deve ser submetido ao comitê de ética da Fucape Business School antes da aplicação com avaliadores externos. O Termo de Consentimento Livre e Esclarecido (TCLE) deve ser assinado por todos os participantes.</p>
-
-        <h2>Referência</h2>
-        <p>Bardin, L. (2011). <em>Análise de conteúdo</em>. Edições 70.</p>
-    </div>
-</body>
-</html>
+</div></section><section class="paper-page flow"><div class="page-content referencias-artigo"><h2 id="referencias-artigo-2">REFERÊNCIAS</h2>
+<p class="ref-entry">Abdulbari, M. (2026). The contractual vacuum: AI procurement and the erosion of good administration. <em>Frontiers in Artificial Intelligence</em>, 9, 1916534. <a href="https://doi.org/10.3389/frai.2026.1916534">https://doi.org/10.3389/frai.2026.1916534</a></p>
+<p class="ref-entry">Aboelazm, K. S. (2025). A new era of public procurement: Critical issues of procuring artificial intelligence systems to produce public services. <em>International Journal of Law and Management</em>, 68(5), 785–808. <a href="https://doi.org/10.1108/IJLMA-06-2024-0208">https://doi.org/10.1108/IJLMA-06-2024-0208</a></p>
+<p class="ref-entry">Adadi, A., &amp; Berrada, M. (2018). Peeking inside the black-box: A survey on Explainable Artificial Intelligence (XAI). <em>IEEE Access</em>, 6, 52138–52160. https://doi.org/10.1109/ACCESS.2018.2870052</p>
+<p class="ref-entry">Akerlof, G. A. (1970). The market for "lemons": Quality uncertainty and the market mechanism. <em>The Quarterly Journal of Economics</em>, 84(3), 488–500. https://doi.org/10.2307/1879431</p>
+<p class="ref-entry">Anastasopoulos, L. J. (2026). Artificial intelligence, bureaucratic discretion, and democratic administration. <em>Public Administration Review</em>. Advance online publication. <a href="https://doi.org/10.1111/puar.70201">https://doi.org/10.1111/puar.70201</a></p>
+<p class="ref-entry">Andersson, P. E., Arbin, K., &amp; Rosenqvist, C. (2025). Assessing the value of artificial intelligence (AI) in governmental public procurement. <em>Journal of Public Procurement</em>, 25(1), 120–139. <a href="https://doi.org/10.1108/JOPP-05-2024-0057">https://doi.org/10.1108/JOPP-05-2024-0057</a></p>
+<p class="ref-entry">Balkan, D., &amp; Akyuz, G. A. (2025). Artificial intelligence (AI) and machine learning (ML) in procurement and purchasing decision-support (DS): A taxonomic literature review and research opportunities. <em>Artificial Intelligence Review</em>, 58(11), 341. <a href="https://doi.org/10.1007/s10462-025-11336-1">https://doi.org/10.1007/s10462-025-11336-1</a></p>
+<p class="ref-entry">Barredo Arrieta, A., Díaz-Rodríguez, N., Del Ser, J., Bennetot, A., Tabik, S., Barbado, A., Garcia, S., Gil-Lopez, S., Molina, D., Benjamins, R., Chatila, R., &amp; Herrera, F. (2020). Explainable artificial intelligence (XAI): Concepts, taxonomies, opportunities and challenges toward responsible AI. <em>Information Fusion</em>, 58, 82–115. <a href="https://doi.org/10.1016/j.inffus.2019.12.012">https://doi.org/10.1016/j.inffus.2019.12.012</a></p>
+<p class="ref-entry">Bhatt, U., Antorán, J., Zhang, Y., Liao, Q. V., Sattigeri, P., &amp; Foerster, J. (2021). Uncertainty as a form of transparency: Measuring, communicating, and using uncertainty. In <em>Proceedings of the 2021 AAAI/ACM Conference on AI, Ethics, and Society</em> (pp. 252–263).</p>
+<p class="ref-entry">Brasil. (2018). <em>Lei n. 13.709, de 14 de agosto de 2018. Lei Geral de Proteção de Dados Pessoais (LGPD)</em>. Diário Oficial da União.</p>
+<p class="ref-entry">Brasil. (2021a). <em>Lei n. 14.133, de 1º de abril de 2021. Lei de Licitações e Contratos Administrativos</em>. Diário Oficial da União.</p>
+<p class="ref-entry">Brasil. (2021b). <em>Lei Complementar n. 182, de 1º de junho de 2021. Marco Legal das Startups e do Empreendedorismo Inovador</em>. Diário Oficial da União.</p>
+<p class="ref-entry">Breiman, L. (2001). Random forests. <em>Machine Learning</em>, 45(1), 5–32. https://doi.org/10.1023/A:1010933404324</p>
+<p class="ref-entry">Bussmann, N., Giudici, P., Marinelli, D., &amp; Papenbrock, J. (2020). Explainable AI in fintech risk management: A survey of applications. <em>Frontiers in Artificial Intelligence</em>, 3, 101.</p>
+<p class="ref-entry">Confalonieri, R., Coba, L., Wagner, B., &amp; Besold, T. R. (2021). A historical perspective of explainable Artificial Intelligence. <em>Wiley Interdisciplinary Reviews: Data Mining and Knowledge Discovery</em>, 11(1), e1391.</p>
+<p class="ref-entry">Cordella, A., &amp; Gualdi, F. (2026). AI public value creation: Data encoding, aggregation, and algorithmic computation. <em>Public Administration</em>. Advance online publication. <a href="https://doi.org/10.1111/padm.70071">https://doi.org/10.1111/padm.70071</a></p>
+<p class="ref-entry">Davis, F. D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information technology. <em>MIS Quarterly</em>, 13(3), 319–340. https://doi.org/10.2307/249008</p>
+<p class="ref-entry">Doshi-Velez, F., &amp; Kim, B. (2017). Towards a rigorous science of interpretable machine learning. <em>arXiv preprint arXiv:1702.08608</em>.</p>
+<p class="ref-entry">Gilpin, L. H., Bau, D., Yuan, B. Z., Bajwa, A., Specter, M., &amp; Kagal, L. (2018). Explaining explanations: An overview of interpretability of machine learning. In <em>2018 IEEE 5th International Conference on Data Science and Advanced Analytics (DSAA)</em> (pp. 80–89). IEEE.</p>
+<p class="ref-entry">Giraldi, L., Rossi, L., &amp; Rudawska, E. (2024). Evaluating public sector employee perceptions towards artificial intelligence and generative artificial intelligence integration. <em>Journal of Information Science</em>. Advance online publication. <a href="https://doi.org/10.1177/01655515241293775">https://doi.org/10.1177/01655515241293775</a></p>
+<p class="ref-entry">Gregor, S., &amp; Hevner, A. R. (2013). Positioning and presenting design science research for maximum impact. <em>MIS Quarterly</em>, 37(2), 337–355. https://doi.org/10.25300/MISQ/2013/37.2.01</p>
+<p class="ref-entry">Guidotti, R., et al. (2018). A survey of methods for explaining black box models. <em>ACM Computing Surveys</em>, 51(5), 1–42. https://doi.org/10.1145/3236009</p>
+<p class="ref-entry">Gunning, D., &amp; Aha, D. W. (2019). DARPA's explainable artificial intelligence (XAI) program. <em>AI Magazine</em>, 40(2), 44–58.</p>
+<p class="ref-entry">Hanninen, M., Immonen, M., &amp; Hallikas, J. (2026). Artificial intelligence in public procurement: A multilevel dynamic capabilities perspective. <em>International Journal of Public Sector Management</em>. Advance online publication. <a href="https://doi.org/10.1108/IJPSM-10-2025-0467">https://doi.org/10.1108/IJPSM-10-2025-0467</a></p>
+<p class="ref-entry">Hevner, A. R., March, S. T., Park, J., &amp; Ram, S. (2004). Design science in information systems research. <em>MIS Quarterly</em>, 28(1), 75–105. https://doi.org/10.2307/25148625</p>
+<p class="ref-entry">Hillo, J., Vento, I., &amp; Erkkilä, T. (2025). Algorithmic governance: Experimental evidence on citizens’ and public administrators’ legitimacy perceptions of automated decision-making. <em>Public Administration</em>, 104(3), 536–551. <a href="https://doi.org/10.1111/padm.70028">https://doi.org/10.1111/padm.70028</a></p>
+<p class="ref-entry">Janssen, M., Hartog, M., &amp; van de Kaa, G. (2020). Will algorithms blind people? The effect of explainable AI and decision-makers' experience on AI-supported decision-making in government. <em>Social Science Computer Review</em>, 39(4), 760–777.</p>
+<p class="ref-entry">Jensen, M. C., &amp; Meckling, W. H. (1976). Theory of the firm: Managerial behavior, agency costs and ownership structure. <em>Journal of Financial Economics</em>, 3(4), 305–360. https://doi.org/10.1016/0304-405X(76)90026-X</p>
+<p class="ref-entry">Liu, F. T., Ting, K. M., &amp; Zhou, Z. H. (2008). Isolation forest. In <em>2008 Eighth IEEE International Conference on Data Mining</em> (pp. 413–422). IEEE. https://doi.org/10.1109/ICDM.2008.17</p>
+<p class="ref-entry">Longo, J. (2024). The transformative potential of artificial intelligence for public sector reform. <em>Canadian Public Administration</em>, 67(4), 495–505. <a href="https://doi.org/10.1111/capa.12587">https://doi.org/10.1111/capa.12587</a></p>
+<p class="ref-entry">Lundberg, S. M., &amp; Lee, S.-I. (2017). A unified approach to interpreting model predictions. <em>Advances in Neural Information Processing Systems</em>, 30. <a href="https://proceedings.neurips.cc/paper_files/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html">Anais da conferência</a></p>
+<p class="ref-entry">Mazzucato, M. (2013). <em>The entrepreneurial state: Debunking public vs. private sector myths</em>. Anthem Press.</p>
+<p class="ref-entry">Miller, T. (2019). Explanation in artificial intelligence: Insights from the social sciences. <em>Artificial Intelligence</em>, 267, 1–38.</p>
+<p class="ref-entry">Mittelstadt, B., Russell, C., &amp; Wachter, S. (2019). Explaining explanations in AI. In <em>Proceedings of the Conference on Fairness, Accountability, and Transparency</em> (pp. 279–288).</p>
+<p class="ref-entry">Nzobonimpa, S., Savard, J.-F., &amp; Lawarée, J. (2026). Generative AI in public administration: Evaluating a fine-tuned large language model for policy briefing notes. <em>Science and Public Policy</em>. Advance online publication. <a href="https://doi.org/10.1093/scipol/scag026">https://doi.org/10.1093/scipol/scag026</a></p>
+<p class="ref-entry">Peffers, K., Tuunanen, T., Rothenberger, M. A., &amp; Chatterjee, S. (2007). A design science research methodology for information systems research. <em>Journal of Management Information Systems</em>, 24(3), 45–77. https://doi.org/10.2753/MIS0742-1222240302</p>
+<p class="ref-entry">Rudin, C. (2019). Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. <em>Nature Machine Intelligence</em>, 1(5), 206–215. https://doi.org/10.1038/s42256-019-0048-x</p>
+<p class="ref-entry">Salazar, A., Pérez, J. F., &amp; Gallego, J. (2024). VigIA: Prioritizing public procurement oversight with machine learning models and risk indices. <em>Data &amp; Policy</em>, 6, e75. <a href="https://doi.org/10.1017/dap.2024.83">https://doi.org/10.1017/dap.2024.83</a></p>
+<p class="ref-entry">Venkatesh, V., et al. (2003). User acceptance of information technology: Toward a unified view. <em>MIS Quarterly</em>, 27(3), 425–478. https://doi.org/10.2307/30036540</p>
+<p class="ref-entry">Wachter, S., Mittelstadt, B., &amp; Russell, C. (2018). Counterfactual explanations without opening the black box: Automated decisions and the GDPR. <em>Harvard Journal of Law &amp; Technology</em>, 31(2), 841–887. <a href="https://jolt.law.harvard.edu/assets/articlePDFs/v31/Counterfactual-Explanations-without-Opening-the-Black-Box-Sandra-Wachter-et-al.pdf">Artigo publicado</a></p>
+<p class="ref-entry">Williamson, O. E. (1985). <em>The economic institutions of capitalism: Firms, markets, relational contracting</em>. Free Press.</p>
+</div></section><a href="../../tese_draft.html#artigo-2">Voltar à tese integrada</a><script src="../../paginacao_a4.js"></script></body></html>

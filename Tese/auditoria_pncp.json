@@ -1,0 +1,318 @@
+{
+  "semente": 42,
+  "sklearn": "1.9.0",
+  "sha256_amostra": "05db8fd48f512592039f792bd395075961b85e3111ca5e5fb461e93b0017026a",
+  "ano_populacao": {
+    "2024": 285680,
+    "2023": 240746,
+    "2022": 43103,
+    "2026": 33049,
+    "2025": 5890,
+    "2021": 5799,
+    "20024": 3,
+    "2028": 1,
+    "20203": 1,
+    "2027": 1,
+    "2302": 1,
+    "20204": 1,
+    "2203": 1,
+    "4761": 1,
+    "2029": 1,
+    "10488": 1,
+    "20224": 1,
+    "20223": 1
+  },
+  "ano_amostra": {
+    "2024": 46647,
+    "2023": 39201,
+    "2022": 6898,
+    "2026": 5286,
+    "2021": 985,
+    "2025": 980,
+    "20203": 1,
+    "2302": 1,
+    "20024": 1
+  },
+  "n_recorte": 94711,
+  "amostra_inferencial_por_ano": {
+    "2021": {
+      "size": 635,
+      "sum": 4
+    },
+    "2022": {
+      "size": 5851,
+      "sum": 111
+    },
+    "2023": {
+      "size": 32927,
+      "sum": 753
+    },
+    "2024": {
+      "size": 29065,
+      "sum": 911
+    },
+    "2025": {
+      "size": 926,
+      "sum": 178
+    }
+  },
+  "diagnostico": {
+    "composto": {
+      "n": 69404,
+      "eventos": 1957,
+      "or": 1.496944266694424,
+      "ic95_agrupado": [
+        1.127212449905968,
+        1.9879501311187942
+      ],
+      "p": 0.0053146889999119845,
+      "probabilidades_padronizadas": [
+        0.0278667241700163,
+        0.040226624498543855
+      ]
+    },
+    "aditivo": {
+      "n": 69404,
+      "eventos": 17,
+      "or": 3.7235084411280785e-10,
+      "ic95_agrupado": [
+        1.6268959308535415e-125,
+        8.522066376967343e+105
+      ],
+      "p": 0.8727236175676187,
+      "probabilidades_padronizadas": [
+        0.00025161281292778343,
+        9.37488870813632e-14
+      ]
+    },
+    "retificacoes": {
+      "n": 69404,
+      "eventos": 1947,
+      "or": 1.5042164988243056,
+      "ic95_agrupado": [
+        1.1325126904905036,
+        1.9979178108417186
+      ],
+      "p": 0.004813522879773722,
+      "probabilidades_padronizadas": [
+        0.02771928024929102,
+        0.04019308841492781
+      ]
+    },
+    "sem_filtro_vigencia": {
+      "n": 94711,
+      "eventos": 2048,
+      "or": 1.4835713494200964,
+      "ic95_agrupado": [
+        1.1139601756912125,
+        1.9758192409835968
+      ],
+      "p": 0.006971946139928692,
+      "probabilidades_padronizadas": [
+        0.021383399750980584,
+        0.030651281994678307
+      ]
+    },
+    "sem_cinco_orgaos_mais_frequentes": {
+      "n": 66533,
+      "eventos": 1954,
+      "or": 1.4815281200530879,
+      "ic95_agrupado": [
+        1.114465557391812,
+        1.9694871285612714
+      ],
+      "p": 0.0068088058813053675,
+      "probabilidades_padronizadas": [
+        0.029032462488606477,
+        0.04147967545291257
+      ]
+    }
+  },
+  "aleatorio_por_objeto": {
+    "n_treino": 75970,
+    "n_teste": 18741,
+    "configuracao_rf": {
+      "ajuste": 49816,
+      "calibracao": 26154,
+      "variaveis": 28
+    },
+    "dicionario": {
+      "n": 18741,
+      "positivos": 470,
+      "alertas": 938,
+      "acertos": 28,
+      "perdidos": 442,
+      "precisao": 0.029850746268656716,
+      "revocacao": 0.059574468085106386,
+      "f1": 0.03977272727272727,
+      "alertas_por_mil": 50.05069099834587,
+      "acertos_por_mil": 1.4940504775625634,
+      "perdidos_por_mil": 23.584653967237607,
+      "roc_auc": 0.5095572916969922,
+      "pr_auc_ap": 0.02632699631891719,
+      "brier": 0.0347366736033296
+    },
+    "logistica_textual": {
+      "n": 18741,
+      "positivos": 470,
+      "alertas": 938,
+      "acertos": 137,
+      "perdidos": 333,
+      "precisao": 0.1460554371002132,
+      "revocacao": 0.29148936170212764,
+      "f1": 0.19460227272727273,
+      "alertas_por_mil": 50.05069099834587,
+      "acertos_por_mil": 7.310175550931113,
+      "perdidos_por_mil": 17.768528893869057,
+      "roc_auc": 0.8550435698007656,
+      "pr_auc_ap": 0.11452634137551522,
+      "brier": 0.023394977544358795
+    },
+    "rf_sem_historico": {
+      "n": 18741,
+      "positivos": 470,
+      "alertas": 938,
+      "acertos": 190,
+      "perdidos": 280,
+      "precisao": 0.2025586353944563,
+      "revocacao": 0.40425531914893614,
+      "f1": 0.26988636363636365,
+      "alertas_por_mil": 50.05069099834587,
+      "acertos_por_mil": 10.138199669174536,
+      "perdidos_por_mil": 14.940504775625634,
+      "roc_auc": 0.8871121775351476,
+      "pr_auc_ap": 0.18033333827147732,
+      "brier": 0.022213790383926065,
+      "brier_bruto": 0.034418562214214604
+    },
+    "rf_sem_historico_e_risco_textual": {
+      "n": 18741,
+      "positivos": 470,
+      "alertas": 938,
+      "acertos": 181,
+      "perdidos": 289,
+      "precisao": 0.1929637526652452,
+      "revocacao": 0.3851063829787234,
+      "f1": 0.2571022727272727,
+      "alertas_por_mil": 50.05069099834587,
+      "acertos_por_mil": 9.657969158529427,
+      "perdidos_por_mil": 15.420735286270743,
+      "roc_auc": 0.8881749592715815,
+      "pr_auc_ap": 0.17568741848609026,
+      "brier": 0.022439042774061422,
+      "brier_bruto": 0.03468593692043278
+    },
+    "rf_sem_historico_e_anomalia": {
+      "n": 18741,
+      "positivos": 470,
+      "alertas": 938,
+      "acertos": 196,
+      "perdidos": 274,
+      "precisao": 0.208955223880597,
+      "revocacao": 0.41702127659574467,
+      "f1": 0.2784090909090909,
+      "alertas_por_mil": 50.05069099834587,
+      "acertos_por_mil": 10.458353342937944,
+      "perdidos_por_mil": 14.620351101862227,
+      "roc_auc": 0.8995241849367153,
+      "pr_auc_ap": 0.1851767388762961,
+      "brier": 0.02214225461650382,
+      "brier_bruto": 0.03648164999586881
+    },
+    "brier_prevalencia_treino": 0.02446831626919309
+  },
+  "temporal_objetos_ineditos": {
+    "n_treino": 47084,
+    "n_teste": 37313,
+    "configuracao_rf": {
+      "ajuste": 39877,
+      "calibracao": 7207,
+      "variaveis": 28
+    },
+    "dicionario": {
+      "n": 37313,
+      "positivos": 1112,
+      "alertas": 1866,
+      "acertos": 82,
+      "perdidos": 1030,
+      "precisao": 0.04394426580921758,
+      "revocacao": 0.0737410071942446,
+      "f1": 0.055070517125587644,
+      "alertas_por_mil": 50.00938010880926,
+      "acertos_por_mil": 2.1976254924557126,
+      "perdidos_por_mil": 27.604320210114437,
+      "roc_auc": 0.5115646523139489,
+      "pr_auc_ap": 0.03144963847631848,
+      "brier": 0.04288049741377
+    },
+    "logistica_textual": {
+      "n": 37313,
+      "positivos": 1112,
+      "alertas": 1866,
+      "acertos": 228,
+      "perdidos": 884,
+      "precisao": 0.12218649517684887,
+      "revocacao": 0.20503597122302158,
+      "f1": 0.15312290127602418,
+      "alertas_por_mil": 50.00938010880926,
+      "acertos_por_mil": 6.110470881462225,
+      "perdidos_por_mil": 23.691474821107924,
+      "roc_auc": 0.7753339468145382,
+      "pr_auc_ap": 0.10811418876133952,
+      "brier": 0.027803980083936693
+    },
+    "rf_sem_historico": {
+      "n": 37313,
+      "positivos": 1112,
+      "alertas": 1866,
+      "acertos": 339,
+      "perdidos": 773,
+      "precisao": 0.18167202572347266,
+      "revocacao": 0.30485611510791366,
+      "f1": 0.22766957689724648,
+      "alertas_por_mil": 50.00938010880926,
+      "acertos_por_mil": 9.085305389542519,
+      "perdidos_por_mil": 20.716640313027632,
+      "roc_auc": 0.8044148215032019,
+      "pr_auc_ap": 0.1282428786995105,
+      "brier": 0.02962583067921392,
+      "brier_bruto": 0.060459950618286365
+    },
+    "rf_sem_historico_e_risco_textual": {
+      "n": 37313,
+      "positivos": 1112,
+      "alertas": 1866,
+      "acertos": 311,
+      "perdidos": 801,
+      "precisao": 0.16666666666666666,
+      "revocacao": 0.27967625899280574,
+      "f1": 0.2088650100738751,
+      "alertas_por_mil": 50.00938010880926,
+      "acertos_por_mil": 8.334896684801544,
+      "perdidos_por_mil": 21.467049017768606,
+      "roc_auc": 0.7907086115312607,
+      "pr_auc_ap": 0.1126286518965966,
+      "brier": 0.031141201285392325,
+      "brier_bruto": 0.06635080086058673
+    },
+    "rf_sem_historico_e_anomalia": {
+      "n": 37313,
+      "positivos": 1112,
+      "alertas": 1866,
+      "acertos": 354,
+      "perdidos": 758,
+      "precisao": 0.18971061093247588,
+      "revocacao": 0.3183453237410072,
+      "f1": 0.23774345198119542,
+      "alertas_por_mil": 50.00938010880926,
+      "acertos_por_mil": 9.487310052796612,
+      "perdidos_por_mil": 20.31463564977354,
+      "roc_auc": 0.812427686921483,
+      "pr_auc_ap": 0.1356963185870375,
+      "brier": 0.029195614854680058,
+      "brier_bruto": 0.0640003919850075
+    },
+    "brier_prevalencia_treino": 0.02902041839151877
+  },
+  "objetos_repetidos_excluidos_teste_temporal": 10314
+}

@@ -1,5 +1,9 @@
 # HANDOFF — Tese e PubliCopilot
 
+**Decisão de 01/12/2026** — O plano vigente está em [Sprints para a versão definitiva](PENDENCIAS_TESE.md#sprints-para-a-versão-definitiva). A tese será fechada com a evidência documental e retrospectiva. A pesquisa com servidores das instituições usuárias do PubliCopilot passa à agenda futura. As pendências e a ordem de execução deste handoff registram o estado anterior.
+
+**Atualização de 01/12/2026:** incorporadas 25 referências de 2024–2026 (ver `CHANGELOG.md`); auditoria Crossref com 50 DOIs e 0 erros; lista consolidada com 80 referências; os três HTMLs avulsos foram resincronizados. **Concluído em 01/12/2026:** ajuste de H1–H4, Quadro 1 e interpretação; especificação principal em 69.404 (OR 1,497 [1,127; 1,988]) e 73.354 como sensibilidade; Tabelas 1, 4, 5, 6 e 7, dados canônicos e figuras 5–7 atualizados; plano em `Tese/PLANO_HIPOTESES_RESULTADOS.md` e registro completo em `Tese/REGISTRO_SESSAO_2026-12-01.md`. **Revisão linguística:** anglicismos evitáveis traduzidos; nomes próprios/siglas preservados; dicionário corrigido (17 entradas; sensibilidade 8.442) e coorte de 2025 documentada. PDF com **128 páginas** (romanos i–xiv; arábicos 1–113).
+
 **Última atualização:** 30/11/2026
 **Objetivo deste arquivo:** registrar o que foi feito, as decisões, os números canônicos e o que falta, para retomada futura sem depender da memória da sessão.
 
@@ -7,7 +11,7 @@
 
 ## 1. Estado em uma frase
 
-A tese foi **integrada com os três artigos completos**, todos os entregáveis passaram a usar a **base única de 614.281 contratos** e o modelo **v3.4**, o PDF final tem **112 páginas / 91 referências**, e o trabalho foi commitado e enviado ao GitHub. A submissão ao **CTDG-SI 2027 foi abandonada** por decisão do autor em 30/11/2026 (o pacote fica como rascunho).
+A tese foi **integrada com os três artigos completos**, todos os entregáveis passaram a usar a **base única de 614.281 contratos** e o modelo **v3.4**, o PDF de 01/12 tem **128 páginas**; a lista consolidada tem **80 referências**, e o trabalho foi commitado e enviado ao GitHub. A submissão ao **CTDG-SI 2027 foi abandonada** por decisão do autor em 30/11/2026 (o pacote fica como rascunho).
 
 ---
 
@@ -45,30 +49,30 @@ Arquivos de referência:
 | Top 10 órgãos | 68,44% do valor |
 | Amostra | 100.000 (1.311 complexas; 1,311%) |
 | Positivos na amostra (alvo estrito) | 2.146 (2,146%) |
-| Amostra inferencial (vigência ≥ 30) | 73.354 (1.187 complexas; 2.052 eventos) |
+| Amostra inferencial (2021–2025; vigência ≥ 30) | **69.404** (1.071 marcações; 1.957 eventos); 73.354 como sensibilidade sem filtro de ano |
 
 ### Artigo 1 — resultados principais
 
 | Métrica | Valor |
 |---|---|
-| Taxa de eventos — complexas | 7,077% |
-| Taxa de eventos — normais | 2,727% |
-| OR bruto | 2,716 (z = 9,014) |
-| OR de `is_complexa` (Modelo 1) | **1,5093** [1,1914; 1,9119] |
-| OR de `vigencia_log` | 1,4678 [1,3879; 1,5523] |
-| OR de `valor_log` | 1,3089 [1,2880; 1,3301] |
-| Pseudo R² / AUC (Modelo 1) | 0,0905 / 0,7476 |
-| OR de `is_complexa` (Modelo 2, + esfera) | 1,3815 [1,0881; 1,7540] |
-| OR de `is_complexa` (Modelo 3) | 1,5572 [1,2127; 1,9995] |
-| Interação `is_complexa × alto_orcamento` | **0,5378** [0,3274; 0,8835] (p = 0,0143) |
-| Pseudo R² / AUC (Modelo 3) | 0,1016 / 0,7574 |
-| IPTW ATT | **+1,668 pp** [0,342; 3,100] |
-| Erros-padrão clusterizados por órgão | OR 1,5093 [1,1591; 1,9653] |
+| Taxa de eventos — com marcação | 7,376% |
+| Taxa de eventos — sem marcação | 2,748% |
+| OR bruto | 2,818 (z = 9,079) |
+| OR de `is_complexa` (Modelo 1, 69.404) | **1,4969** [1,1272; 1,9880] |
+| OR de `vigencia_log` | 1,4521 [1,1672; 1,8065] |
+| OR de `valor_log` | 1,3196 [1,2611; 1,3807] |
+| Pseudo R² / AUC (Modelo 1) | 0,1094 / 0,7602 |
+| OR de `is_complexa` (Modelo 2, + esfera) | 1,3611 [1,0268; 1,8042] |
+| OR de `is_complexa` (Modelo 3) | 1,5686 [1,1772; 2,0903] |
+| Interação `is_complexa × alto_orcamento` | **0,5185** [0,2924; 0,9196] (p = 0,0247) |
+| Pseudo R² / AUC (Modelo 3) | 0,1257 / 0,7784 |
+| IPTW ATT | **+1,503 pp** [0,142; 3,083] |
+| Erros-padrão clusterizados por órgão | Modelo 1 já usa erros agrupados: OR 1,4969 [1,1272; 1,9880] |
 
 **Definições:**
-- Compra complexa: classificação NLP por dicionário semântico de 16 termos (inovação/tecnologia/sustentabilidade).
-- Alvo estrito: aditivo de valor com `valorGlobal > 0` **ou** múltiplas retificações.
-- Filtro inferencial: vigência ≥ 30 dias.
+- Marcação temática: classificação provisória por dicionário de termos de inovação, tecnologia e sustentabilidade.
+- Alterações contratuais registradas: aditivo de valor com `valorGlobal > 0` e `valorAcumulado > valorGlobal × 1,10` **ou** duas ou mais retificações.
+- Filtro inferencial: 2021–2025 e vigência ≥ 30 dias (n = 69.404); 73.354 como sensibilidade sem filtro de ano.
 - **Cox removido**: a vigência planejada não é tempo-até-evento observado.
 - **PSM 1:1 substituído por IPTW** (ATT com pesos estabilizados).
 
@@ -115,7 +119,7 @@ Arquivos de referência:
 `Tese/tese_draft.html` e `Tese/tese_draft.pdf`
 - 3 artigos completos nos capítulos 3, 4 e 5.
 - 38 seções; 91 referências consolidadas; listas de figuras/tabelas; sumário com páginas.
-- PDF com 112 páginas, numeração romana (i–xv) na pré-textual e arábica (1–97) no corpo.
+- PDF com 128 páginas, numeração romana na pré-textual e arábica no corpo.
 
 ### Documentos de apoio
 - `material_suplementar.md`: métricas v3.4 e base 614.281.
@@ -184,7 +188,7 @@ Ficaram **fora** desses commits as mudanças antigas de `Artigos/`, `Base_de_Dad
 
 ### Consistência e qualidade
 5. Auditoria final de todas as referências do Artigo 2 e do Produto (as do Artigo 1 já foram revisadas).
-6. Conferir se o `tese_draft.pdf` final será o PDF de depósito (hoje ele tem 112 páginas e sumário com páginas).
+6. Conferir se o `tese_draft.pdf` final será o PDF de depósito (hoje ele tem 128 páginas e sumário com páginas).
 7. Atualizar `docs/context.md`/`docs/resumo_orientador.md` se houver novas mudanças.
 
 ### Produto e segurança

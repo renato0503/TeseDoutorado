@@ -1,5 +1,7 @@
 ﻿# ARTIGO CIENTÍFICO 1: O Diagnóstico Empírico das Compras Complexas
 
+> **Documento legado.** A versão vigente é o HTML `Tese/artigos_tese/01-Artigo-Cientifico-Diagnostico/artigo_01_diagnostico.html` (sincronizado em 01/12/2026). Este arquivo não é a fonte da tese e não deve ser usado para conferência de números.
+
 **TÍTULO PROVISÓRIO:** 
 Determinantes do Sucesso e Fracasso em Compras Públicas Complexas: Uma Análise Empírica em Larga Escala das Entidades Governamentais no Brasil.
 

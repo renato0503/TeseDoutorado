@@ -1,0 +1,126 @@
+{
+  "holdout": {
+    "limiar": 0.195,
+    "auc_roc": 0.9559,
+    "pr_auc": 0.4625,
+    "acuracia": 0.9772,
+    "f1": 0.4859,
+    "precisao": 0.4715,
+    "recall": 0.5012,
+    "brier": 0.0148,
+    "vn": 19330,
+    "fp": 241,
+    "fn": 214,
+    "vp": 215,
+    "positivos": 429,
+    "n_teste": 20000,
+    "pct_positivos": 2.15
+  },
+  "metricas_json": {
+    "acuracia": 0.9772,
+    "auc_roc": 0.9559,
+    "pr_auc": 0.4625,
+    "f1_score": 0.4859,
+    "precisao": 0.4715,
+    "recall": 0.5012,
+    "brier_bruto": 0.0241,
+    "brier_calibrado": 0.0148,
+    "limiar_operacional": 0.195,
+    "limiar_alto": 0.395,
+    "limiar_baixo": 0.0975
+  },
+  "baselines_json": {
+    "rf_11_features": {
+      "limiar": 0.525,
+      "acuracia": 0.9636,
+      "f1": 0.3415,
+      "precisao": 0.2788,
+      "recall": 0.4406,
+      "vn": 19082,
+      "fp": 489,
+      "fn": 240,
+      "vp": 189,
+      "auc_roc": 0.9099,
+      "pr_auc": 0.301,
+      "features": 11
+    },
+    "regressao_logistica": {
+      "limiar": 0.875,
+      "acuracia": 0.9639,
+      "f1": 0.3923,
+      "precisao": 0.307,
+      "recall": 0.5431,
+      "vn": 19045,
+      "fp": 526,
+      "fn": 196,
+      "vp": 233,
+      "auc_roc": 0.9395,
+      "pr_auc": 0.3622,
+      "features": 32
+    },
+    "dummy": {
+      "auc_roc": 0.5,
+      "pr_auc": 0.0215,
+      "acuracia": 0.9786,
+      "features": 0
+    }
+  },
+  "blocos_shap": {
+    "contrato": 25.74,
+    "objeto_texto": 33.14,
+    "anomalia": 10.93,
+    "orgao": 30.19
+  },
+  "shap_top": [
+    [
+      "orgao_eventos_prior",
+      22.39
+    ],
+    [
+      "risco_textual",
+      18.85
+    ],
+    [
+      "tipo_encoded",
+      8.8
+    ],
+    [
+      "interacao_if_vigencia",
+      5.4
+    ],
+    [
+      "pct_numeros",
+      4.83
+    ],
+    [
+      "vigencia_log",
+      4.76
+    ],
+    [
+      "valor_por_palavra_log",
+      3.66
+    ],
+    [
+      "interacao_if_valor",
+      3.65
+    ],
+    [
+      "valor_log",
+      3.51
+    ],
+    [
+      "orgao_n_log",
+      2.88
+    ],
+    [
+      "valor_vs_orgao_log",
+      2.73
+    ],
+    [
+      "uf_encoded",
+      2.54
+    ]
+  ],
+  "razao_quadrante": null,
+  "n_teste": 20000
+}
